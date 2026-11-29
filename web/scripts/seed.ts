@@ -27,6 +27,11 @@ const KVKK: Record<DoktorSite, SiteAyar["kvkk"]> = {
   },
 };
 
+// Yayındaki site bu SSS cevabını build_sites.py kvkk_page() içinde düzeltiyor; aynı metin, bağlantı yeni /kvkk rotasına.
+const ESKI_KVKK = "Tüm bilgileriniz <strong>KVKK ve GDPR</strong> standartlarında. 3. taraflarla paylaşılmaz.";
+const YENI_KVKK =
+  "Bilgileriniz <strong>KVKK</strong> kapsamında yalnızca talebinizi yanıtlamak için işlenir ve pazarlama amacıyla üçüncü kişilerle paylaşılmaz. Ayrıntılar <a href=\"/kvkk\">Aydınlatma Metni</a>'nde.";
+
 const RENK = { "svc--dark": "koyu", "svc--accent": "bordo", "svc--light": "acik" } as const;
 
 /** Kart çizimleri sayfaya gömülü; ilk yolun başlangıcı img/cizim/<ad>.svg ile eşlenir (Betül'ün vücut kartı aynı çizimi kırpar). */
@@ -88,7 +93,7 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
     .toArray()
     .map((d) => ({
       soru: metin($(d).find("summary > span").first().clone().find(".qtag").remove().end().text()),
-      cevap: ($(d).find(".answer").html() ?? "").trim(), // <strong> vurguları korunur
+      cevap: ($(d).find(".answer").html() ?? "").trim().replace(ESKI_KVKK, YENI_KVKK), // <strong> vurguları korunur
     }));
   const konular = $("#konular .tcard")
     .toArray()

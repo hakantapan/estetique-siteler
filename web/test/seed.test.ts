@@ -1,7 +1,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import { expect, test } from "vitest";
 import { db } from "@/db";
-import { siteAyar, tedavi, tedaviKategori } from "@/db/schema";
+import { siteAyar, sss, tedavi, tedaviKategori } from "@/db/schema";
 import { seedSite } from "../scripts/seed";
 
 test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kayıt üretmez", async () => {
@@ -13,6 +13,16 @@ test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kay�
 
   const [{ veri }] = await db.select().from(siteAyar).where(eq(siteAyar.site, "jehat"));
   expect(veri.telefon).toBe("444 7 799");
+  expect(veri.footerUyari).toBe(
+    "Sitede yer alan konular bilgilendirme amaçlı olup hekimin kişisel tercihlerini de içermektedir. Muayenenin yerini tutmaz. Reklam amaçlı kullanılamaz.",
+  );
+  for (const v of [veri.hero.baslik, veri.eposta, veri.kvkk.eposta]) expect(v).not.toBe("");
+
+  for (const site of ["jehat", "betul"] as const) {
+    const [g] = await db.select().from(sss).where(and(eq(sss.site, site), eq(sss.soru, "Bilgilerim ne kadar güvende?")));
+    expect(g.cevap).toContain("yalnızca talebinizi yanıtlamak için");
+    expect(g.cevap).not.toContain("GDPR");
+  }
   expect(veri.oneCikan.map((o) => o.hedef)).toEqual(["/tedaviler/burun-estetigi", "/tedaviler/vucut-sekillendirme", "#hizmetler", "/tedaviler/anne-estetigi"]);
 
   const kat = await db.select().from(tedaviKategori).where(eq(tedaviKategori.site, "jehat")).orderBy(asc(tedaviKategori.sira));
