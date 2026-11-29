@@ -93,7 +93,7 @@ export function Betikler() {
       esitle();
     });
 
-    // Telefon alanı: eski sayfadaki gibi intl-tel-input jsDelivr'den. ponytail: form gönderimi Task 7'de bağlanır
+    // Telefon alanı: eski sayfadaki gibi intl-tel-input jsDelivr'den; form gönderimi /api/talep'e
     const phone = document.getElementById("phone") as HTMLInputElement | null;
     let iti: Iti | null = null;
     if (phone?.form) {
@@ -112,18 +112,73 @@ export function Betikler() {
           });
         })
         .catch(() => {}); // CDN yoksa düz telefon alanı kalır
-      phone.addEventListener("input", () => phone.setCustomValidity(""), on);
+
+      // Hata/başarı kutuları sunucuda boş üretilir (Iletisim.tsx); metin buradan yazılır, boş kutu CSS'te gizlidir
+      const kutular = [...form.querySelectorAll<HTMLElement>("[data-hata]")];
+      const genel = document.getElementById("formMesaj")!;
+      const dugme = form.querySelector<HTMLButtonElement>(".submit")!;
+      const bildir = (durum: "ok" | "hata", metin: string) => { genel.dataset.durum = durum; genel.textContent = metin; };
+      const alanHatalari = (hatalar: Record<string, string>) => {
+        let ilk: HTMLElement | null = null;
+        const artan: string[] = []; // kutusu olmayan alanların (form, islem) hataları genel mesaja düşer
+        for (const [alan, metin] of Object.entries(hatalar)) {
+          const kutu = kutular.find((k) => k.dataset.hata === alan);
+          const girdi = form.elements.namedItem(alan);
+          if (!kutu) { artan.push(metin); continue; }
+          kutu.textContent = metin;
+          if (girdi instanceof HTMLElement) { girdi.setAttribute("aria-invalid", "true"); ilk ??= girdi; }
+        }
+        if (artan.length) bildir("hata", artan.join(" "));
+        ilk?.focus();
+      };
+
+      // düzeltilen alanın hatası kalkar
+      form.addEventListener(
+        "input",
+        (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) return;
+          t.removeAttribute("aria-invalid");
+          kutular.find((k) => k.dataset.hata === t.name)?.replaceChildren();
+        },
+        on,
+      );
       form.addEventListener(
         "submit",
-        (e) => {
+        async (e) => {
           e.preventDefault();
-          // utils henüz yüklenmediyse null döner; yalnızca kesin geçersizde engelle
-          if (iti?.isValidNumber() === false) {
-            phone.setCustomValidity("Geçerli bir telefon numarası girin.");
-            phone.reportValidity();
-            return;
+          if (dugme.disabled) return;
+          kutular.forEach((k) => (k.textContent = ""));
+          form.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
+          genel.textContent = "";
+          delete genel.dataset.durum;
+          const f = new FormData(form);
+          dugme.disabled = true;
+          try {
+            const r = await fetch("/api/talep", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                ad: f.get("ad"),
+                // ülke kodlu numara; utils yoksa alanın kendisi. utils yüklüyse ve numara kesin geçersizse boş gider: sunucu tüm hataları tek seferde döner
+                telefon: iti?.isValidNumber() === false ? "" : iti?.getNumber() || phone.value,
+                eposta: f.get("eposta"),
+                mesaj: f.get("mesaj"),
+                kvkk: f.get("kvkk") === "on",
+                web: f.get("web"),
+              }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (r.ok) {
+              form.reset();
+              bildir("ok", "Talebiniz alındı, en kısa sürede dönüş yapılacak.");
+            } else if (j.hatalar) alanHatalari(j.hatalar);
+            else bildir("hata", j.hata ?? "Talebiniz gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın.");
+          } catch {
+            bildir("hata", "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+          } finally {
+            dugme.disabled = false;
           }
-          alert("Önizleme: form henüz bağlı değil. (" + (iti?.getNumber() ?? phone.value) + ")");
         },
         on,
       );

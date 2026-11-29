@@ -1,7 +1,8 @@
 import { Eposta, Onay, Telefon, WhatsApp } from "./ikonlar";
 import { telHref, waHref, type Props } from "./yardimci";
 
-// Telefon alanı (intl-tel-input), çalışma saati ve form gönderimi Betikler'de.
+// Telefon alanı (intl-tel-input), çalışma saati ve form gönderimi Betikler'de; hata/başarı kutuları boş gelir, oradan doldurulur.
+// name'ler ve method=post: betik yüklenmeden gönderilirse bilgiler adres çubuğuna düşmesin.
 export function Iletisim({ s }: Props) {
   const a = s.ayar;
   const wa = waHref(a.whatsapp);
@@ -21,16 +22,19 @@ export function Iletisim({ s }: Props) {
           </div>
           <div className="hours closed" id="hours"><span className="live"></span><span><span id="hoursStatus"></span>Pzt-Cmt 09:00-19:00 · UTC+3</span></div>
         </div>
-        <form className="form-card">
+        <form className="form-card" method="post" noValidate>
           <div className="h"><h3>Ücretsiz konsültasyon<br />talebi</h3><span className="tag">Ücretsiz</span></div>
           <p className="h-sub">Formu doldurun; talebiniz değerlendirildikten sonra size dönüş yapılır.</p>
-          <div className="field"><label>Ad Soyad <span className="req">*</span></label><input type="text" placeholder="Adınız Soyadınız" required /></div>
+          <div className="field"><label>Ad Soyad <span className="req">*</span></label><input type="text" name="ad" placeholder="Adınız Soyadınız" required aria-describedby="hata-ad" /><div className="field-err" id="hata-ad" data-hata="ad"></div></div>
           <div className="row-2">
-            <div className="field"><label htmlFor="phone">Telefon <span className="req">*</span></label><input type="tel" id="phone" required /></div>
-            <div className="field"><label>E-posta</label><input type="email" placeholder="ornek@email.com" /></div>
+            <div className="field"><label htmlFor="phone">Telefon <span className="req">*</span></label><input type="tel" id="phone" name="telefon" required aria-describedby="hata-telefon" /><div className="field-err" id="hata-telefon" data-hata="telefon"></div></div>
+            <div className="field"><label>E-posta</label><input type="email" name="eposta" placeholder="ornek@email.com" aria-describedby="hata-eposta" /><div className="field-err" id="hata-eposta" data-hata="eposta"></div></div>
           </div>
-          <div className="field"><label>Mesajınız (opsiyonel)</label><textarea placeholder="Beklentilerinizi yazabilirsiniz..."></textarea></div>
-          <div className="consent"><input type="checkbox" id="kvkk" required /><label htmlFor="kvkk">Bilgilerimin <a href="/kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenmesini onaylıyorum.</label></div>
+          <div className="field"><label>Mesajınız (opsiyonel)</label><textarea name="mesaj" placeholder="Beklentilerinizi yazabilirsiniz..." aria-describedby="hata-mesaj"></textarea><div className="field-err" id="hata-mesaj" data-hata="mesaj"></div></div>
+          <div className="consent"><input type="checkbox" id="kvkk" name="kvkk" required aria-describedby="hata-kvkk" /><label htmlFor="kvkk">Bilgilerimin <a href="/kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenmesini onaylıyorum.</label></div>
+          <div className="field-err" id="hata-kvkk" data-hata="kvkk"></div>
+          <div className="hp" aria-hidden="true"><label>Web sitesi<input type="text" name="web" tabIndex={-1} autoComplete="off" /></label></div>
+          <div className="form-msg" id="formMesaj" role="status" aria-live="polite"></div>
           <button type="submit" className="submit">Konsültasyon Talep Et →</button>
           <div className="post-submit"><Onay />BİLGİLERİNİZ GİZLİ TUTULUR · KVKK GÜVENCESİ</div>
         </form>

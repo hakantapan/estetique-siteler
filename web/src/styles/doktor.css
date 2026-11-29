@@ -153,6 +153,15 @@
   .submit{width:100%;background:var(--primary);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:600;padding:14px 18px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow-md)}
   .post-submit{margin-top:14px;text-align:center;font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
   .post-submit svg{width:13px;height:13px;color:var(--ok)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .field-err{font-size:12px;line-height:1.4;color:var(--primary)}
+  .consent + .field-err{margin:-10px 0 14px}
+  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--primary)}
+  .form-msg{margin-bottom:14px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5}
+  .form-msg[data-durum="ok"]{background:rgba(16,185,129,.1);color:#0b6b4b}
+  .form-msg[data-durum="hata"]{background:rgba(162,52,70,.08);color:var(--primary)}
+  .field-err:empty,.form-msg:empty{display:none}
+  .submit:disabled{opacity:.6;cursor:wait}
 
   /* ============================================================ SECTION 03 — SERVICES ============================================================ */
   .services{padding:72px 32px}
