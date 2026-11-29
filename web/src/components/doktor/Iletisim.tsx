@@ -1,0 +1,40 @@
+import { Eposta, Onay, Telefon, WhatsApp } from "./ikonlar";
+import { telHref, waHref, type Props } from "./yardimci";
+
+// Telefon alanı (intl-tel-input), çalışma saati ve form gönderimi Betikler'de.
+export function Iletisim({ s }: Props) {
+  const a = s.ayar;
+  const wa = waHref(a.whatsapp);
+  return (
+    <section className="contact" id="iletisim">
+      <div className="contact-inner">
+        <div>
+          <span className="meta"><span className="dot"></span>Doktor değerlendirmesi · Pzt-Cmt</span>
+          <h2>Konsültasyon<br /><em>ücretsiz.</em></h2>
+          <p className="lead">Fotoğraflarınızı {a.ad} değerlendirir; size uygun {s.metin.plan} planı ve fiyat aralığı WhatsApp ya da telefonla iletilir. Bilgileriniz gizli tutulur, üçüncü kişilerle paylaşılmaz.</p>
+          <div className="channels">
+            {wa && (
+              <a href={wa} className="channel wa"><div className="icon"><WhatsApp /></div><div className="info"><div className="label">WhatsApp · En hızlı</div><div className="value">{a.whatsapp}</div></div><span className="arr">→</span></a>
+            )}
+            <a href={telHref(a.telefon)} className="channel phone"><div className="icon"><Telefon /></div><div className="info"><div className="label">Telefon · Pzt-Cmt 09:00-19:00</div><div className="value">{a.telefon}</div></div><span className="arr">→</span></a>
+            <a href={`mailto:${a.eposta}`} className="channel email"><div className="icon"><Eposta /></div><div className="info"><div className="label">E-posta · Detaylı sorular için</div><div className="value">{a.eposta}</div></div><span className="arr">→</span></a>
+          </div>
+          <div className="hours closed" id="hours"><span className="live"></span><span><span id="hoursStatus"></span>Pzt-Cmt 09:00-19:00 · UTC+3</span></div>
+        </div>
+        <form className="form-card">
+          <div className="h"><h3>Ücretsiz konsültasyon<br />talebi</h3><span className="tag">Ücretsiz</span></div>
+          <p className="h-sub">Formu doldurun; talebiniz değerlendirildikten sonra size dönüş yapılır.</p>
+          <div className="field"><label>Ad Soyad <span className="req">*</span></label><input type="text" placeholder="Adınız Soyadınız" required /></div>
+          <div className="row-2">
+            <div className="field"><label htmlFor="phone">Telefon <span className="req">*</span></label><input type="tel" id="phone" required /></div>
+            <div className="field"><label>E-posta</label><input type="email" placeholder="ornek@email.com" /></div>
+          </div>
+          <div className="field"><label>Mesajınız (opsiyonel)</label><textarea placeholder="Beklentilerinizi yazabilirsiniz..."></textarea></div>
+          <div className="consent"><input type="checkbox" id="kvkk" required /><label htmlFor="kvkk">Bilgilerimin <a href="/kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenmesini onaylıyorum.</label></div>
+          <button type="submit" className="submit">Konsültasyon Talep Et →</button>
+          <div className="post-submit"><Onay />BİLGİLERİNİZ GİZLİ TUTULUR · KVKK GÜVENCESİ</div>
+        </form>
+      </div>
+    </section>
+  );
+}

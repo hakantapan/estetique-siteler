@@ -21,6 +21,10 @@ export function proxy(req: NextRequest) {
   // set() istemcinin gönderdiği x-site'ı ezer; başlık sahteleştirilemez.
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-site", site);
+  // Scarlet yayında bakımda: ana sayfa yerine bakım sayfası (Plan 3 Scarlet sayfalarıyla kalkar)
+  if (site === "scarlet" && yol === "/") {
+    return NextResponse.rewrite(new URL("/bakim", req.url), { request: { headers: requestHeaders } });
+  }
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
