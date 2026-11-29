@@ -18,7 +18,7 @@ export function resolveSite(host: string | null, envSite?: string): SiteKey | nu
   if (envSite) return isSiteKey(envSite) ? envSite : null;
   if (!host) return null;
   const name = host.toLowerCase().replace(/:\d+$/, "").replace(/^www\./, "");
-  if (name in DOMAINS) return DOMAINS[name];
+  if (Object.hasOwn(DOMAINS, name)) return DOMAINS[name]; // "in" prototype anahtarlarını (constructor, __proto__) da yakalardı
   const sub = name.endsWith(".localhost") ? name.slice(0, -".localhost".length) : "";
   return isSiteKey(sub) ? sub : null;
 }

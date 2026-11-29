@@ -12,6 +12,7 @@ export function proxy(req: NextRequest) {
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
+// Hariç tutulan yollarda istemcinin x-site başlığı olduğu gibi kalır; bunların altında asla getSiteKey() çağırma.
 export const config = {
   matcher: ["/((?!_next/|img/|uploads/|favicon\\.ico).*)"],
 };

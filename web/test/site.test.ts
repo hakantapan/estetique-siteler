@@ -16,6 +16,12 @@ test("bilinmeyen veya boş host null döner", () => {
   expect(resolveSite(null)).toBeNull();
 });
 
+test("prototype anahtarları site sayılmaz", () => {
+  expect(resolveSite("constructor")).toBeNull();
+  expect(resolveSite("__proto__")).toBeNull();
+  expect(resolveSite("toString")).toBeNull();
+});
+
 test("SITE ortam değişkeni hostu geçersiz kılar; geçersiz değer null", () => {
   expect(resolveSite("example.com", "betul")).toBe("betul");
   expect(resolveSite("x", "yanlis")).toBeNull();
