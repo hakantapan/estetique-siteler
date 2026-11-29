@@ -48,6 +48,15 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, hata: "Çok fazla talep gönderdiniz. Biraz sonra tekrar deneyin." }, { status: 429 });
   }
 
-  await db.insert(formTalep).values({ site, ...r.veri });
+  try {
+    await db.insert(formTalep).values({ site, ...r.veri });
+  } catch (e) {
+    // DrizzleQueryError mesajı ve params'ı bağlı değerlerin (ad, telefon, e-posta, mesaj) hepsini taşır; hata nesnesi asla günlüğe yazılmaz
+    console.error("form_talep yazılamadı:", (e as { cause?: { code?: string } }).cause?.code);
+    return Response.json(
+      { ok: false, hata: "Talebiniz kaydedilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın." },
+      { status: 500 },
+    );
+  }
   return Response.json({ ok: true }, { status: 201 });
 }

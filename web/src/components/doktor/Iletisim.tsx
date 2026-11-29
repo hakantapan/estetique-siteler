@@ -35,6 +35,7 @@ export function Iletisim({ s }: Props) {
           <div className="field-err" id="hata-kvkk" data-hata="kvkk"></div>
           <div className="hp" aria-hidden="true"><label>Web sitesi<input type="text" name="web" tabIndex={-1} autoComplete="off" /></label></div>
           <div className="form-msg" id="formMesaj" role="status" aria-live="polite"></div>
+          <noscript><p className="form-msg" data-durum="hata">Formu göndermek için JavaScript gerekir. Bize telefonla ulaşabilirsiniz.</p></noscript>
           <button type="submit" className="submit">Konsültasyon Talep Et →</button>
           <div className="post-submit"><Onay />BİLGİLERİNİZ GİZLİ TUTULUR · KVKK GÜVENCESİ</div>
         </form>

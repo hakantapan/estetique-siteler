@@ -1,5 +1,6 @@
-import { sql } from "drizzle-orm";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { inspect } from "node:util";
+import { DrizzleQueryError, sql } from "drizzle-orm";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { POST } from "@/app/api/talep/route";
 import { db } from "@/db";
 import { formTalep } from "@/db/schema";
@@ -112,6 +113,30 @@ describe("POST /api/talep", () => {
     const ip = { "x-forwarded-for": "10.7.7.7" };
     for (let i = 0; i < 6; i++) expect((await gonder({ ...iyi, kvkk: false }, ip)).status).toBe(400);
     expect((await gonder(iyi, ip)).status).toBe(201);
+  });
+
+  describe("veritabanı yazımı başarısız olursa", () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    test("500 JSON döner; günlüğe kişisel veri değil yalnızca sabit metin ve hata kodu yazılır", async () => {
+      const veri = { ...iyi, ad: "Gizli Hasta Adi", telefon: "0555 000 11 22", eposta: "gizli@ornek.com", mesaj: "Mahrem mesaj metni" };
+      // drizzle gerçek hatası gibi: mesajı ve params'ı bağlı değerlerin hepsini içerir
+      const hata = new DrizzleQueryError(
+        "insert into `form_talep` (`ad`, `telefon`, `eposta`, `mesaj`) values (?, ?, ?, ?)",
+        [veri.ad, veri.telefon, veri.eposta, veri.mesaj],
+        Object.assign(new Error("Connection lost"), { code: "ECONNRESET" }),
+      );
+      vi.spyOn(db, "insert").mockImplementation((() => ({ values: () => Promise.reject(hata) })) as unknown as typeof db.insert);
+      const konsol = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      const r = await gonder(veri);
+      expect(r.status).toBe(500);
+      expect(await r.json()).toEqual({ ok: false, hata: "Talebiniz kaydedilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın." });
+      expect(konsol).toHaveBeenCalledTimes(1);
+      expect(konsol).toHaveBeenCalledWith(expect.any(String), "ECONNRESET");
+      const gunluk = inspect(konsol.mock.calls, { depth: 10 });
+      for (const deger of [veri.ad, veri.telefon, veri.eposta, veri.mesaj]) expect(gunluk).not.toContain(deger);
+    });
   });
 
   test("JSON olmayan, bozuk veya 10 KB'tan büyük gövde 400; kayıt yazılmaz", async () => {
