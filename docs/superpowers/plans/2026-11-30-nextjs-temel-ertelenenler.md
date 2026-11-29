@@ -1,0 +1,38 @@
+# Plan 1 — sonraki planlara devredilen maddeler
+
+Plan 1'in (`2026-11-30-nextjs-temel.md`) görev incelemeleri ve son bütün incelemesinden kalan, bilerek ertelenmiş işler. Her madde sahibi olan plana eklenmeli.
+
+## Plan 2 (Hakkımda, tedavi detay, KVKK, yönlendirmeler, bakım, güvenlik başlıkları)
+- `/kvkk` ve diğer politika rotaları (SSS cevabı ve bakım sayfası zaten `/kvkk`'ya bağlanıyor); doktor footer'ındaki `href="#"` politika linkleri.
+- CSP: `cdn.jsdelivr.net` script ve style için izinli olmalı (intl-tel-input dinamik `import()` ile yükleniyor).
+- `tedavi.kapak` boş; `img/<site>/tedavi/` görselleri kopyalanıp tohumlanmalı. Detay içeriği eski `jehat-kizilkan/<slug>.html` ve `betul-kizilkan/<slug>.html` sayfalarından tohumlanacak (başka bir oturum bu sayfaları şu an düzenliyor; o iş bitince).
+- Tohumda boş diziyle `values([])` çağrısı drizzle'da hata verir; boş listeler için koruma.
+- Proxy için `x-site` sahteleme testi; `getSiteKey` testi.
+- Küçükler: vitest config'teki çıplak `catch` yalnız ENOENT'i yutmalı; `seed.test` boş değer kontrolleri `toBeTruthy`; form 10 KB content-length yolu ve `x-real-ip` testleri; route catch bloğunda `instanceof Error` koruması.
+
+## Plan 3 (Scarlet)
+- Scarlet Hakkımızda için `img/klinik-*.webp` (5 dosya, ~6.3 MB) `web/public/img/scarlet/` altına kopyalanmalı.
+
+## Plan 4 (Panel modülleri)
+- **Zorunlu:** SSS cevabı HTML olarak basılıyor (`Sss.tsx`); panelden kayıtta izin listesiyle temizlenmeli (strong, em, a[href] yalnız http/https/göreli).
+- **Zorunlu:** panelde site yetkisi (`getSessionUser().siteler`); her panel sayfası ve server action `requireUser()` çağırmalı.
+- **Zorunlu, Plan 4'ten önce:** Hostinger veritabanı türünü doğrula. MariaDB ise `json()` kolonları string döner; `customType` ile `JSON.parse`.
+- DB'den gelen linkler (`video.url`, `randevuUrl`, `sosyal.*`, `oneCikan.hedef`) kayıtta `javascript:` vb. için doğrulanmalı.
+- Kayıtta `revalidateTag('site:<anahtar>')` (şu an 60 sn gecikme).
+- `footerUyari` zorunlu alan (boş bırakılamaz); footer listesinde boş `etiket` ve aynı adlı kayıt doğrulaması.
+- Kategori birim kelimesi kategori adına bağlı (`data/doktor.ts`); kategori anahtarına taşınmalı.
+- İndeksler: `form_talep(site, olusturma)`, `oturum(bitis)`.
+- `ozgecmis.egitim[].yil` alanı "Tıp eğitimi · 2013" gibi metin tutuyor; panel etiketi/bölünmesi.
+- Formda `islem` alanı API'de var, arayüzde yok: ya seçim kutusu eklenecek ya alan kaldırılacak.
+- Küçükler: oturum kimliğini sha256 ile saklama; giriş yapmış kullanıcıyı giriş sayfasından panele yönlendirme; geçersiz oturumla çıkışta eski çerezi silme; `slug.ts` regex'inde ham birleştirici karakterler; ilk istekteki sahte hash zamanlaması; `.env.example`'daki kullanılmayan `SESSION_SECRET`.
+
+## Plan 5 (Blog, GitHub, Hostinger yayını)
+- `next build` `DATABASE_URL` olmadan başarısız (`src/db/index.ts` import anında hata veriyor): bağlantıyı tembel aç ya da derleme ortamına değişkeni ver.
+- Üretim veritabanı `utf8mb4_turkish_ci` ile oluşturulmalı; `0000` göçü asla düzenlenmemeli, yeni göç eklenmeli.
+- Hız sınırı `x-forwarded-for` ilk girdisine bağlı: Hostinger proxy'sinin başlığı ezip ezmediği doğrulanmalı; giriş kilidine IP bazlı sınır; sayaç süreç başına.
+- Eski oturum ve `giris_deneme` kayıtları için temizlik işi.
+- scrypt parametreleri, ilk üretim yöneticisi oluşturulmadan önce sabitlenmeli/hash'e yazılmalı.
+- Tohum betiği üretimde `--force` olmadan çalışmamalı (panel düzenlemelerini siler).
+- Dev veritabanındaki test kullanıcısı `admin@ornek.test` üretim verisine taşınmamalı.
+- `web/README.md` ve `db:migrate`/`seed` npm komutları; kökteki `package-lock.json` yüzünden `turbopack.root`/`outputFileTracingRoot`.
+- Sondaki noktalı alan adı, `x-forwarded-host` davranışı.
