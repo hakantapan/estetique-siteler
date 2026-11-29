@@ -5,7 +5,7 @@ import { db } from "@/db";
 import { girisDeneme, kullanici, kullaniciSite, oturum } from "@/db/schema";
 import { login } from "@/lib/auth/login";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
-import { createSession, getSessionUser } from "@/lib/auth/session";
+import { createSession, getSessionUser, requireUser } from "@/lib/auth/session";
 import { proxy } from "@/proxy";
 
 // getSessionUser çerezi next/headers'tan okur; testte sahte çerez deposu
@@ -61,6 +61,23 @@ test("oturum çerezden kullanıcıyı verir; süresi geçmiş veya bilinmeyen ot
   expect(await getSessionUser()).toBeNull();
   cerez.deger = "yok";
   expect(await getSessionUser()).toBeNull();
+});
+
+test("requireUser: geçerli oturum yoksa /panel/giris'e yönlendirir, varsa kullanıcıyı döner", async () => {
+  const yonlendirme = async () => {
+    try {
+      await requireUser();
+    } catch (e) {
+      return (e as { digest?: string }).digest; // NEXT_REDIRECT;replace;/panel/giris;307;
+    }
+    return "yönlendirmedi";
+  };
+  expect(await yonlendirme()).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
+  cerez.deger = "sahte";
+  expect(await yonlendirme()).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
+
+  cerez.deger = await createSession(kullaniciId);
+  expect(await requireUser()).toEqual({ id: kullaniciId, rol: "editor", siteler: ["jehat"] });
 });
 
 test("proxy: çerezsiz /panel girişe yönlenir; giriş sayfası ve çerezli istek geçer", () => {

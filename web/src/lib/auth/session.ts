@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { and, eq, gt, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { kullanici, kullaniciSite, oturum } from "@/db/schema";
 import type { SiteKey } from "@/lib/site";
@@ -28,6 +29,15 @@ export async function getSessionUser(): Promise<OturumKullanici | null> {
   if (!k) return null;
   const siteler = await db.select({ site: kullaniciSite.site }).from(kullaniciSite).where(eq(kullaniciSite.kullaniciId, k.id));
   return { ...k, siteler: siteler.map((s) => s.site) };
+}
+
+/**
+ * Geçerli oturum yoksa /panel/giris'e yönlendirir (redirect fırlatır).
+ * Kural: her panel sayfası ve her panel Server Action'ı ilk iş bunu çağırır. (korumali)/layout.tsx de çağırır,
+ * ama Next'te layout istemci gezinmesinde yeniden çalışmaz ve alt segmentlerin render'ını durdurmaz; tek başına yetmez.
+ */
+export async function requireUser(): Promise<OturumKullanici> {
+  return (await getSessionUser()) ?? redirect("/panel/giris");
 }
 
 /** Server Action/Route Handler içinden çağrılmalı (çerez silinir). */
