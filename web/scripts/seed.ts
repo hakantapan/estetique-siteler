@@ -70,7 +70,7 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
       const sinif = Object.keys(RENK).find((c) => kart.hasClass(c)) as keyof typeof RENK | undefined;
       if (!sinif) throw new Error(`${site}: "${ad}" kartının renk sınıfı yok`);
       const yol = /^M\d+ \d+L\d+ \d+/.exec(kart.find("svg.art path[fill-rule=evenodd]").first().attr("d") ?? "")?.[0];
-      const kartta = new Set(kart.find("li:not(.more) a").toArray().map((a) => $(a).attr("href")));
+      const kartta = kart.find("li:not(.more) a").toArray().map((a) => $(a).attr("href")); // kart sırası menüden farklı olabilir
       return {
         ad,
         aciklama: metin(kart.find("p.desc").text()) || null,
@@ -84,7 +84,8 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
             const href = $(a).attr("href") ?? "";
             const slug = slugHref(href);
             if (!slug) throw new Error(`${site}: beklenmeyen menü bağlantısı ${href}`);
-            return { ad: metin($(a).text()), slug, oneCikar: kartta.has(href) };
+            const sira = kartta.indexOf(href);
+            return { ad: metin($(a).text()), slug, oneCikar: sira >= 0, oneCikarSira: sira >= 0 ? sira : null };
           }),
       };
     });
@@ -140,6 +141,17 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
           hedef: slug ? `/tedaviler/${slug}` : href,
         };
       }),
+    portre: resim($("#hero .hero-portrait img").attr("src") ?? ""),
+    foto: resim($("#hakkimda .ab-photo img").attr("src") ?? ""),
+    footerHizmetler: $("footer .fcol")
+      .filter((_, c) => metin($(c).find("h4").text()) === "Hizmetler")
+      .find("li a")
+      .toArray()
+      .map((a) => ({
+        slug: slugHref($(a).attr("href") ?? "") ?? "", // #hizmetler bağlantısı: boş slug
+        etiket: metin($(a).clone().find(".pop").remove().end().text()),
+        populer: $(a).find(".pop").length > 0,
+      })),
     footerUyari: metin($("footer .fnote").text()),
     kvkk: KVKK[site],
     seo: { baslik: metin($("head title").text()), aciklama: metin($('head meta[name="description"]').attr("content") ?? "") },

@@ -7,8 +7,6 @@ export type DoktorSite = "jehat" | "betul";
 
 /** Ana sayfanın veritabanında alanı olmayan metinleri; panel modülleri gelince tablolara taşınabilir. */
 type SiteMetin = {
-  portre: string; // hero görseli
-  foto: string; // hakkımda görseli
   menuOne: { baslik: string; metin: string }; // İşlemler menüsündeki öne çıkan kutu
   hizmetAlt: string; // {k} = başlık sayısı (yazıyla), {n} = tedavi sayısı
   birim: { varsayilan: string; kategori?: Record<string, string> }; // kart sayacı: "16 tedavi" / "08 uygulama"
@@ -17,13 +15,10 @@ type SiteMetin = {
   hakkimdaIkinci: { href: string; metin: string; dis?: boolean };
   slogan: [string, string, string];
   footerEk: string; // footer açıklamasının unvandan sonraki cümlesi
-  footerHizmetler: { ad: string; hedef: string; populer?: boolean }[];
 };
 
 const METIN: Record<DoktorSite, SiteMetin> = {
   jehat: {
-    portre: "/img/jehat/dr-jehat-kizilkan-portre.webp",
-    foto: "/img/jehat/dr-jehat-kizilkan-portre.webp",
     menuOne: { baslik: "Ücretsiz konsültasyon", metin: "Fotoğraf ve kısa bir görüşmeyle size uygun işlemi birlikte belirleyelim." },
     hizmetAlt: "{k} başlıkta {n} tedavi ve uygulama. Hangi yöntemin size uygun olduğunu ilk görüşmede birlikte belirliyoruz.",
     birim: { varsayilan: "tedavi", kategori: { "Medikal Estetik": "uygulama" } },
@@ -32,18 +27,8 @@ const METIN: Record<DoktorSite, SiteMetin> = {
     hakkimdaIkinci: { href: "#iletisim", metin: "Konsültasyon al" },
     slogan: ["Doğal sonucun ", "cerrahi", " mimarisi."],
     footerEk: "Yüz, meme ve vücut estetiği.",
-    footerHizmetler: [
-      { ad: "Rinoplasti", hedef: "/tedaviler/burun-estetigi", populer: true },
-      { ad: "Blefaroplasti", hedef: "/tedaviler/ust-goz-kapagi-estetigi" },
-      { ad: "Meme Estetiği", hedef: "#hizmetler" },
-      { ad: "Liposuction", hedef: "/tedaviler/liposuction" },
-      { ad: "Karın Germe", hedef: "/tedaviler/karin-germe" },
-      { ad: "Anne Estetiği", hedef: "/tedaviler/anne-estetigi" },
-    ],
   },
   betul: {
-    portre: "/img/betul/dr-betul-kizilkan-cutout-2x.webp",
-    foto: "/img/betul/dr-betul-kizilkan.webp",
     menuOne: { baslik: "Mezoterapi protokolü", metin: "Seans sayısı ve karışım, muayenede cildinize göre belirlenir." },
     hizmetAlt: "{k} başlıkta {n} mezoterapi uygulaması. Hangi yöntemin size uygun olduğunu muayenede birlikte belirliyoruz.",
     birim: { varsayilan: "uygulama" },
@@ -52,13 +37,6 @@ const METIN: Record<DoktorSite, SiteMetin> = {
     hakkimdaIkinci: { href: "https://doi.org/10.1080/15569527.2024.2442584", metin: "Uluslararası yayın ↗", dis: true },
     slogan: ["Sağlıklı cildin ", "bilimsel", " yolu."],
     footerEk: "Klinik dermatoloji, medikal estetik ve lazer uygulamaları.",
-    footerHizmetler: [
-      { ad: "Yüz ve Cilt Mezoterapisi", hedef: "#hizmetler" },
-      { ad: "Saç Mezoterapisi", hedef: "#hizmetler" },
-      { ad: "Vücut Mezoterapisi", hedef: "#hizmetler" },
-      { ad: "Leke ve Ton Eşitsizliği", hedef: "/tedaviler/leke-mezoterapisi" },
-      { ad: "Akne ve Akne Sonrası", hedef: "/tedaviler/akne-mezoterapisi" },
-    ],
   },
 };
 
@@ -71,7 +49,7 @@ async function oku(site: DoktorSite) {
   const [kategoriler, tedaviler, sss, konular, videolar] = await Promise.all([
     db.select().from(t.tedaviKategori).where(eq(t.tedaviKategori.site, site)).orderBy(asc(t.tedaviKategori.sira), asc(t.tedaviKategori.id)),
     db
-      .select({ kategoriId: t.tedavi.kategoriId, ad: t.tedavi.ad, slug: t.tedavi.slug, oneCikar: t.tedavi.oneCikar })
+      .select({ kategoriId: t.tedavi.kategoriId, ad: t.tedavi.ad, slug: t.tedavi.slug, oneCikar: t.tedavi.oneCikar, oneCikarSira: t.tedavi.oneCikarSira })
       .from(t.tedavi)
       .where(and(eq(t.tedavi.site, site), eq(t.tedavi.yayinda, true)))
       .orderBy(asc(t.tedavi.sira), asc(t.tedavi.id)),
@@ -93,7 +71,12 @@ async function oku(site: DoktorSite) {
       renk,
       cizim,
       genis,
-      tedaviler: tedaviler.filter((x) => x.kategoriId === id).map(({ ad, slug, oneCikar }) => ({ ad, slug, oneCikar })),
+      tedaviler: tedaviler.filter((x) => x.kategoriId === id).map(({ ad, slug }) => ({ ad, slug })),
+      // kartta görünenler kendi sırasıyla (eski sayfada menü sırasından farklı)
+      oneCikanlar: tedaviler
+        .filter((x) => x.kategoriId === id && x.oneCikar)
+        .sort((a, b) => (a.oneCikarSira ?? Infinity) - (b.oneCikarSira ?? Infinity))
+        .map(({ ad, slug }) => ({ ad, slug })),
     })),
     sss,
     konular,
@@ -103,6 +86,7 @@ async function oku(site: DoktorSite) {
 
 /** Doktor ana sayfasının tüm içeriği; 60 sn önbellekli, panel `revalidateTag("site:<anahtar>")` ile hemen tazeler. */
 export async function getDoktorSayfa(site: DoktorSite): Promise<DoktorSayfa> {
-  const veri = await unstable_cache(() => oku(site), ["doktor-sayfa", site], { tags: [`site:${site}`], revalidate: 60 })();
+  // oku doğrudan verilir: anahtar fonksiyon metnini içerir, kod değişince eski şekilli önbellek kaydı okunmaz
+  const veri = await unstable_cache(oku, ["doktor-sayfa"], { tags: [`site:${site}`], revalidate: 60 })(site);
   return { ...veri, metin: METIN[site] };
 }

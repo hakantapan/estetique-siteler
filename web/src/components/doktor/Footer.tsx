@@ -1,10 +1,17 @@
 import { InstagramDuz, TikTok, YouTube } from "./ikonlar";
-import { HAKKIMDA, tamAd, telHref, waHref, type Props } from "./yardimci";
+import { HAKKIMDA, tamAd, tedaviHref, telHref, waHref, type Props } from "./yardimci";
 
 export function Footer({ s }: Props) {
   const a = s.ayar;
   const m = s.metin;
   const wa = waHref(a.whatsapp);
+  // slug'lı öğe yayındaki tedaviye bağlanır; silinmiş/yayından kalkmışsa gösterilmez
+  const tedaviler = new Map(s.kategoriler.flatMap((k) => k.tedaviler.map((t) => [t.slug, t.ad] as const)));
+  const hizmetler = a.footerHizmetler.flatMap(({ slug, etiket, populer }) => {
+    if (!slug) return [{ ad: etiket, hedef: "#hizmetler", populer }];
+    const ad = tedaviler.get(slug);
+    return ad === undefined ? [] : [{ ad: etiket || ad, hedef: tedaviHref(slug), populer }];
+  });
   const sosyal = [
     { url: a.sosyal.instagram, etiket: "Instagram", Ikon: InstagramDuz },
     { url: a.sosyal.tiktok, etiket: "TikTok", Ikon: TikTok },
@@ -25,7 +32,7 @@ export function Footer({ s }: Props) {
             </div>
           </div>
           <div className="fcol"><h4>Hizmetler</h4><ul>
-            {m.footerHizmetler.map((h) => (
+            {hizmetler.map((h) => (
               <li key={h.ad}><a href={h.hedef}>{h.ad}{h.populer && <> <span className="pop">POPÜLER</span></>}</a></li>
             ))}
           </ul></div>

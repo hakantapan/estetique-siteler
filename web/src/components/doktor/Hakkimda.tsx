@@ -22,7 +22,7 @@ export function Hakkimda({ s }: Props) {
   return (
     <section className="why" id="hakkimda">
       <div className="why-container ab">
-        <figure className="ab-photo"><img src={s.metin.foto} alt={s.ayar.ad} loading="lazy" decoding="async" /></figure>
+        <figure className="ab-photo"><img src={s.ayar.foto} alt={s.ayar.ad} loading="lazy" decoding="async" /></figure>
         <div>
           <div className="overline">Hakkımda</div>
           <h2>Merhaba, ben <em>{s.ayar.ad}.</em></h2>

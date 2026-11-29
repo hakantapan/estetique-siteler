@@ -31,4 +31,22 @@ test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kay�
   ]);
   const one = await db.select().from(tedavi).where(and(eq(tedavi.site, "jehat"), eq(tedavi.oneCikar, true)));
   expect(one).toHaveLength(22); // kartlarda görünen 6+5+4+4+3
+
+  // kart sırası: öne çıkanlarda dolu, diğerlerinde null; Jehat Vücut kartı eski sayfadaki sırayla
+  const hepsi = await db.select().from(tedavi).where(eq(tedavi.site, "jehat"));
+  for (const x of hepsi) expect(x.oneCikarSira === null).toBe(!x.oneCikar);
+  expect(
+    hepsi.filter((x) => x.kategoriId === kat[0].id && x.oneCikar).sort((a, b) => a.oneCikarSira! - b.oneCikarSira!).map((x) => x.slug),
+  ).toEqual(["liposuction", "vaser-liposuction", "karin-germe", "anne-estetigi", "kalca-estetigi-bbl", "360-body-lift"]);
+
+  // footer hizmetleri: slug'lar gerçek tedavi; portre/foto dolu
+  for (const site of ["jehat", "betul"] as const) {
+    const [{ veri: v }] = await db.select().from(siteAyar).where(eq(siteAyar.site, site));
+    const sluglar = new Set((await db.select().from(tedavi).where(eq(tedavi.site, site))).map((x) => x.slug));
+    expect(v.footerHizmetler.length).toBeGreaterThan(0);
+    for (const h of v.footerHizmetler) if (h.slug) expect(sluglar).toContain(h.slug);
+    expect(v.portre).toMatch(new RegExp(`^/img/${site}/.+\\.webp$`));
+    expect(v.foto).toMatch(new RegExp(`^/img/${site}/.+\\.webp$`));
+  }
+  expect(veri.footerHizmetler[0]).toEqual({ slug: "burun-estetigi", etiket: "Rinoplasti", populer: true });
 });

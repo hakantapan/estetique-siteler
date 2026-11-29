@@ -35,6 +35,10 @@ export type SiteAyar = {
     deneyim: { deger: string; etiket: string };
   };
   oneCikan: { no: string; baslik: string; alt: string; hedef: string }[];
+  portre: string; // hero görseli
+  foto: string; // hakkımda görseli
+  /** Footer "Hizmetler" sütunu. slug boşsa #hizmetler; doluysa yayındaki tedaviye bağlanır, yoksa gizlenir. etiket boşsa tedavinin adı. */
+  footerHizmetler: { slug: string; etiket: string; populer: boolean }[];
   footerUyari: string;
   kvkk: { sorumlu: string; adres: string; eposta: string };
   seo: { baslik: string; aciklama: string };
@@ -99,6 +103,7 @@ export const tedavi = mysqlTable(
     slug: varchar({ length: 160 }).notNull(),
     sira: sira(),
     oneCikar: boolean().notNull().default(false),
+    oneCikarSira: int(), // ana sayfa kartındaki sıra; öne çıkmayanlarda null
     kisaAciklama: text(),
     kapak: varchar({ length: 500 }),
     seoBaslik: varchar({ length: 200 }),

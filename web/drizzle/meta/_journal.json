@@ -8,6 +8,13 @@
       "when": 1795990913334,
       "tag": "0000_baslangic",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1795993689826,
+      "tag": "0001_one_cikar_sira",
+      "breakpoints": true
     }
   ]
 }

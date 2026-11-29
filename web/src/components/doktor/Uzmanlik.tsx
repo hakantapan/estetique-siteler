@@ -20,8 +20,7 @@ export function Uzmanlik({ s }: Props) {
           const buyuk = k.genis && i === 0;
           const yatay = k.genis && !buyuk;
           const sinif = yatay ? "art--wide" : buyuk && k.cizim === "vucut" ? "art--vucut" : "art--sm";
-          const kartta = k.tedaviler.filter((t) => t.oneCikar);
-          const kalan = k.tedaviler.length - kartta.length;
+          const kalan = k.tedaviler.length - k.oneCikanlar.length;
           const birim = metin.birim.kategori?.[k.ad] ?? metin.birim.varsayilan;
           return (
             <article className={`svc ${RENK[k.renk]}${buyuk ? " svc--big" : ""}${yatay ? " svc--wide" : ""}`} key={k.ad}>
@@ -30,7 +29,7 @@ export function Uzmanlik({ s }: Props) {
               <div className="cnt">{iki(k.tedaviler.length)} {birim}</div>
               {k.aciklama && <p className="desc">{k.aciklama}</p>}
               <ul>
-                {kartta.map((t) => (
+                {k.oneCikanlar.map((t) => (
                   <li key={t.slug}><a href={tedaviHref(t.slug)}><span>{t.ad}</span><Ok /></a></li>
                 ))}
                 {kalan > 0 && (

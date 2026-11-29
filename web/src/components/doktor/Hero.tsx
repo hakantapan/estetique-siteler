@@ -21,7 +21,7 @@ export function Hero({ s }: Props) {
           </div>
         </div>
         <figure className="hero-portrait">
-          <img src={s.metin.portre} alt={tamAd(s)} fetchPriority="high" decoding="async" />
+          <img src={s.ayar.portre} alt={tamAd(s)} fetchPriority="high" decoding="async" />
           <figcaption><strong>{h.deneyim.deger}</strong><span>{h.deneyim.etiket}</span></figcaption>
         </figure>
       </div>

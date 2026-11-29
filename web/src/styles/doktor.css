@@ -64,7 +64,6 @@
   .hero-card .avatars img+img{margin-left:-11px}
   .hero-card strong{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--fg);line-height:1.15}
   .hero-card span{font-size:13px;color:var(--muted)}
-  .rating[hidden]{display:none}
   .hero-portrait{position:relative;margin:0;justify-self:center;align-self:end}
   .hero-portrait img{display:block;width:clamp(300px,38vw,580px);height:clamp(420px,42vw,600px);object-fit:cover;object-position:50% 0}
   .site-betul .hero-portrait img{object-fit:contain}

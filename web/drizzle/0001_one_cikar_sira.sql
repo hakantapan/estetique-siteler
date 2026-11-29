@@ -1,0 +1,1 @@
+ALTER TABLE `tedavi` ADD `one_cikar_sira` int;
