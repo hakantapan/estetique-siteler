@@ -1,0 +1,1463 @@
+[
+  {
+    "slug": "liposuction",
+    "name": "Liposuction",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Liposuction (Yağ Aldırma)",
+    "aciklama": "Diyet ve egzersize rağmen gerilemeyen bölgesel yağ birikimlerini ince kanüllerle alan liposuction işleminin kime uygun olduğunu ve sürecini anlatır.",
+    "ozet": "Liposuction, diyet ve egzersizle gerilemeyen bölgesel yağ dokusunun küçük kesilerden ince kanüllerle alınmasıdır. Kilo verme yöntemi değil, vücut hatlarını düzenleme işlemidir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "1–3 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel veya sedasyon"
+      ],
+      [
+        "Hastanede kalış",
+        "Aynı gün – 1 gece"
+      ],
+      [
+        "Korse",
+        "Genellikle 4–6 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Liposuction, cilt altındaki yağ dokusunun küçük kesilerden sokulan ince kanüllerle vakumlanarak alınmasıdır. Karın, bel, kalça, uyluk, kol, sırt ve çene altı gibi bölgelere uygulanabilir. Yağ hücreleri alındığı bölgede sayıca azalır; bu nedenle işlem, diyet ve egzersize rağmen gerilemeyen bölgesel birikimlerin şeklini düzenlemek ve vücut oranlarını dengelemek için kullanılır. Kesiler genellikle birkaç milimetre uzunluğundadır ve gizlenebilecek noktalara yerleştirilir.",
+      "Geleneksel yaklaşımda önce bölgeye sıvı ve az miktarda lokal anestezik içeren tümesan solüsyon verilir. Bu sıvı yağ dokusunu gevşetir, kanamayı ve morarmayı azaltmaya yardımcı olur. Ardından kanüller farklı yönlerde hareket ettirilerek yağ düzgün biçimde alınır ve komşu bölgelerle yumuşak bir geçiş hedeflenir. Tek seansta alınabilecek yağ miktarının bir güvenlik sınırı vardır; bu sınır kişiye ve bölgeye göre belirlenir.",
+      "Liposuction kilo verme yöntemi değildir; selülit ve cilt sarkmasını da tek başına düzeltmez. Cilt gevşekliği belirgin ise karın germe gibi ek işlemler gerekebilir. Ultrason enerjisi kullanan yöntem Vaser Liposuction sayfasında, tek bir bölgeye odaklanan uygulamalar ise ilgili bölge sayfalarında ayrıca anlatılmıştır; bu sayfa geleneksel kanül tekniğinin genel çerçevesini kapsar. Hangi bölgenin hangi yöntemle çalışılacağı muayenede kişiye göre belirlenir."
+    ],
+    "uygun_giris": "Liposuction, ideal kiloya yakın olup belirli bölgelerde yağ birikimi bulunan ve cildi yeterince elastik olan yetişkinler için değerlendirilir. Uygunluk muayenede belirlenir.",
+    "uygun": [
+      "İdeal kilosuna yakın, bölgesel yağ birikimi olanlar",
+      "Diyet ve egzersize rağmen gerilemeyen bölgeleri olanlar",
+      "Cilt elastikiyeti yeterli olanlar",
+      "Genel sağlığı cerrahiye uygun, sigarayı bırakabilecek olanlar",
+      "Ameliyatın kilo verme yöntemi olmadığını bilen, gerçekçi beklentisi olanlar"
+    ],
+    "surec": [
+      [
+        "Ön muayene ve planlama",
+        "Yağ birikiminin bulunduğu bölgeler, cilt kalitesi ve yağ dokusunun dağılımı muayenede değerlendirilir. Boy, kilo ve geçirilmiş ameliyatlar not edilir. Hedefler konuşulur, hangi bölgelerden ne ölçüde yağ alınabileceği ve beklentilerin gerçekçi olup olmadığı netleştirilir. Gerekli kan tahlilleri bu aşamada istenir."
+      ],
+      [
+        "Ameliyat öncesi hazırlık",
+        "Kan sulandırıcı ilaçlar ve bazı takviyeler doktorun önerisine göre kesilir; sigara ve nikotin ürünleri ameliyattan önce ve sonra bırakılmalıdır. Açlık süresiyle ilgili talimatlar verilir. Ameliyat günü hedef bölgeler ayakta işaretlenir ve ameliyat sonrası kullanılacak korse planlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "İşlem, seçilen anestezi yöntemiyle steril ameliyathane koşullarında yapılır. Küçük kesilerden tümesan sıvı verilir ve kanüllerle yağ alınır. Süre, bölge sayısına ve alınacak yağ miktarına göre değişir. İşlem sonunda kesiler küçük dikişlerle kapatılır ve kompresyon korsesi giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Ödem, morluk ve hassasiyet beklenir. Kesilerden başlangıçta renkli sıvı gelebilir; bunun için ped kullanılır. Kısa yürüyüşler dolaşımı destekler. Korse doktorun belirttiği süre boyunca giyilir; ağrı kesici ve diğer ilaçlar yazılı talimata göre kullanılır."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol genellikle ilk günlerde yapılır; kesiler, korse uyumu ve şişlik takip edilir. Sonraki kontrollerle iyileşme izlenir, gerekirse lenf drenajı gibi ek bakımlar planlanır. Ödem çözüldükçe nihai şekil aylar içinde belirginleşir."
+      ]
+    ],
+    "iyilesme": [
+      "Ameliyattan sonraki ilk günlerde işlem yapılan bölgede ödem, morluk, gerginlik ve hassasiyet olması beklenir. Kompresyon korsesi ödemin azalmasına ve cildin yeni şekle oturmasına yardımcı olur; genellikle haftalarca, doktorun belirttiği süre boyunca giyilir. Kısa yürüyüşler dolaşımı destekler ve pıhtı riskini azaltmaya yardımcı olur.",
+      "Masa başı işlere çoğu kişi bir hafta civarında dönebilir; bu süre alınan bölge sayısına göre uzayabilir. Ağırlık kaldırma ve yoğun egzersiz için genellikle birkaç hafta beklenir. Ödemin büyük kısmı ilk haftalarda çözülür, ancak son şekil aylar içinde oturur; bu süre kişiye göre değişir. Kilonun korunması, sonucun uzun süre korunmasında belirleyicidir."
+    ],
+    "sss": [
+      [
+        "Liposuction ile kilo verilir mi?",
+        "Hayır. Tek seansta alınabilecek yağ miktarı sınırlıdır ve işlem kilo verme amacıyla yapılmaz; amaç belirli bölgelerin şeklini düzenlemektir. Ameliyattan sonra kilo alınırsa vücut hatları yeniden değişebilir, bu nedenle dengeli beslenme ve düzenli hareket önemlidir."
+      ],
+      [
+        "Alınan yağ geri gelir mi?",
+        "Yağ alınan bölgedeki hücrelerin sayısı azalır ve yerine yenisi oluşmaz. Ancak kalan hücreler kilo alımıyla büyüyebilir; yağ hem işlem yapılan bölgede hem de başka bölgelerde birikebilir. Sonucun korunması büyük ölçüde ameliyat sonrası kilo dengesine bağlıdır."
+      ],
+      [
+        "Ameliyat sonrası ağrı olur mu?",
+        "İşlem anestezi altında yapıldığı için sırasında ağrı hissedilmez. Sonrasında bölgede ağrı, hassasiyet ve yanma hissi olabilir. Bu şikayetler çoğu kişide ağrı kesicilerle kontrol altına alınır ve ilk haftalarda azalır; şiddet kişiye ve alınan bölge sayısına göre değişir."
+      ],
+      [
+        "Cilt sarkar mı, selülit düzelir mi?",
+        "Cildin esnekliği yeterliyse, yağ azaldıkça cilt çoğunlukla yeni hacme uyum sağlar. Elastikiyeti düşük, belirgin sarkmış ciltte ise gevşeklik kalabilir ya da daha görünür hale gelebilir. Selülit ve çatlaklar liposuction ile düzelmez. Cilt kalitesi muayenede değerlendirilir; gerekirse germe işlemi konuşulur."
+      ],
+      [
+        "Liposuction'ın riskleri nelerdir?",
+        "Anestezi riskleri, kanama, enfeksiyon, sıvı birikimi, uyuşukluk, cilt yüzeyinde dalgalanma ya da asimetri görülebilir. Nadiren derin ven trombozu ve yağ embolisi gibi ciddi durumlar olabilir. Morluk ve ödem ise sıktır. Uygun hasta seçimi, sigaranın bırakılması ve talimatlara uyum riskleri azaltır."
+      ],
+      [
+        "Ne zaman spora dönebilirim?",
+        "Hafif yürüyüşler ilk günlerden itibaren önerilir. Hafif egzersize genellikle 2–3 hafta sonra, yoğun ve ağırlık gerektiren spora ise çoğunlukla 4–6 hafta sonra, doktorun onayıyla dönülür. Süre alınan bölge sayısına ve iyileşme hızına göre kişiden kişiye değişir."
+      ]
+    ]
+  },
+  {
+    "slug": "vaser-liposuction",
+    "name": "Vaser Liposuction",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Vaser Liposuction (Ultrason Destekli)",
+    "aciklama": "Yağ dokusunu önce ultrason enerjisiyle gevşetip sonra ince kanüllerle alan Vaser liposuction yönteminin kime uygun olduğunu ve süreci anlatır.",
+    "ozet": "Vaser liposuction, yağ dokusunu önce ultrason enerjisiyle gevşeten, ardından ince kanüllerle alan bir tekniktir. Daha ayrıntılı kontur çalışması gereken bölgelerde değerlendirilir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "2–4 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel veya sedasyon"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1 gece"
+      ],
+      [
+        "Sosyal iyileşme",
+        "5–10 gün"
+      ]
+    ],
+    "hakkinda": [
+      "Vaser liposuction, ultrason enerjisinden yararlanan bir yağ alma yöntemidir. Bölgeye tümesan sıvı verildikten sonra, ucu ultrason titreşimi yayan ince bir prob yağ dokusuna ilerletilir. Bu enerji yağ hücrelerini çevre bağ dokusundan ayırarak gevşetir; gevşeyen yağ daha sonra ince kanüllerle çekilir. İşlem böylece iki aşamalı ilerler: önce gevşetme, sonra aspirasyon. Bu sıralama, özellikle lifli dokuda kanülün daha az zorlanmasına yardımcı olabilir.",
+      "Geleneksel liposuction'dan farkı, yağın çekilmeden önce enerjiyle hazırlanmasıdır. Bu yaklaşım; sırt ve bel yanları gibi lifli, yoğun dokulu bölgelerde ve kas hatlarının belirginleştirilmesi gibi ayrıntılı kontur çalışmalarında düşünülebilir. Ultrason ısı ürettiği için enerji süresi dikkatle sınırlandırılır; yanık, sıvı birikimi ve cilt yüzeyinde pürüz bu tekniğe özgü dikkat noktalarıdır. Bu nedenle ayarların doğru yapılması yöntemin güvenliği açısından önemlidir.",
+      "Vaser de kilo verme yöntemi değildir. Bazı kişilerde cildin hafifçe toparlanmasına katkı sağlayabilir, ancak bu etki kişiye göre değişir ve belirgin cilt fazlalığını gidermez. İki yöntem arasındaki seçim, bölgenin doku yapısına ve hedeflenen kontura göre muayenede yapılır; her hasta için ultrason desteği gerekmez. Ameliyat sonrası kompresyon, ödem takibi ve kilo dengesi, sonucun görünümünde en az teknik kadar rol oynar."
+    ],
+    "uygun_giris": "Ultrason destekli yöntem herkes için gerekli değildir; geleneksel liposuction çoğu kişide yeterli olabilir. Seçim, bölgenin doku yapısına ve hedeflenen kontur ayrıntısına göre muayenede yapılır.",
+    "uygun": [
+      "Yoğun, lifli doku nedeniyle zor şekillenen bölgesi olanlar",
+      "Kas hatlarının belirgin görünmesini hedefleyen, ince kontur beklentisi olanlar",
+      "İdeal kiloya yakın ve cildi yeterince esnek olanlar",
+      "Önceki bir yağ alma sonrası sertlik veya düzensizlik gelişen bölgesi olanlar",
+      "Uzun süren bir ameliyat için genel sağlığı uygun olanlar"
+    ],
+    "surec": [
+      [
+        "Ön muayene ve yöntem seçimi",
+        "Bölgenin yağ dokusu ve cilt yapısı elle ve gözle değerlendirilir. Geleneksel liposuction mu yoksa ultrason destekli yöntem mi uygun olduğu, hedeflenen kontur düzeyi ve genel sağlık durumu birlikte konuşulur. Tahliller ve ilaç düzenlemeleri bu aşamada planlanır."
+      ],
+      [
+        "Hazırlık",
+        "Sigara ve nikotin ameliyattan önce bırakılmalıdır; kan sulandırıcılar ve bazı takviyeler doktorun önerisiyle kesilir. Açlık talimatları verilir. Ameliyat günü hedef bölgeler ayakta işaretlenir ve ameliyat sonrası giyilecek kompresyon giysisi için ölçü alınır."
+      ],
+      [
+        "Ameliyat günü",
+        "Tümesan sıvı verildikten sonra ultrason probu ile yağ dokusu gevşetilir, ardından ince kanüllerle aspirasyon yapılır. Ultrason süresi bölgeye göre sınırlandırılır ve giriş noktalarındaki cilt ısıya karşı korunur. İşlem sonunda küçük kesiler kapatılır ve kompresyon giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Ödem, morluk ve hassasiyet ilk günlerde belirgindir. Kompresyon giysisi giyilir, kısa yürüyüşler önerilir; ayakta durma ve oturma süreleri kademeli artırılır. Ağrı kesicilerle rahatlama sağlanır; sıvı birikimi ve cilt ısınmasına bağlı değişiklikler kontrollerde dikkatle izlenir."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde, sonraki kontroller haftalar içinde yapılır. Sıvı birikimi, cilt yüzeyi ve giysi uyumu izlenir; gerekirse lenf drenajı ve ek bakım önerilir. Gerekli görülürse ek kontroller planlanır. Son şekil aylar içinde oturur."
+      ]
+    ],
+    "iyilesme": [
+      "İlk günlerde bölgede ödem, morluk ve gerginlik görülür; ultrason kullanılan bölgelerde ödem daha belirgin olabilir. Kompresyon giysisi doktorun belirttiği süre boyunca giyilir. Kısa yürüyüşler ilk günden başlar. Masa başı işlere çoğu kişi bir ilâ iki hafta içinde dönebilir; bu süre bölge sayısına göre değişir.",
+      "İyileşme sürecinde bölgede sertlik hissi ya da ele gelen sert alanlar oluşabilir; bunlar çoğunlukla haftalar ve aylar içinde yumuşar. Masaj ve lenf drenajı gibi uygulamalar doktorun onayıyla yapılmalıdır. Yoğun egzersize genellikle 4–6 hafta sonra dönülür. Son şekil ödem çözüldükçe, çoğunlukla birkaç ay içinde oturur."
+    ],
+    "sss": [
+      [
+        "Vaser, geleneksel liposuction'dan nasıl farklıdır?",
+        "Fark, yağ alınmadan önce ultrason enerjisiyle gevşetilmesidir. Geleneksel yöntemde yağ doğrudan kanülle çekilir. Hangisinin uygun olduğu bölgenin doku yapısına, hedeflenen kontura ve genel sağlığa göre belirlenir; bir yöntemin her durumda diğerinden üstün olduğu söylenemez."
+      ],
+      [
+        "Vaser ile cilt sıkılaşır mı?",
+        "Bazı kişilerde ultrason ısısının cildin toparlanmasına sınırlı katkısı olabilir; ancak bu etki kişiye göre değişir ve sarkmış cildi düzeltmez. Belirgin gevşeklik varsa germe ameliyatı gerekebilir. Beklenti muayenede gerçekçi biçimde konuşulmalıdır."
+      ],
+      [
+        "Vaser'in riskleri nelerdir?",
+        "Anestezi riskleri, kanama, enfeksiyon, sıvı birikimi, uyuşukluk, cilt yüzeyinde düzensizlik ve asimetri görülebilir. Ultrasona özgü olarak giriş noktalarında ısı kaynaklı yanık ya da doku hasarı nadir de olsa mümkündür. Derin ven trombozu gibi ciddi durumlar çok nadirdir; riskler muayenede ayrıca anlatılır."
+      ],
+      [
+        "Ameliyat sonrası sertlik normal mi?",
+        "Evet, ultrason uygulanan bölgelerde haftalarca sürebilen sertlik ve hassasiyet görülebilir. Bu, iyileşme sürecinin bir parçasıdır ve çoğunlukla zamanla yumuşar. Sertlik artıyor, kızarıklık veya ateş eşlik ediyorsa gecikmeden doktora başvurulmalıdır."
+      ],
+      [
+        "Ne zaman spora dönebilirim?",
+        "Yürüyüş ilk günlerden başlar. Hafif egzersize 2–3 hafta sonra, yoğun egzersize genellikle 4–6 hafta sonra doktorun onayıyla dönülür. Ultrason kullanılan geniş bölgelerde bu süre uzayabilir."
+      ],
+      [
+        "Alınan yağ geri gelir mi?",
+        "Alınan bölgedeki yağ hücreleri sayıca azalır, ancak kalan hücreler kilo alımıyla büyüyebilir. Sonuç, ameliyat sonrası kilonun korunmasıyla ilişkilidir. Hormonal değişimler ve yaşlanma da vücut yağ dağılımını zamanla etkileyebilir."
+      ]
+    ]
+  },
+  {
+    "slug": "vaserle-karin-estetigi",
+    "name": "Vaserle Karın Estetiği",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Vaserle Karın Estetiği",
+    "aciklama": "Karın ve bel çevresindeki yağ dokusunu ultrason destekli liposuction ile inceltip karın hatlarını şekillendiren işlemin kime uygun olduğunu anlatır.",
+    "ozet": "Vaserle karın estetiği, üst ve alt karın ile bel yanlarındaki yağ dokusunun ultrason destekli yöntemle alınmasıdır. Cilt gevşekliği ve kas ayrışmasını düzeltmez.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "2–3 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel veya sedasyon"
+      ],
+      [
+        "Korse",
+        "Genellikle 4–6 hafta"
+      ],
+      [
+        "İşe dönüş",
+        "Yaklaşık 5–7 gün"
+      ]
+    ],
+    "hakkinda": [
+      "Vaserle karın estetiği, orta bölgeye özel planlanmış bir liposuction uygulamasıdır. Üst karın, alt karın, bel yanları ve gerekirse sırt çevresi birlikte değerlendirilir. Yağ dokusu önce ultrason enerjisiyle gevşetilir, ardından ince kanüllerle alınır. Amaç, karından belden sırta uzanan çizginin dengeli biçimde incelmesidir. Küçük kesiler genellikle göbek çevresi ve alt karın gibi gizlenebilen noktalara yerleştirilir.",
+      "Bu bölgede yağ dokusu çoğunlukla hem cilt altında hem de karın organlarının çevresinde (iç yağ) bulunur. İşlem yalnızca cilt altındaki yağı alır; iç yağı azaltmaz. Kas hatlarının belirginleştirilmesi için yağ tabakası ince bir kontur çalışmasıyla düzenlenebilir; ancak sonuç kişinin kas yapısına, yağ oranına ve doku özelliklerine göre değişir. Bu nedenle işlem öncesinde beklenen sonucun sınırları açıkça konuşulur.",
+      "Karındaki sorun yağ değil de gevşemiş cilt ya da karın kaslarının ayrışmasıysa, liposuction tek başına yeterli olmaz. Bu durumlarda Karın Germe (Abdominoplasti) sayfasında anlatılan ameliyat gerekebilir. Doğum sonrası ya da büyük kilo kaybı sonrası karın görünümünde bu iki sorun sık birlikte görülür. Muayenede cilt kalitesi, kas ayrışması ve fıtık varlığı değerlendirilerek doğru işlem seçilir."
+    ],
+    "uygun_giris": "Karın bölgesine odaklı ultrason destekli yağ alma, cildi görece sıkı olan ve karın duvarında belirgin ayrışma ya da fıtık bulunmayan kişiler için düşünülür.",
+    "uygun": [
+      "Karın ve bel çevresinde yoğun yağ birikimi olanlar",
+      "Cildi görece sıkı, belirgin çatlağı ve sarkması olmayanlar",
+      "Karın kası ayrışması ya da fıtığı bulunmayanlar",
+      "İdeal kiloya yakın, kilosu stabil olanlar",
+      "Kas hatlarını belirginleştiren bir kontur çalışması isteyenler"
+    ],
+    "surec": [
+      [
+        "Muayene ve karın değerlendirmesi",
+        "Karın duvarı, cilt esnekliği, yağ kalınlığı ve olası kas ayrışması ya da fıtık muayeneyle değerlendirilir; gerekirse görüntüleme istenir. Liposuction mu yoksa germe ameliyatı mı gerektiği bu aşamada netleşir. Hedefler ve beklentiler konuşulur."
+      ],
+      [
+        "Hazırlık",
+        "Ameliyattan önce sigara ve nikotin ürünleri bırakılır; kan sulandırıcı ilaçlar ve bazı takviyeler için doktorun önerisine uyulur. Tahliller tamamlanır ve açlık talimatları yazılı olarak verilir. Ameliyat günü karın, bel ve sırt bölgesi ayakta işaretlenir; ameliyat sonrası kullanılacak korse planlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "Anesteziden sonra tümesan sıvı verilir, ultrason probu ve ince kanüllerle bölgeler sırayla çalışılır. Karın, bel yanları ve sırt çevresi bütünlük içinde şekillendirilir; süre bölgelerin genişliğine göre değişir. Kesiler küçük dikişlerle kapatılır ve korse giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Karında ödem, gerginlik ve morluk beklenir; sırt ve bel yanlarında da hassasiyet olabilir. Korse sürekli giyilir, kısa yürüyüşler yapılır. Ağrı ve ödem kontrol altında tutulur; kesilerden gelen akıntı için ped kullanılır."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde, sonrakiler haftalar içinde yapılır. Sıvı birikimi, cilt yüzeyi ve korse uyumu izlenir; gerekirse lenf drenajı gibi destek bakımlar planlanır. Karın bölgesindeki şişlik ve sertlik zamanla azalır; son şekil aylar içinde belirginleşir."
+      ]
+    ],
+    "iyilesme": [
+      "İlk haftada karında şişlik, morluk ve sertlik beklenir. Korse çoğunlukla 4–6 hafta giyilir ve ödemin çözülmesine yardımcı olur. Dik durmak ve kısa yürüyüşler yapmak rahatlatır. Ofis işlerine çoğu kişi bir hafta civarında dönebilir; geniş alanlarda bu süre biraz uzayabilir.",
+      "Ağır kaldırma ve karın kaslarını zorlayan egzersizler genellikle 4–6 hafta sonra, doktor onayıyla başlar. Ödem karında ve bel yanlarında aylarca hafifçe sürebilir; son görünüm genellikle üçüncü aydan itibaren belirginleşir. Hamilelik, kilo değişimi ve yaşlanma karın şeklini sonradan etkileyebilir."
+    ],
+    "sss": [
+      [
+        "Vaserle karın estetiği karın germenin yerine geçer mi?",
+        "Hayır. Liposuction yalnızca yağ dokusunu alır; gevşemiş cildi ya da ayrışmış karın kaslarını toparlamaz. Karında cilt fazlalığı veya kas ayrışması varsa karın germe daha uygun bir seçenek olabilir. Hangisinin gerektiği muayenede belirlenir."
+      ],
+      [
+        "Doğum sonrası gevşek karın düzelir mi?",
+        "Sorun yalnızca yağ birikimiyse düzelebilir. Doğum sonrası çoğu zaman cilt gevşekliği ve kas ayrışması da eşlik eder; bunlar yağ alma ile düzelmez. Bu nedenle doğum sonrası karın görünümü için önce karın duvarı değerlendirilir; gerekirse karın germe ya da Anne Estetiği planlanır."
+      ],
+      [
+        "Karında kas hatları belirginleşir mi?",
+        "Kas hatlarının görünürlüğü kişinin kas yapısına, yağ oranına ve doku özelliklerine bağlıdır. Yağ tabakası inceltilerek hatlar daha belirgin hale getirilebilir; ancak herkes için aynı düzeyde sonuç beklenemez. Beklentiler muayenede gerçekçi biçimde konuşulur."
+      ],
+      [
+        "Riskleri nelerdir?",
+        "Karın bölgesinde en dikkat gerektiren risk, kanülle karın duvarının delinmesi ve iç organ yaralanmasıdır; çok nadirdir ancak ciddidir. Bunun dışında kanama, enfeksiyon, sıvı birikimi, uyuşukluk, cilt yüzeyinde düzensizlik, asimetri ve ultrasona bağlı yanık görülebilir. Derin ven trombozu için önlem alınır; riskler muayenede ayrıca anlatılır."
+      ],
+      [
+        "Ameliyattan sonra karnım şişkin kalır mı?",
+        "İlk haftalarda şişlik normaldir ve karın aylar içinde yatışır. Sertlik ve düzensizlik hissi bir süre devam edebilir. Şişlik bir taraflı ve ağrılıysa ya da ateş eşlik ediyorsa sıvı birikimi ya da enfeksiyon açısından hemen doktora başvurulmalıdır."
+      ],
+      [
+        "Ne zaman spora başlayabilirim?",
+        "Hafif yürüyüş ilk günlerden başlar. Karın kaslarını zorlamayan hafif egzersizlere 2–3 hafta sonra, ağırlık ve karın egzersizlerine genellikle 4–6 hafta sonra doktor onayıyla başlanır. Süre kişiye ve işlem yapılan alanın genişliğine göre değişir."
+      ]
+    ]
+  },
+  {
+    "slug": "vaserle-bacak-estetigi",
+    "name": "Vaserle Bacak Estetiği",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Vaserle Bacak Estetiği",
+    "aciklama": "Dış-iç uyluk, diz ve baldır çevresindeki yağ birikimlerini ultrason destekli liposuction ile şekillendiren işlemin kime uygun olduğunu anlatır.",
+    "ozet": "Vaserle bacak estetiği, uyluk, diz çevresi ve baldırdaki yağ dokusunun ultrason destekli yöntemle alınarak bacak hatlarının dengelenmesidir. Cilt fazlalığını gidermez.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "2–4 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel veya spinal"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1 gece"
+      ],
+      [
+        "Kompresyon",
+        "Genellikle 6–8 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Vaserle bacak estetiği, bacaklarda yağ birikimi olan bölgelere özel planlanan bir liposuction uygulamasıdır. Dış uyluk, iç uyluk, ön ve arka uyluk, diz çevresi ve baldır gibi bölgeler birlikte değerlendirilebilir. Yağ dokusu önce ultrason enerjisiyle gevşetilir, ardından ince kanüllerle alınır; amaç iki bacağın simetrik ve orantılı bir hatta ulaşmasıdır. Yağ alınacak bölgeler ayakta yapılan muayenede işaretlenir.",
+      "Bacak bölgesi, yer çekimi nedeniyle ödemin uzun süre kaldığı bir alandır. Bu yüzden bacak bölgesindeki yağ alma işleminde şişlik gövde bölgelerine göre daha yavaş çözülür ve kompresyon giysisi daha uzun süre giyilir. Cilt altındaki lenf yolları ve damarlara yakın çalışıldığı için işlemin dikkatle planlanması, uygun kanül seçimi ve ölçülü enerji kullanımı gerekir. Varis ve dolaşım sorunları ameliyat öncesinde değerlendirilir.",
+      "Her bacak kalınlığı basit yağ birikimi değildir. Bacaklarda ağrılı, orantısız ve diyetle değişmeyen yağ birikimi lipödem gibi ayrı bir hastalığın belirtisi olabilir ve farklı değerlendirme gerektirir. Cilt sarkması varsa uyluk germe, kemik ya da kas yapısına bağlı şekil sorunlarında ise bacak kontur düzeltme planlanabilir. Her bacak sorunu için aynı işlem uygun değildir; doğru yöntem muayenede belirlenir."
+    ],
+    "uygun_giris": "Bu işlem, bacaklarında bölgesel yağ birikimi olan, cildi yeterince esnek ve damar-lenf sağlığı muayenede uygun bulunan yetişkinler için değerlendirilir.",
+    "uygun": [
+      "Dış ve iç uylukta, diz çevresinde yağ birikimi olanlar",
+      "Diyet ve egzersizle bacaklarında inceleme sağlayamayanlar",
+      "Cildi yeterince esnek olanlar",
+      "Varis ya da dolaşım sorunu muayenede kontrol altında bulunanlar",
+      "Uzun süre kompresyon giymeye hazır olanlar"
+    ],
+    "surec": [
+      [
+        "Muayene ve bacak değerlendirmesi",
+        "Bacak yağ dağılımı, cilt esnekliği, damar durumu ve şişlik öyküsü değerlendirilir. Lipödem şüphesi, varis ya da kronik ödem varsa ek tetkik gerekebilir. Hangi bölgelerin çalışılacağı ve beklentiler bu aşamada konuşulur."
+      ],
+      [
+        "Hazırlık",
+        "Sigara ve nikotin ürünleri ameliyattan önce bırakılır; kan sulandırıcı ve bazı takviyeler konusunda doktorun önerisi izlenir. Pıhtı riskine karşı alınacak önlemler planlanır. Ameliyat günü bacaklar ayakta işaretlenir; kompresyon giysisi ve çorabı ölçüye göre hazırlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "Anestezinin ardından tümesan sıvı verilir, ultrason probu ve ince kanüllerle bölgeler sırayla çalışılır. İki bacak simetrik olacak şekilde ilerlenir ve bölgeler arası geçişin yumuşak olması için çalışma farklı yönlerden sürdürülür. Kesiler küçük dikişlerle kapatılır ve kompresyon giysisi giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Bacaklarda ödem, morluk ve gerginlik belirgindir. Kompresyon giysisi sürekli giyilir; kısa ve sık yürüyüşler kan dolaşımını destekler. Uzun süre hareketsiz kalmaktan kaçınılır. Pıhtı riskine karşı gerekli ilaç ve önlemler uygulanır."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde yapılır; sonraki kontrollerde ödem, cilt yüzeyi ve simetri izlenir. Bacaklardaki şişlik aylarca sürebilir. Gerekirse lenf drenajı planlanır. Son şekil genellikle üçüncü ila altıncı ay arasında belirginleşir."
+      ]
+    ],
+    "iyilesme": [
+      "Bacaklarda ödem ve morluk ilk haftalarda belirgindir; ayak bileğine doğru ilerleyebilir. Kompresyon giysisi genellikle 6–8 hafta giyilir. İlk günlerden itibaren sık ve kısa yürüyüşler önerilir; ayakta çok uzun süre durmaktan ve uzun yolculuklardan kaçınılır. Masa başı işlere genellikle 1–2 hafta içinde dönülebilir.",
+      "Yoğun egzersize genellikle 4–6 hafta sonra, doktor onayıyla başlanır. Bacak bölgesindeki yağ alma işleminde ödem diğer bölgelere göre daha yavaş çözülür; son şekil çoğunlukla birkaç ay içinde oturur. Bu süreçte ödemin geceleri artması ve sertlik hissi görülebilir. Belirgin tek taraflı şişlik, ağrı ya da nefes darlığı olursa hemen doktora başvurulmalıdır."
+    ],
+    "sss": [
+      [
+        "Bacak bölgesinde yağ alma hangi bölgelere yapılır?",
+        "Dış uyluk, iç uyluk, ön ve arka uyluk, diz çevresi ve baldır gibi bölgelere yapılabilir. Ayak bileği çevresi için ayrı bir planlama gerekir. Bölge seçimi vücut oranlarına, cilt kalitesine ve hedefe göre muayenede belirlenir."
+      ],
+      [
+        "Bacak bölgesinde yağ alma cilt sarkması ya da selülit için etkili mi?",
+        "Hayır, yağ alma sarkmış cildi toparlamaz ve selülit görünümünü ortadan kaldırmaz. Elastikiyeti iyi olan ciltte yağ azaldıkça cilt çoğunlukla uyum sağlar. Belirgin sarkma varsa uyluk germe gibi ek bir ameliyat konuşulabilir."
+      ],
+      [
+        "Bacaktaki yağ ağrılı ve diyete yanıt vermiyorsa ne yapılmalı?",
+        "Bacaklarda ağrılı, hassas, morarmaya eğilimli ve diyetle değişmeyen orantısız yağ birikimi lipödemin işareti olabilir. Bu durum standart bir estetik liposuction'dan farklı değerlendirilir. Muayenede ayrım yapılır ve uygun tedavi planlanır."
+      ],
+      [
+        "Riskleri nelerdir?",
+        "Bacaklarda en dikkat gerektiren risk derin ven trombozu ve pıhtının akciğere ulaşmasıdır; bu nedenle hareket, kompresyon ve gerektiğinde ilaçla önlem alınır. Ayrıca kanama, enfeksiyon, sıvı birikimi, uyuşukluk, cilt yüzeyinde düzensizlik ve asimetri görülebilir. Ultrasona bağlı yanık nadirdir."
+      ],
+      [
+        "Bacaklardaki şişlik ne kadar sürer?",
+        "Bacaklarda ödem gövdeye göre daha yavaş çözülür. Belirgin şişlik ilk haftalarda, hafif ödem ise birkaç ay sürebilir. Kompresyon giysisi, yürüyüş ve gerekirse lenf drenajı bu süreyi kolaylaştırır; süre kişiye göre değişir."
+      ],
+      [
+        "Ameliyat sonrası kilo alırsam bacaklarım yine kalınlaşır mı?",
+        "Alınan bölgedeki yağ hücreleri sayıca azalır; ancak kalan hücreler kilo alımıyla büyüyebilir ve bacaklar yeniden dolgunlaşabilir. Sonucun korunması için ameliyat sonrası kilonun dengede tutulması önemlidir."
+      ]
+    ]
+  },
+  {
+    "slug": "vucut-sekillendirme",
+    "name": "Vücut Şekillendirme",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Vücut Şekillendirme",
+    "aciklama": "Birden fazla bölgeyi bir bütün olarak planlayan vücut şekillendirmenin yağ alma, yağ nakli ve germe işlemlerini nasıl birleştirdiğini anlatır.",
+    "ozet": "Vücut şekillendirme, tek bir bölge yerine tüm vücut oranlarına bakan bir planlamadır. Yağ alma, yağ nakli ve gerekirse cilt germe işlemlerinden uygun olanlar bir araya getirilir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Plana göre 2–6 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1–2 gece"
+      ],
+      [
+        "Seans sayısı",
+        "Tek ya da aşamalı"
+      ]
+    ],
+    "hakkinda": [
+      "Vücut şekillendirme, tek bir yönteme verilen ad değil, vücut oranlarını bir bütün olarak ele alan bir planlama yaklaşımıdır. Karın, bel, sırt, kalça, uyluk ve kol gibi birden fazla bölge birlikte değerlendirilir. Amaç yalnızca bir bölgeyi inceltmek değil, bölgeler arasındaki orantıyı ve geçişleri dengelemektir. Plan, kişinin vücut yapısı, cilt kalitesi ve hedefleri doğrultusunda muayenede oluşturulur.",
+      "Plana liposuction ile yağ alma, alınan yağın gerekirse başka bir bölgeye nakli ve cilt fazlalığı varsa germe ameliyatları dahil olabilir. Örneğin yağ fazlalığı olan bir bölgeden alınan doku, hacim isteyen başka bir bölgeyi desteklemek için kullanılabilir. Hangi işlemlerin birlikte yapılacağı, hangilerinin aşamalara bölüneceği genel sağlığa, ameliyat süresine ve alınacak yağ miktarına göre belirlenir.",
+      "Tek bölgeye uygulanan liposuction ile farkı kapsamıdır: orada tek bir bölgenin yağı hedeflenir, burada ise birden fazla işlemin sırası, güvenlik sınırları ve toplam iyileşme yükü birlikte planlanır. Uzun ameliyatlar riski artırabileceği için bazı kişilerde işlemler iki ya da üç aşamaya yayılır. Her aşamanın zamanlaması muayenede birlikte belirlenir. Sonuç ve süre kişiden kişiye değişir."
+    ],
+    "uygun_giris": "Vücut şekillendirme, birden fazla bölgede şekil dengesizliği yaşayan, kilosu ideal aralığa yakın ve genel sağlığı uygun yetişkinler için muayenede planlanır.",
+    "uygun": [
+      "Birden fazla bölgede yağ birikimi ya da orantı dengesizliği olanlar",
+      "Kilosu ideal aralığa yakın ve birkaç aydır stabil olanlar",
+      "Genel sağlığı uzun bir ameliyata ya da aşamalı bir plana uygun olanlar",
+      "Sigarayı bırakmaya ve iyileşme sürecine zaman ayırmaya hazır olanlar",
+      "Sonucun aşamalara bağlı olabileceğini bilen, gerçekçi beklentisi olanlar"
+    ],
+    "surec": [
+      [
+        "Kapsamlı muayene ve planlama",
+        "Vücut oranları ayakta değerlendirilir; yağ dağılımı, cilt kalitesi, kilo geçmişi ve genel sağlık durumu incelenir. Hedefler konuşulur ve hangi bölgelerde hangi işlemin (yağ alma, yağ nakli, germe) gerektiği belirlenir. İşlemlerin tek seansta mı aşamalı mı yapılacağı bu aşamada netleşir."
+      ],
+      [
+        "Hazırlık",
+        "Kapsamlı tahliller ve gerekirse ek tetkikler istenir. Sigara ve nikotin bırakılır; kan sulandırıcılar ve bazı takviyeler doktorun önerisine göre kesilir. Pıhtı riskine karşı önlemler, ameliyat sonrası bakım için yardım ve izin planı önceden yapılır."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel anestezi altında plan sırasına göre ilerlenir: önce yağ alınan bölgeler çalışılır, gerekirse yağ nakli ve germe işlemleri yapılır. Toplam ameliyat süresi ve alınan yağ miktarı güvenlik sınırları içinde tutulur. İşlem sonunda gerekirse dren ve kompresyon giysisi uygulanır."
+      ],
+      [
+        "İlk günler",
+        "Hastanede gözlem sürer; ağrı, ödem ve hareketlilik takip edilir. Pıhtı riskini azaltmak için erken ve kısa yürüyüşler yapılır. Drenler varsa günler içinde çıkarılır. Kompresyon giysisi sürekli giyilir; bakım talimatları taburculuk öncesinde ayrıntılı anlatılır."
+      ],
+      [
+        "Kontroller ve aşamalar",
+        "Kontroller ilk günlerde ve haftalar içinde yapılır; ödem, yara iyileşmesi ve simetri izlenir. İkinci bir aşama planlanmışsa, iyileşme tamamlandıktan sonra, genellikle aylar sonra yapılır. Bütünsel görünüm, tüm aşamalar bittikten sonra aylar içinde oturur."
+      ]
+    ],
+    "iyilesme": [
+      "İyileşme süreci, birleştirilen işlemlerin türüne göre değişir. Yalnızca yağ alma içeren planlarda toparlanma daha hızlıdır; germe ameliyatları eklendiğinde ilk haftalarda hareket kısıtlanır ve günlük işlerde yardım gerekebilir. Ödem, morluk ve gerginlik beklenir; kompresyon giysisi haftalarca giyilir. Yağ nakli yapılan bölgede baskıdan kaçınılması için ayrıca talimat verilir.",
+      "Masa başı işlere çoğu kişi 1–3 hafta içinde dönebilir; ağır kaldırma ve yoğun egzersiz için genellikle 4–6 hafta ya da daha uzun beklenir. Ödemin büyük kısmı ilk haftalarda çözülür; son şekil ve nakledilen yağın kalan kısmı ise aylar içinde belli olur. Kilonun korunması sonucun korunmasında belirleyicidir."
+    ],
+    "sss": [
+      [
+        "Vücut şekillendirme ile liposuction aynı şey mi?",
+        "Hayır. Liposuction tek bir yöntemdir ve genellikle belirli bir bölgenin yağını alır. Vücut şekillendirme ise birden fazla bölgeyi ve gerekirse yağ nakli ya da germe gibi işlemleri birlikte planlayan geniş bir yaklaşımdır. Bazı kişilerde yalnızca liposuction yeterli olabilir."
+      ],
+      [
+        "Tüm işlemler tek seansta yapılır mı?",
+        "Her zaman değil. Uzun anestezi süresi ve geniş cerrahi alan riski artırabileceği için plan bazen iki ya da üç aşamaya bölünür. Birleşik ya da aşamalı yaklaşım kararı genel sağlığa, kilo durumuna ve işlemlerin kapsamına göre muayenede verilir."
+      ],
+      [
+        "Önce kilo mu vermeliyim?",
+        "Vücut şekillendirme kilo verme yöntemi değildir; genellikle ideal kiloya yakın ve kilosu stabil olduktan sonra planlanır. Kilo verme planı varsa ameliyatı ertelemek sonucu daha öngörülebilir kılar. Kilo değişimi sonucu etkiler; bu konu muayenede ele alınır."
+      ],
+      [
+        "Riskleri nelerdir?",
+        "Anestezi riskleri, kanama, enfeksiyon, sıvı birikimi, yara iyileşmesinde gecikme, uyuşukluk ve asimetri görülebilir. Birden fazla işlem birleştirildiğinde derin ven trombozu ve akciğere pıhtı atma riski artabilir; bunun için önlem alınır. Kapsam genişledikçe riskler de artar, bu yüzden hasta seçimi önemlidir."
+      ],
+      [
+        "Yağ nakli yapılırsa nakledilen yağın hepsi kalır mı?",
+        "Nakledilen yağın bir kısmı ilk aylarda emilir; ne kadarının kalacağı kişiye ve bölgeye göre değişir ve önceden tam olarak söylenemez. Bazen ek bir seans gerekebilir. Sonuç, nakil sonrası talimatlara uyum ve kilonun korunmasıyla da ilişkilidir."
+      ],
+      [
+        "Sonuç ne zaman belli olur?",
+        "Ödem ilk haftalarda önemli oranda azalır ancak son şekil aylar içinde oturur. Aşamalı bir plan varsa tüm aşamalar bittikten sonra bütünsel görünüm değerlendirilir. Süre, işlemlerin kapsamına ve kişinin iyileşme hızına göre değişir."
+      ]
+    ]
+  },
+  {
+    "slug": "karin-germe",
+    "name": "Karın Germe (Abdominoplasti)",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Karın Germe (Abdominoplasti)",
+    "aciklama": "Gevşemiş karın cildini ve ayrışmış karın kaslarını toparlayan karın germe (abdominoplasti) ameliyatının kime uygun olduğunu ve süreci anlatır.",
+    "ozet": "Karın germe (abdominoplasti), alt karındaki fazla cildin alınması ve ayrışmış karın kaslarının onarılmasıyla karın duvarının toparlandığı bir ameliyattır.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 2–4 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1–2 gece"
+      ],
+      [
+        "Korse",
+        "Genellikle 4–6 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Karın germe (abdominoplasti), gebelik, kilo değişimi ya da yaşlanma sonucu gevşeyen karın duvarını toparlayan bir ameliyattır. Alt karında, kasık hizasının hemen üzerinde yatay bir kesi yapılır; göbek çevresinden ayrılır ve fazla cilt ile yağ dokusu çıkarılır. Cilt aşağı doğru çekilerek kapatılır, göbek ise yeni konumunda dışarı alınır. Ameliyat genellikle genel anestezi altında yapılır ve birkaç saat sürer.",
+      "Ameliyatın önemli bir parçası karın kaslarının onarımıdır. Gebelik ve kilo değişimi sırasında iki düz karın kası arasındaki bağ dokusu gevşeyebilir; bu duruma diyastaz denir. Ayrışma dikişle toparlanarak karın duvarı desteklenir. Fazlalık yalnızca göbek altındaysa daha küçük kapsamlı mini karın germe, göbek üstünü de kapsıyorsa tam karın germe planlanır; gerekirse liposuction eklenebilir.",
+      "Karın germe kilo verme ameliyatı değildir. Ameliyat izi kalıcıdır; kesi çizgisi iç çamaşırı hizasına yerleştirilmeye çalışılır, zamanla soluklaşır ancak tamamen kaybolmaz. İleride gebelik planı varsa karın duvarı yeniden gerileceğinden sonuç etkilenebilir; bu yüzden zamanlama muayenede konuşulur. Liposuction'dan farkı, yağ dokusunun yanında cilt ve kas yapısına da müdahale etmesidir; iki işlem bazen birlikte yapılır."
+    ],
+    "uygun_giris": "Karın germe, karında cilt fazlalığı ya da kas ayrışması bulunan, kilosu ideal aralığa yakın ve stabil yetişkinler için değerlendirilir. Yeni gebelik planı varsa ameliyat genellikle ertelenir.",
+    "uygun": [
+      "Gebelik ya da kilo kaybı sonrası karında sarkan cilt fazlalığı olanlar",
+      "Karın kaslarında ayrışma (diyastaz) olanlar",
+      "Egzersiz ve diyetle düzelmeyen göbek altı sarkması olanlar",
+      "Kilosu ideal aralığa yakın ve stabil olanlar",
+      "Sigarayı bırakabilen ve yakın dönemde gebelik planı olmayanlar"
+    ],
+    "surec": [
+      [
+        "Ön muayene ve planlama",
+        "Karın cildi, yağ dokusu, kas ayrışması ve fıtık varlığı muayene edilir; gerekirse görüntüleme istenir. Doğum planı, kilo hedefi ve geçirilmiş karın ameliyatları sorgulanır. Mini ya da tam karın germe seçimi ve ek liposuction ihtiyacı bu aşamada konuşulur."
+      ],
+      [
+        "Hazırlık",
+        "Sigara ve nikotin, yara iyileşmesini bozduğu için ameliyattan haftalar önce bırakılır. Kan sulandırıcı ilaçlar ve bazı takviyeler için doktorun yönlendirmesi izlenir. Tahliller tamamlanır ve pıhtı riskine karşı alınacak önlemler belirlenir. Ameliyat sonrası evde yardım ve izin önceden düzenlenir."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel anestezi altında kesi alt karında yapılır, cilt ve yağ dokusu kaldırılır, gerekirse karın kasları dikilerek onarılır. Fazla cilt çıkarılır, göbek yeni konumuna alınır ve kesi katlar halinde kapatılır. Sıvı birikimini azaltmak için bir ya da iki dren konabilir; ardından korse giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Hastanede gözlem sürer; ağrı kontrol edilir ve erken yürüyüş teşvik edilir. İlk günlerde hafif öne eğik yürümek gerekebilir. Drenler genellikle günler içinde çıkarılır. Korse sürekli giyilir; pıhtıyı önlemek için ilaç ve hareket planı uygulanır."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde yapılır; yara, sıvı birikimi ve göbek bölgesi izlenir. Dikiş takibi haftalar içinde sürer. Skar bakımı ve ek öneriler kontrollerde konuşulur. Karındaki şişlik ve sertlik aylar içinde yatışır; son şekil bu sürede oturur."
+      ]
+    ],
+    "iyilesme": [
+      "İlk haftalarda karında gerginlik, şişlik, morluk ve uyuşukluk beklenir; çoğu kişi ilk günlerde dik durmakta zorlanır. Korse genellikle 4–6 hafta giyilir. Hafif yürüyüşler erken başlar, ancak ağır kaldırma ve karın kaslarını zorlayan hareketlerden kaçınılır. Masa başı işlere çoğu kişi 2–3 hafta içinde dönebilir; bu süre kişiye göre değişir.",
+      "Yoğun egzersiz ve ağır kaldırma için genellikle 6 hafta beklenir. Ödem ve uyuşukluk aylarca hafifçe sürebilir; kesi izi başlangıçta kırmızı ve kabarıktır, zamanla yatışır ve soluklaşır ancak kalıcıdır. Son şekil çoğunlukla altıncı ay civarında oturur. Sigara ve belirgin kilo değişimi sonucu olumsuz etkileyebilir."
+    ],
+    "sss": [
+      [
+        "Karın germe ile liposuction arasındaki fark nedir?",
+        "Liposuction yalnızca yağ dokusunu alır; karın germe ise fazla cildi çıkarır ve gerekirse karın kaslarını onarır. Sorun yağ birikimiyse liposuction, cilt fazlalığı ve kas ayrışması varsa karın germe gerekir. Birçok kişide ikisi birlikte planlanır; seçim muayenede yapılır."
+      ],
+      [
+        "Ameliyat izi nerede kalır, ne kadar belli olur?",
+        "Kesi alt karında, iç çamaşırı ya da bikini hizasına yakın bir çizgiye yerleştirilmeye çalışılır; ayrıca göbek çevresinde ince bir iz oluşur. İz kalıcıdır, zamanla soluklaşır ancak kaybolmaz. Görünümü cilt yapısına, yara iyileşmesine ve bakıma göre kişiden kişiye değişir."
+      ],
+      [
+        "Ameliyat sonrası ağrı olur mu?",
+        "İlk günlerde karın bölgesinde ağrı ve gerginlik olur; ağrı kesicilerle kontrol altına alınır ve haftalar içinde belirgin azalır. Ayağa kalkarken ve öksürürken ağrı artabilir. Şiddeti kişiye göre değişir."
+      ],
+      [
+        "Karın germenin riskleri nelerdir?",
+        "Kanama, enfeksiyon, sıvı birikimi, yara ayrılması, göbek çevresinde sorun, uyuşukluk ve derin ven trombozu görülebilir. Sigara kullananlarda yara iyileşmesi sorunları belirgin artar. Bazen düzeltme ameliyatı gerekebilir. Riskler muayenede ayrıntılı konuşulur."
+      ],
+      [
+        "Doğumdan sonra ne zaman yaptırılabilir, yeniden gebelik olursa ne olur?",
+        "Karın germe genellikle doğum ve emzirme tamamlandıktan, kilo stabil olduktan sonra düşünülür. Ameliyat sonrası gebelik mümkündür ancak karın duvarı yeniden gerilir ve sonuç bozulabilir; bu yüzden yeni gebelik planı varsa ameliyat genellikle ertelenir."
+      ],
+      [
+        "Mini karın germe ne zaman yeterli olur?",
+        "Fazlalık yalnızca göbek altında, cilt ve kas gevşekliği sınırlıysa mini karın germe düşünülebilir; kesi daha kısadır ve göbek genellikle yerinde kalır. Göbek üstü fazlalık ya da yaygın kas ayrışması varsa tam karın germe gerekir. Seçim muayenede yapılır."
+      ]
+    ]
+  },
+  {
+    "slug": "360-body-lift",
+    "name": "360° Body Lift",
+    "kategori": "Vücut Estetiği",
+    "baslik": "360° Body Lift (Çevresel Vücut Germe)",
+    "aciklama": "Belin çevresindeki cilt ve yağ fazlalığını karın, bel, sırt ve kalça hizasında alan 360° body lift ameliyatının kime uygun olduğunu anlatır.",
+    "ozet": "360° body lift, belin etrafını saran bir kesiyle karın, bel yanları, sırt ve kalçadaki fazla cildi alarak gövdeyi çevresel olarak toparlayan kapsamlı bir ameliyattır.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 4–7 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 2–4 gece"
+      ],
+      [
+        "Sosyal iyileşme",
+        "Yaklaşık 3–5 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "360° body lift, gövdenin alt kısmını çevresel olarak ele alan bir cilt ve yağ dokusu çıkarma ameliyatıdır. Belin etrafında kuşak gibi ilerleyen bir kesiyle ön karın, bel yanları, sırt ve kalça üstündeki fazla doku birlikte çıkarılır. Ardından cilt yukarı ve arkaya doğru çekilerek yeniden şekillendirilir. Amaç, gövde çevresinde dengeli ve bütünlüklü bir çizgi oluşturmaktır.",
+      "Karın Germe ameliyatından farkı, yalnızca karın ön duvarına değil, belin tüm çevresine uygulanmasıdır. Büyük kilo kaybından sonra olduğu gibi karında olduğu kadar sırtta ve kalçada da cilt fazlalığı varsa, tek bir ameliyatla çevresel toparlanma hedeflenir. Kalça ve dış uyluk çevresinde bir miktar kaldırma etkisi de görülebilir. Gerekirse karın kasları da onarılır.",
+      "Ameliyatın kapsamı geniş olduğundan süre uzundur; kanama ve yara iyileşmesi sorunları diğer ameliyatlara göre daha sık görülebilir. Bu yüzden genellikle kilosu uzun süredir stabil olan, genel sağlığı iyi ve sigara içmeyen kişilerde düşünülür. Bazı kişilerde işlem ön ve arka olarak iki aşamaya ayrılır. Ameliyat izi, bel çevresini saran kalıcı bir izdir."
+    ],
+    "uygun_giris": "360° body lift, özellikle büyük kilo kaybı sonrasında gövde çevresinde sarkan cilt fazlalığı olan ve kilosu uzun süredir stabil kişiler için değerlendirilir. Uygunluk kapsamlı muayeneyle belirlenir.",
+    "uygun": [
+      "Büyük kilo kaybı sonrası karın, bel ve sırtta sarkan cilt fazlalığı olanlar",
+      "Bel çevresinde kuşak biçiminde cilt ve yağ fazlalığı olanlar",
+      "Kilosu genellikle en az 6 aydır stabil olanlar",
+      "Beslenme durumu ve kan değerleri ameliyata uygun olanlar",
+      "Sigara içmeyen ve uzun bir ameliyata sağlığı uygun olanlar",
+      "Bel çevresindeki kalıcı izi kabul edebilenler"
+    ],
+    "surec": [
+      [
+        "Kapsamlı muayene",
+        "Karın, bel, sırt ve kalça bölgesindeki cilt fazlalığı, kilo geçmişi, beslenme düzeni ve genel sağlık durumu ayrıntılı değerlendirilir. Kan tahlilleri (kansızlık, protein düzeyi gibi) ve gerekirse ek tetkikler istenir. Ameliyatın tek seans mı iki aşama mı olacağı konuşulur."
+      ],
+      [
+        "Hazırlık",
+        "Kilonun stabil olması, vitamin ve protein yeterliliği ve sigaranın bırakılması önemlidir. Kan sulandırıcılar ve bazı takviyeler doktorun önerisiyle kesilir. Kan kaybı olasılığına karşı hazırlık yapılır, pıhtı riskine karşı önlemler planlanır. Ameliyat sonrası yardım ve izin önceden düzenlenir."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel anestezi altında ameliyat uzun sürebilir; önce arka, sonra ön bölgeler çalışılır ve bunun için hasta sırtüstü ve yüzüstü konumlar arasında çevrilir ya da ameliyat iki aşamaya bölünür. Fazla cilt çıkarılır, doku bel çevresinde yeniden çekilerek kapatılır. Drenler ve korse uygulanır."
+      ],
+      [
+        "Hastanede izlem ve ilk günler",
+        "Birkaç gün hastanede gözlem gerekir. Ağrı, kanama, drenaj ve pıhtı riski yakından izlenir; erken ve kısa yürüyüşler yapılır. Drenler günlerce kalabilir. Korse sürekli giyilir; yatış ve oturma düzeni için ayrıntılı talimat verilir."
+      ],
+      [
+        "Kontroller",
+        "Kontroller sık aralıklarla başlar; yara iyileşmesi, sıvı birikimi ve dikişler izlenir. Yara kenarlarında ayrılma gibi sorunlar bu dönemde fark edilir ve tedavi edilir. Skar bakımı planlanır. Son şekil ve iz görünümü aylar içinde oturur; ikinci aşama gerekliyse bu dönemden sonra yapılır."
+      ]
+    ],
+    "iyilesme": [
+      "İlk haftalar zorlayıcı olabilir: ödem, morluk, gerginlik ve yaygın uyuşukluk beklenir; hareket kısıtlıdır ve günlük işlerde yardıma ihtiyaç olur. Korse çoğunlukla 6 hafta civarında giyilir. Sırt ve kalçadaki yaraya baskı yapılmaması için yatış ve oturuş talimatlarına uyulur. Hafif yürüyüşler erken başlar.",
+      "Masa başı işlere çoğu kişi 3–5 hafta içinde dönebilir; ağır kaldırma ve spor için genellikle 6–8 hafta ya da daha uzun beklenir. Bel çevresindeki iz başlangıçta kırmızı ve kabarıktır, zamanla soluklaşır ancak kalıcıdır. Ödem ve sertlik aylarca sürebilir; son şekil genellikle 6–12 ay arasında oturur."
+    ],
+    "sss": [
+      [
+        "360° body lift ile karın germe arasındaki fark nedir?",
+        "Karın germe karnın ön yüzündeki fazlalığı hedefler. Body lift ise belin tüm çevresine uygulanır; karına ek olarak bel yanlarını, sırtı ve kalça üstünü de kapsar. Sorun yalnızca karın önündeyse karın germe yeterli olabilir; çevresel fazlalıkta body lift düşünülür."
+      ],
+      [
+        "Kilo verme sürecinde ne zaman yaptırılmalı?",
+        "Kilosu hedefe ulaşmış ve genellikle en az 6 ay stabil kalmış kişilerde düşünülür; ameliyattan sonraki büyük kilo değişimi sonucu bozabilir. Büyük kilo kaybından sonra beslenme eksiklikleri varsa önce bunların giderilmesi gerekir."
+      ],
+      [
+        "Ameliyatın riskleri nelerdir?",
+        "Kapsamı geniş bir ameliyat olduğundan kanama, yara kenarlarında ayrılma, sıvı birikimi, enfeksiyon, derin ven trombozu ve uyuşukluk daha sık görülebilir. Nadiren kan nakli gerekebilir. Sigara ve yetersiz beslenme riski artırır. Bu riskler ameliyat öncesinde ayrıntılı konuşulur."
+      ],
+      [
+        "Ameliyat izi nerede kalır?",
+        "İz, belin çevresini saran bir çizgi şeklindedir ve iç çamaşırı ya da bikini hizasına yerleştirilmeye çalışılır. Kalıcıdır; zamanla soluklaşır ancak kaybolmaz. Görünüm; cilt yapısına, yara iyileşmesine ve bakıma bağlı olarak kişiden kişiye değişir."
+      ],
+      [
+        "Her şey tek seansta mı yapılır?",
+        "Kapsam geniş olduğu için bazı kişilerde ön ve arka bölge iki ayrı seansa bölünür. Tek seansta yapmak tek anestezi anlamına gelse de süreyi uzatır. Karar genel sağlığa, kilo durumuna ve cilt fazlalığına göre muayenede verilir."
+      ],
+      [
+        "Ne zaman işe ve spora dönebilirim?",
+        "Masa başı işlere çoğunlukla 3–5 hafta sonra dönülür. Hafif yürüyüşler erken başlar; ağırlık ve yoğun spor için genellikle 6–8 hafta ya da daha fazla beklenir. Süre kişiye ve ameliyatın kapsamına göre değişir."
+      ]
+    ]
+  },
+  {
+    "slug": "anne-estetigi",
+    "name": "Anne Estetiği (Mommy Makeover)",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Anne Estetiği (Mommy Makeover)",
+    "aciklama": "Gebelik ve emzirme sonrası değişen karın, göğüs ve gövde hatlarını bir arada planlayan anne estetiğinin kime uygun olduğunu ve sürecini anlatır.",
+    "ozet": "Anne estetiği, gebelik ve emzirme sonrası değişen karın ve göğüs gibi bölgelerin ihtiyaca göre seçilen işlemlerle birlikte planlandığı, kişiye özel bir ameliyat paketidir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Plana göre 3–6 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1–2 gece"
+      ],
+      [
+        "Sosyal iyileşme",
+        "Yaklaşık 2–4 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Anne estetiği (mommy makeover), tek bir ameliyatın adı değil, gebelik ve emzirme sonrasında değişen vücut bölgelerinin birlikte ele alındığı bir planlama yaklaşımıdır. Gebelikte karın duvarı gerilir, kilo ve hormonlar nedeniyle göğüs hacmi ve şekli değişir, yağ dağılımı farklılaşır. Plan, kişinin hangi bölgelerden rahatsız olduğuna göre oluşturulur ve bölgeler birbiriyle uyumlu biçimde ele alınır.",
+      "En sık birlikte planlanan işlemler karın germe (gerekirse kas onarımıyla) ve göğüs işlemleridir: göğüs dikleştirme, büyütme ya da küçültme. Bel ve kalça çevresi için liposuction eklenebilir. Her kişide hepsi gerekmez; hangi işlemlerin birlikte yapılacağı, ihtiyaca, genel sağlığa ve ameliyat süresine göre muayenede belirlenir. Gerektiğinde kol ya da uyluk gibi bölgeler için de ek işlem düşünülebilir.",
+      "İşlemlerin tek seansta birleştirilmesi tek anestezi ve tek iyileşme dönemi avantajı sunar; ancak ameliyat süresi uzar ve risk artabilir. Bu yüzden bazı kişilerde işlemler aşamalara bölünür; ikinci ameliyat genellikle aylar sonra yapılır. Gebelik ve emzirme tamamlanmadan yapılan bir ameliyatın sonucu, yeni bir gebelikle değişebilir; bu nedenle zamanlama planın önemli bir parçasıdır."
+    ],
+    "uygun_giris": "Anne estetiği, doğum ve emzirmesini tamamlamış, kilosu stabil ve birden fazla bölgedeki değişiklikten rahatsız olan yetişkinler için değerlendirilir.",
+    "uygun": [
+      "Gebelik sonrası karında cilt gevşekliği ya da kas ayrışması olanlar",
+      "Emzirme sonrası göğüs hacmi ve şeklinde değişiklik yaşayanlar",
+      "Doğum ve emzirmesini tamamlamış, yakın dönemde gebelik planı olmayanlar",
+      "Kilosu stabil, genel sağlığı birleşik bir ameliyata uygun olanlar",
+      "İyileşme döneminde çocuk bakımı için destek ayarlayabilenler"
+    ],
+    "surec": [
+      [
+        "Muayene ve plan",
+        "Karın, göğüs, bel ve kalça bölgeleri tek tek değerlendirilir; doğum sayısı, emzirme durumu ve kilo geçmişi sorulur. Hangi işlemlerin gerektiği, birleştirilip birleştirilmeyeceği ve zamanlaması konuşulur. Göğüs için yaşa ve duruma göre ultrason ya da mamografi gibi görüntülemeler istenebilir."
+      ],
+      [
+        "Hazırlık",
+        "Emzirme bittikten sonra göğsün yeni haline oturması için genellikle birkaç ay beklenir. Sigara ve nikotin bırakılır; tahliller ve gerekirse ek tetkikler tamamlanır. Kan sulandırıcılar doktorun önerisiyle kesilir. Çocuk bakımı için ameliyat sonrası yardım önceden ayarlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel anestezi altında işlemler planlanan sırayla yapılır; genellikle karın bölgesinden başlanır, ardından göğüse geçilir. Toplam süre ve kan kaybı güvenlik sınırında tutulur. Sonunda dikişler, gerekirse drenler ile destekleyici sütyen ve korse uygulanır."
+      ],
+      [
+        "İlk günler",
+        "Hastanede bir ya da iki gece izlem yapılır. Ağrı, ödem ve pıhtı riski takip edilir; erken yürüyüş yapılır. Çocuğu kaldırmak ve kucaklamak başlangıçta kısıtlıdır; bu nedenle evde yardım önemlidir. Drenler ve pansumanlar kontrollerde yönetilir."
+      ],
+      [
+        "Kontroller",
+        "Kontroller ilk günlerde ve haftalar içinde yapılır; karın ve göğüs yaraları, ödem ve simetri izlenir. Skar bakımı ve korse ile sütyen kullanımı konuşulur. Şişlik aylar içinde azalır; son şekil bu dönemde oturur ve bazen küçük düzeltmeler gerekebilir."
+      ]
+    ],
+    "iyilesme": [
+      "Birleşik ameliyatlarda iyileşme, tek bir ameliyata göre daha zorlayıcıdır: karında gerginlik, göğüste ödem ve hassasiyet, genel yorgunluk beklenir. İlk haftalarda küçük çocukları kucağa almak, ağır kaldırmak ve kolları yukarı uzatmak kısıtlıdır. Bu nedenle evde yardım planı önemlidir. Korse ve destekleyici sütyen haftalarca giyilir.",
+      "Masa başı işlere çoğu kişi 2–4 hafta içinde dönebilir; yoğun egzersiz için genellikle 6 hafta ya da daha uzun beklenir. Ödemin büyük kısmı haftalar içinde azalır, son şekil ise aylar içinde oturur. Ameliyat izleri zamanla soluklaşır ancak kalıcıdır. Yeni bir gebelik ve kilo değişimi sonucu etkileyebilir."
+    ],
+    "sss": [
+      [
+        "Anne estetiğine hangi işlemler dahildir?",
+        "Sabit bir paket yoktur. Çoğunlukla karın germe, göğüs dikleştirme, büyütme ya da küçültme ve gerekirse liposuction gibi işlemlerden ihtiyaca uygun olanlar seçilir. Her kişide hepsi gerekmez; plan muayenede kişiye göre yapılır."
+      ],
+      [
+        "Tüm işlemler tek seansta yapılabilir mi?",
+        "Genel sağlık uygunsa ve toplam süre güvenli sınırlar içindeyse yapılabilir. Ancak uzun anestezi süresi pıhtı ve diğer riskleri artırabilir; bu nedenle bazı kişilerde işlemler iki aşamaya bölünür. Karar muayenede, sağlık durumu ve kapsam birlikte değerlendirilerek verilir."
+      ],
+      [
+        "Göğüs ameliyatı emzirmeyi etkiler mi?",
+        "Göğüs işlemleri, türüne göre süt kanallarını etkileyebilir ve sonraki emzirme kapasitesi azalabilir. Karın germe emzirmeyi doğrudan etkilemez. Yeniden emzirmeyi düşünüyorsanız bu durum göğüs işlemi öncesinde muayenede mutlaka konuşulmalıdır."
+      ],
+      [
+        "Doğumdan ne kadar sonra yaptırılabilir?",
+        "Genellikle doğum ve emzirme tamamlandıktan, göğüs hacmi ve kilo stabil hale geldikten sonra düşünülür; emzirme bitiminden itibaren birkaç ay beklemek yaygındır. Bekleme süresi kişiye göre değişir ve muayenede belirlenir."
+      ],
+      [
+        "Riskleri nelerdir?",
+        "Anestezi riskleri, kanama, enfeksiyon, sıvı birikimi, yara iyileşmesinde gecikme, göğüste duyu değişikliği ve asimetri görülebilir. Birleşik ameliyatlarda derin ven trombozu ve akciğere pıhtı atma riski de artabilir; bunun için önlem alınır. Düzeltme ameliyatı gerekebilir."
+      ],
+      [
+        "Yeni bir gebelik olursa sonuç bozulur mu?",
+        "Karın ve göğüs yeniden değişebileceği için gebelik planı varsa ameliyat genellikle ertelenir. Ameliyattan sonra gebelik mümkündür, ancak karın cildi ve göğüs yeniden gerilebilir. Bu nedenle çocuk sahibi olma planları ameliyattan önce açıkça konuşulur."
+      ]
+    ]
+  },
+  {
+    "slug": "postbariatrik-cerrahi",
+    "name": "Postbariatrik Cerrahi",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Postbariatrik Cerrahi",
+    "aciklama": "Büyük kilo kaybı ya da bariatrik ameliyat sonrası oluşan cilt fazlalığını aşamalı ameliyatlarla gideren postbariatrik cerrahinin sürecini anlatır.",
+    "ozet": "Postbariatrik cerrahi, mide ameliyatı ya da büyük kilo kaybı sonrasında sarkan cilt ve yağ fazlalığının, vücut bölgelerine göre sıralanan aşamalı ameliyatlarla alınmasıdır.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Aşamaya göre 2–6 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Aşama sayısı",
+        "Kişiye göre 2–4"
+      ],
+      [
+        "Aşamalar arası",
+        "Genellikle 3–6 ay"
+      ]
+    ],
+    "hakkinda": [
+      "Postbariatrik cerrahi, mide küçültme gibi bariatrik ameliyatlardan ya da diyet ve yaşam tarzı değişikliğiyle verilen çok büyük kilolardan sonra ortaya çıkan cilt ve yağ fazlalığını gidermeyi amaçlar. Hızlı ve büyük kilo kaybında cilt, kaybedilen hacme uyum sağlayamaz; karın, bel, sırt, kollar, uyluklar, göğüs ve yüzde sarkma, kıvrım ve tahriş görülebilir.",
+      "Bu başlık tek bir ameliyatı değil, bir stratejiyi anlatır. Fazlalık genellikle birden çok bölgede olduğundan ameliyatlar güvenlik nedeniyle aşamalara bölünür. Öncelik sıklıkla karın ve gövde çevresine (karın germe, 360° body lift), ardından kol, uyluk ve göğüs gibi bölgelere verilir. Sıra, kişinin şikayetlerine, günlük yaşamdaki sorunlarına ve sağlık durumuna göre belirlenir.",
+      "Ameliyat zamanı için kilonun belirli bir süre stabil kalması, beslenme eksikliklerinin (protein, demir, B12, D vitamini gibi) giderilmesi ve gerekirse bariatrik ekibin görüşü önemlidir. Bu ameliyatlar görünümün yanı sıra kıvrımlardaki tahriş, enfeksiyon ve hareket kısıtlılığı gibi sorunları da hedefler. Yara iyileşmesi sorunları ve sıvı birikimi bu hasta grubunda daha sık görülebilir."
+    ],
+    "uygun_giris": "Postbariatrik cerrahi, kilo kaybı sonrası cilt fazlalığı rahatsızlık veren ve kilosu belirli bir süredir stabil olan yetişkinler için, gerekirse bariatrik ekiple birlikte değerlendirilir.",
+    "uygun": [
+      "Büyük kilo kaybı sonrası birden fazla bölgede sarkan cilt fazlalığı olanlar",
+      "Cilt kıvrımlarında tahriş, pişik ya da enfeksiyon yaşayanlar",
+      "Kilosu genellikle en az 6 aydır stabil olanlar",
+      "Protein, demir ve vitamin düzeyleri ameliyata uygun olanlar",
+      "Sigara içmeyen ve aşamalı bir sürece hazır olanlar",
+      "Gerçekçi beklentisi olan, izlerin kalıcı olduğunu bilenler"
+    ],
+    "surec": [
+      [
+        "Kapsamlı muayene ve yol haritası",
+        "Tüm bölgelerdeki cilt fazlalığı, kilo geçmişi, bariatrik ameliyat bilgileri ve şikayetler ayrıntılı değerlendirilir. Hangi bölgelerin hangi sırayla ameliyat edileceği ve kaç aşama gerekeceği birlikte planlanır. Gerekirse bariatrik ekip ya da diyetisyenle iş birliği yapılır."
+      ],
+      [
+        "Beslenme ve kan değerlerinin düzenlenmesi",
+        "Protein, demir, B12, D vitamini ve kan sayımı gibi değerler kontrol edilir; eksiklikler ameliyattan önce giderilir. Kilonun belirli bir süre stabil kalması beklenir. Sigara bırakılır, kan sulandırıcılar ve bazı takviyeler doktorun önerisiyle kesilir."
+      ],
+      [
+        "Birinci aşama ameliyat",
+        "Genel anestezi altında, genellikle en çok şikayet yaratan bölgeden, çoğu zaman karın ve gövde çevresinden başlanır. Fazla cilt ve yağ dokusu alınır, doku yeniden şekillendirilir. Pıhtı riskine karşı önlem alınır; dren ve kompresyon uygulanır. Hastanede gözlem birkaç gün sürebilir."
+      ],
+      [
+        "İyileşme ve aşamalar arası",
+        "Her aşamadan sonra yara iyileşmesi, ödem ve genel durum izlenir. Bir sonraki aşamaya genellikle aylar sonra, iyileşme tamamlandığında ve kilo stabil kaldığında geçilir. Bu süre kişiye ve aşamanın kapsamına göre değişir; gerektiğinde plan güncellenir."
+      ],
+      [
+        "Kontroller ve tamamlama",
+        "Tüm aşamalar bittiğinde genel görünüm, iz bakımı ve gerekirse küçük düzeltmeler konuşulur. Kontroller sık başlar, zamanla seyrekleşir. Kilonun korunması ve düzenli takip, sonucun korunmasında belirleyicidir; beslenme düzeni ameliyat sonrasında da izlenir."
+      ]
+    ],
+    "iyilesme": [
+      "İyileşme, yapılan aşamanın kapsamına bağlıdır. Karın ve gövde ameliyatlarından sonra ilk haftalarda ödem, gerginlik, morluk ve hareket kısıtı beklenir; drenler ve korse kullanılır. Kol ve uyluk ameliyatlarında da kompresyon giysileri haftalarca giyilir. Bu hasta grubunda sıvı birikimi ve yara iyileşmesinde gecikme daha sık görülebileceğinden kontroller sık yapılır.",
+      "Masa başı işe dönüş çoğunlukla 2–4 hafta, ağır kaldırma ve spor için ise 6 hafta ve üzeri beklenir; bu süre aşamaya göre değişir. İzler zamanla soluklaşır ancak kalıcıdır ve bazı bölgelerde (kol, iç uyluk) belirgin olabilir. Son şekil aylar içinde oturur. Düzenli beslenme ve kilo takibi sonucun korunmasında önemlidir."
+    ],
+    "sss": [
+      [
+        "Ameliyat için ne kadar beklemeliyim?",
+        "Genellikle büyük kilo kaybının ardından kilonun en az 6 ay stabil kalması beklenir; bariatrik ameliyatlarda bu çoğunlukla ameliyattan 12–18 ay sonrasına denk gelir. Süre kişiye ve kilo seyrine göre değişir; plan muayenede, gerekirse bariatrik ekiple birlikte yapılır."
+      ],
+      [
+        "Tüm bölgeler aynı seansta yapılır mı?",
+        "Genellikle hayır. Güvenlik nedeniyle ameliyatlar aşamalara bölünür ve her aşama arasında genellikle aylar geçer. Aşama sayısı ve sırası şikayetlere, cilt fazlalığının dağılımına ve genel sağlığa göre belirlenir."
+      ],
+      [
+        "Postbariatrik ameliyatların riskleri nelerdir?",
+        "Kanama, enfeksiyon, sıvı birikimi, yara ayrılması, uyuşukluk ve derin ven trombozu görülebilir. Büyük kilo kaybı sonrası beslenme eksiklikleri yara iyileşmesini zorlaştırarak riski artırabilir; sigara da riski belirgin artırır. Düzeltme ameliyatı gerekebilir. Riskler ayrıntılı konuşulur."
+      ],
+      [
+        "İzler çok belli olur mu?",
+        "Fazla cilt çıkarıldığı için kesi çizgileri uzundur ve kalıcıdır. Karın ve bel çevresindeki izler iç giyim hizasına yerleştirilmeye çalışılır; kol ve iç uyluktaki izler daha görünür olabilir. Zamanla soluklaşırlar ancak kaybolmazlar. Görünüm kişiye göre değişir."
+      ],
+      [
+        "Ameliyattan sonra tekrar kilo alırsam ne olur?",
+        "Ameliyattan sonra belirgin kilo alınırsa cilt yeniden gerilebilir ve sonuç bozulabilir; bu da görünümü ve ek ameliyat gereksinimini etkileyebilir. Bu nedenle ameliyat sonrasında beslenme düzeninin ve kilo takibinin sürdürülmesi önemlidir."
+      ],
+      [
+        "Bu ameliyatlar yalnızca görünüm için mi yapılır?",
+        "Fazla cilt kıvrımlarında pişik, enfeksiyon, kaşıntı ve hareket ya da egzersizde zorluk yaratabilir. Cilt fazlalığının alınması bu şikayetleri azaltabilir; ancak her şikayetin ortadan kalkacağı söylenemez. Yararlar kişiye göre değişir ve muayenede konuşulur."
+      ]
+    ]
+  },
+  {
+    "slug": "kol-germe",
+    "name": "Kol Germe (Kolda Sarkma)",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Kol Germe (Brakioplasti)",
+    "aciklama": "Üst kolun iç yüzünde sarkan cildi ve yağ dokusunu alan kol germe (brakioplasti) ameliyatının kime uygun olduğunu ve iyileşmeyi anlatır.",
+    "ozet": "Kol germe (brakioplasti), üst kolda sarkan fazla cildin ve yağ dokusunun alınmasıyla kol hattının toparlandığı bir ameliyattır; kesi izi kolun iç yüzünde kalır.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 2–3 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Hastanede kalış",
+        "Aynı gün – 1 gece"
+      ],
+      [
+        "Kompresyon",
+        "Genellikle 3–4 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Kol germe (brakioplasti), üst kolun iç ve arka yüzünde sarkan cilt ve yağ fazlalığını alan bir ameliyattır. Büyük kilo kaybı, yaşlanma ya da cildin doğal gevşekliği sonucu kol kaldırıldığında sallanan cilt, günlük giyimde ve görünümde rahatsızlık yaratabilir. Egzersiz ya da kilo verme, cildin esnekliği azaldıysa bu fazlalığı gidermez. Ameliyat genellikle genel anestezi altında yapılır.",
+      "Ameliyatta kesi, kolun iç yüzünde koltuk altından dirseğe doğru uzanır; fazlalığın az olduğu hafif durumlarda kesi yalnızca koltuk altında ve kısa tutulabilir. Fazla cilt ve gerekirse yağ dokusu çıkarılır, kalan cilt yeniden gerilerek dikilir. Yağ fazlalığı baskınsa liposuction tek başına ya da ameliyatla birlikte kullanılabilir. Kesi yeri ve uzunluğu, fazlalığın miktarına göre muayenede belirlenir.",
+      "Kol germenin en önemli sonucu, kolun iç yüzünde kalıcı bir ameliyat izi bırakmasıdır; bu iz kol yukarı kalktığında görülebilir ve zamanla soluklaşsa da kaybolmaz. Bu nedenle ameliyat, izi kabul edebilen ve cilt fazlalığı gerçekten rahatsız eden kişilerde düşünülmelidir. Yalnızca yağ fazlalığı olan kollarda liposuction daha az kapsamlı bir seçenek olabilir."
+    ],
+    "uygun_giris": "Kol germe, yeterli cilt fazlalığı olan, kilosu stabil ve ameliyat izini kabul eden yetişkinler için değerlendirilir. Yalnızca yağ fazlalığı varsa daha hafif seçenekler konuşulabilir.",
+    "uygun": [
+      "Kol kaldırıldığında sallanan cilt fazlalığı olanlar",
+      "Büyük kilo kaybı sonrası kollarında sarkma olanlar",
+      "Egzersiz ve kilo vermeyle kolundaki sarkması düzelmeyenler",
+      "Kilosu stabil, sigarayı bırakabilecek olanlar",
+      "Kolun iç yüzündeki kalıcı bir ameliyat izini kabul edebilenler"
+    ],
+    "surec": [
+      [
+        "Ön muayene",
+        "Kolun cilt kalitesi, yağ ve cilt oranı ve sarkmanın yaygınlığı değerlendirilir; fazlalık hafifse kısa, belirginse koltuk altından dirseğe uzanan kesili plan seçilir. Liposuction ihtiyacı konuşulur. Beklentiler ve ameliyat izinin yeri ayrıntılı anlatılır."
+      ],
+      [
+        "Hazırlık",
+        "Ameliyattan önce sigara ve nikotin ürünleri bırakılır; kan sulandırıcı ilaçlar ve bazı takviyeler doktorun önerisine göre düzenlenir. Tahliller yapılır ve ameliyat günü kollar işaretlenir. İlk günlerde kolları yukarı kaldırmak sınırlı olacağından günlük işler için yardım planlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel anestezi altında kolun iç yüzünden fazla cilt ve gerekirse yağ dokusu alınır; cilt yeniden gerilerek dikilir. İzin yeri, kolun doğal çizgisine ve kıvrımına göre belirlenir. Gerekirse küçük bir dren konur; pansuman yapılır ve kompresyon kolluğu giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Kollarda ödem, morluk ve gerginlik beklenir; kolları kalp seviyesinin üzerinde tutmak ödemi azaltır. Kompresyon kolluğu giyilir, hafif günlük işlere izin verilir ancak ağırlık kaldırılmaz. Ağrı kesicilerle rahatlama sağlanır ve dren varsa takip edilir."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde yapılır; yara, sıvı birikimi ve el parmaklarındaki dolaşım izlenir. Dikişler haftalar içinde alınır ya da kendiliğinden erir. İz bakımı konuşulur. İz ve ödem aylar içinde olgunlaşır; son görünüm bu sürede netleşir."
+      ]
+    ],
+    "iyilesme": [
+      "İlk haftalarda kollarda şişlik, morluk, gerginlik ve ağrı beklenir; parmaklarda ve iç kolda uyuşukluk ya da karıncalanma olabilir. Kompresyon kolluğu genellikle 3–4 hafta giyilir. Kolları kalp seviyesinde veya üstünde dinlendirmek şişliği azaltır. Hafif günlük işler ilk günlerden yapılabilir ancak kolları yukarı kaldırmak ve ağırlık taşımak kısıtlıdır.",
+      "Masa başı işlere çoğu kişi 1–2 hafta içinde dönebilir; ağır kaldırma ve üst vücut sporları için genellikle 4–6 hafta beklenir. Ameliyat izi başlangıçta kırmızı ve kabarıktır; aylar içinde soluklaşır ancak kalıcıdır. Kolun son görünümü ödem çözüldükçe aylar içinde oturur. Sigara iz görünümünü olumsuz etkileyebilir."
+    ],
+    "sss": [
+      [
+        "Kol germe izi ne kadar belli olur?",
+        "Kesi izi kolun iç yüzünde, koltuk altından dirseğe kadar uzanabilir ve kalıcıdır. Kol aşağıdayken genellikle az görünür, kol kaldırılınca belli olabilir. Zamanla soluklaşır ancak kaybolmaz. Görünümü cilt yapısına ve iyileşmeye göre değişir; kalın ya da kabarık iz oluşabilir."
+      ],
+      [
+        "Yalnızca liposuction ile olmaz mı?",
+        "Sarkma yağdan değil cildin gevşekliğinden kaynaklanıyorsa liposuction yetmez; hatta gevşekliği daha görünür hale getirebilir. Cildi esnek, yağ fazlalığı baskın kollarda yalnızca liposuction uygun olabilir. Hangisinin uygun olduğu muayenede cilt değerlendirilerek belirlenir."
+      ],
+      [
+        "Kol germenin riskleri nelerdir?",
+        "Kanama, enfeksiyon, sıvı birikimi, yara ayrılması, iz kalınlaşması, uyuşukluk ve asimetri görülebilir. Kolun iç yüzündeki duyu sinirlerinin etkilenmesiyle geçici, nadiren kalıcı his kaybı olabilir. Bazen düzeltme gerekir. Riskler muayenede ayrıntılı konuşulur."
+      ],
+      [
+        "Ameliyattan sonra kollarımı nasıl kullanırım?",
+        "İlk haftalarda kolları kalp seviyesinde tutmak ve ağır kaldırmamak gerekir. Günlük hafif işler mümkündür, ancak kolları sık sık başın üzerine kaldırmak ve zorlayıcı hareketler kısıtlanır. Egzersize genellikle 4–6 hafta sonra, doktorun onayıyla başlanır."
+      ],
+      [
+        "Ameliyat sonrası ağrı olur mu?",
+        "İlk günlerde kolda ağrı, gerginlik ve hassasiyet olur; ağrı kesicilerle kontrol altına alınır ve haftalar içinde belirgin azalır. Kolun iç yüzünde yanma ve karıncalanma hissi birkaç hafta sürebilir. Şiddeti kişiye göre değişir."
+      ],
+      [
+        "Sonuç ne kadar süre korunur?",
+        "Sarkan cildin bir kısmı çıkarıldığı için sonuç uzun süre korunabilir; ancak kilo değişimi, yaşlanma ve cildin elastikiyeti zamanla görünümü etkiler. Kilonun stabil tutulması sonucun korunmasında önemlidir."
+      ]
+    ]
+  },
+  {
+    "slug": "uyluk-germe",
+    "name": "Uyluk ve Bacak Germe",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Uyluk ve Bacak Germe",
+    "aciklama": "Uyluk ve bacakta sarkmış cildi ve yağ fazlalığını alan uyluk germe ameliyatının kime uygun olduğunu, kesi çeşitlerini ve iyileşmeyi anlatır.",
+    "ozet": "Uyluk germe, uylukların iç ve dış yüzünde sarkan fazla cildin ve yağ dokusunun alınarak bacak hattının toparlandığı bir ameliyattır; liposuction'dan farkı cilt çıkarmasıdır.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 2–4 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel veya spinal"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1–2 gece"
+      ],
+      [
+        "Kompresyon",
+        "Genellikle 4–6 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Uyluk germe, uylukta sarkmış cilt ve yağ fazlalığını çıkararak bacak hattını toparlayan bir ameliyattır. Büyük kilo kaybı, yaşlanma ya da cildin doğal gevşekliği sonucu iç uyluklar sarkabilir; yürürken sürtünme, tahriş ve giyimde rahatsızlık olabilir. Sorun cilt fazlalığıysa yalnızca yağ alma ile bu görünüm düzelmez. Ameliyat genellikle genel ya da spinal anestezi altında yapılır ve birkaç saat sürer.",
+      "Uyluğun iç yüzü için en sık kasık kıvrımına yerleştirilen bir kesi kullanılır; fazlalık uyluğun aşağısına uzanıyorsa kesi iç uyluk boyunca dize doğru uzatılabilir. Dış uyluk ve kalçanın yan kısmı için ise kesi bel ve kalça hizasında planlanır ve çoğu zaman body lift ile birlikte düşünülür. Fazla cilt çıkarılır, doku kasık bölgesinde sabitlenerek yukarı çekilir.",
+      "Uyluk germe, yağ alma ve Bacak Kontur Düzeltme gibi işlemlerden farklıdır: yağ alma bacağın hacmini azaltır, kontur düzeltme bacağın şeklini yağ nakli ya da implantla değiştirebilir; uyluk germe ise ciltteki gevşekliği çıkararak giderir. Ameliyat izi kalıcıdır; kasık kıvrımında ya da iç uyluk boyunca yer alır. Hangisinin gerektiği muayenede ayrıştırılır; bazen birkaç yöntem birlikte planlanır."
+    ],
+    "uygun_giris": "Uyluk germe, uylukta belirgin cilt sarkması olan, kilosu stabil ve ameliyat izini kabul eden yetişkinler için değerlendirilir. Yalnızca yağ fazlalığı varsa liposuction daha uygun olabilir.",
+    "uygun": [
+      "Büyük kilo kaybı sonrası iç uylukta sarkan cilt fazlalığı olanlar",
+      "Sürtünme, tahriş ya da giyim güçlüğü yaşayanlar",
+      "Liposuction ile giderilemeyecek derecede cilt gevşekliği olanlar",
+      "Kilosu stabil, sigarayı bırakabilecek olanlar",
+      "Kasık ya da iç uylukta kalıcı bir ameliyat izini kabul edebilenler"
+    ],
+    "surec": [
+      [
+        "Ön muayene",
+        "Uyluğun cilt kalitesi, sarkmanın yeri ve yaygınlığı, kilo geçmişi ve genel sağlık durumu değerlendirilir. İç uyluk, dış uyluk ya da her ikisi için hangi kesi türünün uygun olduğu ve liposuction ihtiyacı konuşulur. Ameliyat izinin yeri ve görünümü ayrıntılı anlatılır."
+      ],
+      [
+        "Hazırlık",
+        "Sigara ve nikotin bırakılır; kan sulandırıcılar ve bazı takviyeler doktorun önerisiyle kesilir. Tahliller tamamlanır ve pıhtı riskine karşı alınacak önlemler belirlenir. Ameliyat günü uyluklar ayakta işaretlenir. İlk günlerde hareket kısıtlı olacağından yardım ve izin ayarlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel ya da spinal anesteziyle kasık kıvrımında, gerekirse iç uyluk boyunca yapılan kesiden fazla cilt ve yağ çıkarılır. Doku kasık bölgesinde sabitlenerek yukarı çekilir ve katlar halinde dikilir. Genellikle dren konur; ardından kompresyon giysisi giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Uyluklarda ödem, morluk, gerginlik ve ağrı beklenir. Kısa yürüyüşler yapılır, dinlenirken ayaklar yükseltilir. Kasık bölgesindeki dikişleri geren geniş adım ve çömelme hareketlerinden kaçınılır. Drenler günler içinde çıkarılır; pıhtı riskine karşı önlemler sürdürülür."
+      ],
+      [
+        "Kontroller",
+        "Kontrollerde kasık bölgesindeki yara, sıvı birikimi ve cilt iyileşmesi yakından izlenir. Bu bölgede yara kenarlarında ayrılma ve enfeksiyon riski olduğu için temizliğe özen gösterilir. Dikişler haftalar içinde alınır ya da erir. Şişlik ve iz aylar içinde olgunlaşır."
+      ]
+    ],
+    "iyilesme": [
+      "Uyluk bölgesi hareketle sürekli gerildiği için iyileşme zaman alabilir. İlk haftalarda ödem, morluk, gerginlik ve kasık bölgesinde hassasiyet beklenir. Kompresyon giysisi genellikle 4–6 hafta giyilir. Kısa yürüyüşler erken başlar; ancak geniş adım atmak, çömelmek ve uzun süre ayakta kalmak kısıtlıdır. Kasık yarasını kuru ve temiz tutmak önemlidir.",
+      "Masa başı işlere çoğu kişi 2–3 hafta içinde dönebilir; bacak sporları ve ağır egzersiz için genellikle 6 hafta ya da daha uzun beklenir. Ameliyat izi başlangıçta kırmızı ve kabarıktır; zamanla soluklaşır ancak kalıcıdır. Ödem ve uyuşukluk aylarca sürebilir. Son şekil birkaç ay içinde oturur."
+    ],
+    "sss": [
+      [
+        "Uyluk germe ile liposuction arasındaki fark nedir?",
+        "Liposuction yağ dokusunu alır; uyluk germe ise fazla cildi de çıkarır. Sorun yağ birikimiyse liposuction, cilt sarkması varsa uyluk germe gerekir. Bazı kişilerde ikisi birlikte yapılır. Seçim, cilt kalitesine bağlı olarak muayenede belirlenir."
+      ],
+      [
+        "Ameliyat izi nerede kalır?",
+        "İç uyluk germede iz çoğunlukla kasık kıvrımında yer alır; fazlalık fazlaysa iç uyluk boyunca dize doğru uzanan bir iz de gerekebilir. İz kalıcıdır; zamanla soluklaşsa da kaybolmaz. Görünümü cilt yapısına ve iyileşmeye göre kişiden kişiye değişir."
+      ],
+      [
+        "Uyluk germenin riskleri nelerdir?",
+        "Kanama, enfeksiyon, yara ayrılması, sıvı birikimi, uyuşukluk ve asimetri görülebilir. Bu bölgeye özgü olarak kasık kıvrımında yara iyileşme sorunları, dış genital bölgede şekil değişikliği ve nadiren lenf sıvısı birikimi ya da bacak şişliği olabilir. Derin ven trombozu için önlem alınır."
+      ],
+      [
+        "Ameliyat sonrası yürüyebilir miyim?",
+        "Evet; kısa ve yavaş yürüyüşler ameliyatın ilk gününden itibaren önerilir. Ancak geniş adım atmak, çömelmek ve kasığı geren hareketler ilk haftalarda kısıtlanır. Yürüyüş mesafesi ve hızı doktorun talimatıyla kademeli artırılır."
+      ],
+      [
+        "İki uyluk aynı anda yapılır mı?",
+        "Genellikle iki uyluk aynı seansta ameliyat edilir; bu, simetri ve tek iyileşme dönemi açısından avantaj sağlar. Ancak sağlık durumu ya da işlemin kapsamı gerektiriyorsa ameliyat aşamalara bölünebilir. Karar muayenede verilir."
+      ],
+      [
+        "Sonuç ne kadar süre korunur?",
+        "Çıkarılan cilt geri gelmez; ancak kilo değişimi, yaşlanma ve cildin elastikiyeti zamanla uyluk görünümünü etkiler. Özellikle ameliyattan sonra belirgin kilo alınır ya da verilirse sonuç değişebilir. Sonucun korunması için kilonun dengede tutulması önemlidir."
+      ]
+    ]
+  },
+  {
+    "slug": "bacak-kontur-duzeltme",
+    "name": "Bacak Kontur Düzeltme",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Bacak Kontur Düzeltme",
+    "aciklama": "Bacak şeklindeki dengesizlikleri yağ nakli, yağ alma ya da implantla düzelten bacak kontur düzeltmenin kime uygun olduğunu ve yöntemlerini anlatır.",
+    "ozet": "Bacak kontur düzeltme, bacağın şeklini etkileyen yağ, kas ve hacim dengesizliklerinin muayeneyle değerlendirilip yağ alma, yağ nakli ya da implant gibi yöntemlerle düzeltilmesidir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 1–3 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel veya spinal"
+      ],
+      [
+        "Hastanede kalış",
+        "Aynı gün – 1 gece"
+      ],
+      [
+        "Sosyal iyileşme",
+        "Genellikle 1–2 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Bacak kontur düzeltme, bacağın dış görünümündeki dengesizlikleri ele alan bir planlama yaklaşımıdır. İki bacak arasında hacim farkı, diz ve baldırda çıkıntı ya da çukurluk, bir bölgede yağ fazlalığı yanında bir başkasında yetersizlik, önceki ameliyat ya da yaralanma sonrası yüzey düzensizlikleri gibi sorunlar bu başlıkta birlikte değerlendirilir. Plan, sorunun hangi dokudan kaynaklandığı belirlenmeden yapılmaz.",
+      "Tek bir yöntem yoktur; seçim sorunun kaynağına göre yapılır. Yağ fazlaysa liposuction ile alınabilir; hacim yetersizse kişinin kendi yağı bölgeye nakledilebilir; kas hacmi eksikse silikon implant gündeme gelebilir. Bazen bu yöntemler birleştirilir. Bacak Protezi sayfasında implant yöntemi ayrıca anlatılmıştır; kontur düzeltme ise onu da içeren daha geniş bir değerlendirmedir. Seçim, yalnızca isteğe değil, sorunun nedenine göre yapılır.",
+      "Önemli bir ayrım: bacak şekli bazen kemik yapısından (örneğin O ya da X bacak) kaynaklanır. Bu durumlarda yağ ya da implantla görünüm kısmen dengelenebilir, ancak kemik eğriliği düzelmez; ortopedik değerlendirme gerekebilir. Uyluktaki sarkma ise cilt fazlalığıdır ve Uyluk ve Bacak Germe ile ele alınır. Muayenede bu nedenler birbirinden ayrılır. Beklenen sonucun sınırları bu aşamada açıkça konuşulur."
+    ],
+    "uygun_giris": "Bacak kontur düzeltme, bacak şeklinden rahatsız olan ve sorunun nedeninin (yağ, kas, kemik, cilt) muayeneyle belirlendiği yetişkinler için planlanır.",
+    "uygun": [
+      "İki bacak arasında hacim ya da şekil farkı olanlar",
+      "Diz ve baldır çevresinde çukur ya da çıkıntı görünümünden rahatsız olanlar",
+      "Önceki ameliyat ya da yaralanma sonrası yüzey düzensizliği olanlar",
+      "Sorunun cilt fazlalığından değil yağ ya da hacimden kaynaklandığı belirlenenler",
+      "Sonucun nedene bağlı olarak sınırlı olabileceğini bilenler"
+    ],
+    "surec": [
+      [
+        "Muayene ve neden analizi",
+        "Bacaklar ayakta ve yürürken değerlendirilir; hacim farkı, yağ dağılımı, kas yapısı ve cilt kalitesi incelenir. Gerekirse duruş ve kemik yapısı için ortopedik görüş ya da görüntüleme istenir. Sorunun nedenine göre yöntem ve beklenen sınırlar konuşulur."
+      ],
+      [
+        "Yöntem seçimi ve hazırlık",
+        "Yağ alma, yağ nakli, implant ya da bunların birleşimi arasından uygun olan seçilir. Tahliller yapılır; sigara bırakılır, kan sulandırıcılar ve bazı takviyeler doktorun önerisiyle kesilir. Yağ nakli planlandıysa yağ alınacak bölge belirlenir."
+      ],
+      [
+        "Ameliyat günü",
+        "Anestezi altında plana göre yağ alınır, işlenir ve gerekli bölgeye ince kanüllerle yerleştirilir; implant planlandıysa ayrı bir kesiden yerleştirilir. Fazla bölgeler inceltilir. Küçük kesiler kapatılır ve kompresyon giysisi giydirilir. Süre yöntemlere göre değişir."
+      ],
+      [
+        "İlk günler",
+        "Bacakta ödem, morluk ve hassasiyet beklenir. Kompresyon giysisi giyilir; kısa ve sık yürüyüşler önerilir. Yağ nakli yapılan bölgeye baskı yapmaktan kaçınılır. Pıhtı riskine karşı gerekli önlemler uygulanır; ağrı kesicilerle rahatlama sağlanır ve talimatlar yazılı verilir."
+      ],
+      [
+        "Kontroller",
+        "Kontrollerde ödem, simetri ve yara iyileşmesi izlenir. Nakledilen yağın bir kısmı ilk aylarda emildiği için sonuç hemen değerlendirilmez; son şekil birkaç ay içinde oturur. Gerekirse ek bir seans ya da küçük bir düzeltme planlanır."
+      ]
+    ],
+    "iyilesme": [
+      "İlk günlerde bacaklarda ödem, morluk ve gerginlik görülür; yağ nakli yapıldıysa nakledilen bölgede bir süre baskıdan kaçınılır. Kompresyon giysisi genellikle birkaç hafta giyilir. Kısa yürüyüşler ilk günlerden başlar. Masa başı işlere çoğu kişi 1–2 hafta içinde dönebilir; bu süre uygulanan yönteme göre değişir.",
+      "Yoğun egzersiz için genellikle 4–6 hafta beklenir. Bacaklardaki şişlik aylarca hafifçe sürebilir. Nakledilen yağın bir kısmı zamanla emilir; ne kadarının kalacağı kişiye göre değişir ve önceden tam olarak söylenemez. Son şekil genellikle 3–6 ay arasında oturur."
+    ],
+    "sss": [
+      [
+        "Bacak kontur düzeltme ile O ya da X bacak düzelir mi?",
+        "Kemik yapısından kaynaklanan O ya da X bacak eğriliği yağ ya da implantla düzelmez; yalnızca görünüm kısmen dengelenebilir. Kemik kaynaklı sorunlarda ortopedik değerlendirme gerekir. Muayenede sorunun yağ, kas, cilt ya da kemikten kaynaklanıp kaynaklanmadığı ayrıştırılır."
+      ],
+      [
+        "Bacak Protezi ile arasındaki fark nedir?",
+        "Bacak protezi, baldıra silikon implant yerleştirilmesini anlatan tek bir yöntemdir. Kontur düzeltme ise sorunun nedenine göre yağ alma, yağ nakli ya da implantı içerebilen daha geniş bir değerlendirmedir. İmplant her bacak sorunu için gerekli değildir."
+      ],
+      [
+        "Yağ nakli yapılırsa yağın hepsi kalır mı?",
+        "Nakledilen yağın bir kısmı ilk aylarda emilir; kalan oran kişiye ve bölgeye göre değişir. Bu nedenle ilk aylarda sonuç netleşmez; bazı kişilerde ek seans gerekebilir. Nakil sonrası talimatlara uymak ve kilonun korunması kalan yağ miktarını etkiler."
+      ],
+      [
+        "Riskleri nelerdir?",
+        "Anestezi riskleri, kanama, enfeksiyon, sıvı birikimi, uyuşukluk, asimetri ve yüzey düzensizliği görülebilir. Yağ naklinde yağın emilmesi ya da yağ kistleri, implantta ise kayma, enfeksiyon ve çıkarılma gereksinimi olabilir. Derin ven trombozu riskine karşı önlem alınır."
+      ],
+      [
+        "Ne zaman yürüyebilir ve spora dönebilirim?",
+        "Kısa yürüyüşler ilk günlerden başlar. Masa başı işlere 1–2 hafta içinde dönülebilir; yoğun egzersiz için genellikle 4–6 hafta beklenir. Süre, uygulanan yönteme ve iyileşme hızına göre kişiden kişiye değişir."
+      ],
+      [
+        "Cilt sarkması varsa ne yapılır?",
+        "Bacakta cilt fazlalığı varsa yağ ya da implant yeterli olmaz; bu durumda uyluk germe gibi cilt çıkaran bir ameliyat gerekir. Hangi işlemin gerektiği muayenede cilt kalitesine bakılarak belirlenir."
+      ]
+    ]
+  },
+  {
+    "slug": "bacak-protezi",
+    "name": "Bacak Protezi (Silikonla Bacak Estetiği)",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Bacak Protezi (Silikonla Bacak Estetiği)",
+    "aciklama": "Baldır hacmini silikon implantlarla artıran bacak protezi ameliyatının kime uygun olduğunu, nasıl yapıldığını ve iyileşme sürecini anlatır.",
+    "ozet": "Bacak protezi, ince ya da asimetrik baldırlara hacim ve şekil kazandırmak için baldır kası çevresine silikon implant yerleştirilmesidir. Yağ ya da cilt fazlalığını değil, hacim eksikliğini hedefler.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 1–2 saat"
+      ],
+      [
+        "Anestezi",
+        "Spinal veya genel"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1 gece"
+      ],
+      [
+        "Sosyal iyileşme",
+        "Yaklaşık 1–2 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Bacak protezi, baldırın görünümünü artırmak için kas çevresine silikon implant yerleştirilmesidir. Baldırı ince olan, iki baldır arasında hacim farkı bulunan ya da doğuştan veya geçirilmiş bir hastalık sonucu baldır kası yeterince gelişmemiş kişilerde düşünülür. İmplant kasın kendisini büyütmez; bulunduğu bölgenin dış hatlarını büyüterek egzersizle gelişmeyen baldır yapısına şekil ve dolgunluk kazandırır.",
+      "Ameliyatta genellikle diz arkasındaki kıvrım çizgisinde küçük bir kesi yapılır. Baldır kasının üzerinde ya da altında hazırlanan cebe, kişinin baldır yapısına uygun ölçüde seçilmiş katı silikon implant yerleştirilir ve kesi kapatılır. İmplantın boyutu, şekli ve konumu baldırın ölçülerine ve cilt-kas yapısına göre muayenede planlanır; her iki bacakta simetri hedeflenir. Ameliyat, her iki bacak için aynı seansta yapılır.",
+      "Bacak Kontur Düzeltme geniş bir değerlendirmedir ve yağ alma ya da yağ nakli de içerebilir; bacak protezi ise yalnızca implant yöntemini anlatır. Cilt sarkması varsa uyluk germe gerekir. İmplant tıbbi bir cihazdır; ileride kayma, enfeksiyon, sertlik ya da kişinin isteği gibi nedenlerle ek ameliyat gerekebilir. Bu nedenle ameliyat öncesinde bu konuların hepsi açıkça konuşulur."
+    ],
+    "uygun_giris": "Bacak protezi, baldır hacmi ve şeklinden rahatsız olan, bunun egzersizle düzelmediği ve cilt yapısı implanta uygun olan yetişkinler için değerlendirilir.",
+    "uygun": [
+      "Baldırları ince olduğu için bacak oranından rahatsız olanlar",
+      "İki baldır arasında hacim farkı olanlar",
+      "Doğuştan ya da geçirilmiş hastalığa bağlı baldır kası gelişmemiş olanlar",
+      "Egzersizle baldırı gelişmeyenler",
+      "Cildi ve baldır dokusu implant için yeterli, sağlığı ameliyata uygun olanlar",
+      "İmplantın ek ameliyat gerektirebileceğini bilenler"
+    ],
+    "surec": [
+      [
+        "Ön muayene ve ölçüm",
+        "Baldırların boyutu, kas yapısı, simetri ve cilt kalitesi ayakta ve yürürken değerlendirilir. Bacak ölçüleri alınır; implant boyutu ve şekli planlanır. Beklentiler, implantın sınırları ve olası yan etkiler konuşulur. Damar ve dolaşım durumu da değerlendirilir."
+      ],
+      [
+        "Hazırlık",
+        "Tahliller tamamlanır; sigara ve nikotin ürünleri bırakılır, kan sulandırıcılar konusunda doktorun önerisi izlenir. Pıhtı riskine karşı önlemler planlanır. Açlık talimatları verilir. Ameliyat günü diz arkası kesi çizgisi ve baldır sınırları işaretlenir."
+      ],
+      [
+        "Ameliyat günü",
+        "Spinal ya da genel anestezi altında diz arkası kıvrımında küçük kesi yapılır; baldır kası çevresinde implant için cep hazırlanır ve implant yerleştirilir. Her iki bacakta simetri kontrol edilir. Kesi katlar halinde dikilir; sargı ve kompresyon uygulanır."
+      ],
+      [
+        "İlk günler",
+        "Bacaklarda ödem, morluk, gerginlik ve ağrı beklenir. Genellikle ertesi gün kısa yürüyüşlere başlanır; dinlenirken bacaklar yükseltilir. Kompresyon giysisi giyilir, pıhtı riskine karşı önlemler sürdürülür. Hareket ve yara bakımı için yazılı talimat verilir."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde yapılır; yara, sıvı birikimi ve implant konumu izlenir. Dikişler haftalar içinde alınır ya da erir. Şişlik ve sertlik aylar içinde azalır; implantın kas ve ciltle uyumu ve son görünüm bu sürede oturur."
+      ]
+    ],
+    "iyilesme": [
+      "Baldırlar yer çekimi nedeniyle ödem tutmaya yatkın olduğundan, ilk haftalarda şişlik, morluk ve gerginlik belirgin olabilir; ayakkabı giymek ve uzun süre ayakta kalmak zorlayabilir. İlk günlerden itibaren kısa yürüyüşler yapılır; dinlenirken bacaklar yükseltilir. Kompresyon giysisi ya da çorabı genellikle birkaç hafta kullanılır. Uzun süre hareketsiz kalmaktan kaçınılır.",
+      "Masa başı işlere çoğu kişi 1–2 hafta içinde dönebilir; koşu, zıplama ve yoğun bacak egzersizi için genellikle 4–6 hafta ya da daha uzun beklenir. Baldırlarda ödem ve sertlik hissi aylarca sürebilir; son görünüm genellikle 3–6 ay arasında oturur. Kontrol takvimi ve aktivite kısıtlamaları doktor talimatına göre ilerler."
+    ],
+    "sss": [
+      [
+        "Bacak protezi kasları büyütür mü?",
+        "Hayır. İmplant kasın hacmini değil, bulunduğu bölgenin dış görünümünü artırır. Baldır kasını egzersiz geliştirir; implant ise şekil ve dolgunluk katar. Beklentiler muayenede, kişinin kendi yapısına göre konuşulur."
+      ],
+      [
+        "Bacak implantı ne kadar süre kalır, çıkarılabilir mi?",
+        "İmplant tıbbi bir cihazdır ve yaşam boyu aynı yerde kalacağı söylenemez. Kayma, enfeksiyon, sertlik ya da kişinin isteği gibi nedenlerle çıkarma ya da değiştirme ameliyatı gerekebilir. İmplant istenirse çıkarılabilir; bu konu muayenede açıkça konuşulur."
+      ],
+      [
+        "Bacak protezinin riskleri nelerdir?",
+        "Kanama, enfeksiyon, sıvı birikimi, implantın yer değiştirmesi, uyuşukluk, asimetri ve yara iyileşme sorunları olabilir. Nadiren derin ven trombozu, sinir hasarı ya da baldır içi basınç artışı (kompartman sendromu) gibi ciddi durumlar görülebilir. Enfeksiyonda implantın çıkarılması gerekebilir."
+      ],
+      [
+        "Ameliyattan sonra yürüyebilir, spor yapabilir miyim?",
+        "Kısa ve yavaş yürüyüşler ertesi günden başlar. Masa başı işlere 1–2 hafta içinde dönülebilir; koşu, zıplama ve yoğun bacak antrenmanı için genellikle 4–6 hafta ya da daha uzun beklenir. Süre kişiye ve iyileşmeye göre değişir ve doktor onayıyla belirlenir."
+      ],
+      [
+        "Ameliyat izi nerede kalır?",
+        "Kesi genellikle diz arkasındaki kıvrım çizgisinde, her bacakta bir adet küçük kesi şeklindedir. Dikişler katlar halinde kapatılır; iz zamanla soluklaşır ancak kaybolmaz. İzin görünümü cilt yapısına ve iyileşmeye göre kişiden kişiye değişir."
+      ],
+      [
+        "Protez mi, yağ nakli mi uygun olur?",
+        "Baldır hacmi için hem silikon implant hem de kişinin kendi yağının nakli seçenek olabilir. İmplant daha belirgin ve ölçülü bir hacim sağlar; yağ nakli ise doğal bir yumuşaklık verir ancak bir kısmı emilebilir. Seçim vücut yapısına, yağ miktarına ve hedefe göre muayenede yapılır."
+      ]
+    ]
+  },
+  {
+    "slug": "ayak-bilegi-liposuction",
+    "name": "Ayak Bileği Liposuction",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Ayak Bileği Liposuction",
+    "aciklama": "Ayak bileği çevresindeki yağ birikimini ince kanüllerle alan ayak bileği liposuction işleminin kime uygun olduğunu ve iyileşmeyi anlatır.",
+    "ozet": "Ayak bileği liposuction, bileğin çevresindeki yağ birikimini ince kanüllerle alarak alt bacak ile ayak arasındaki geçişi belirginleştiren, dar bir bölgeye uygulanan hassas bir işlemdir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 1–2 saat"
+      ],
+      [
+        "Anestezi",
+        "Sedasyon veya genel"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle aynı gün"
+      ],
+      [
+        "Kompresyon",
+        "Genellikle 6–8 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Ayak bileği liposuction, bileğin çevresinde biriken yağ dokusunun ince kanüllerle alınarak bileğin ve alt bacağın hattının belirginleştirilmesini amaçlar. Alt bacak ile ayak arasındaki geçişin kalın görünmesine yol açan yağ birikimi, kilo verince de değişmeyen bölgesel bir yağlanma olabilir. İşlem, ayak bileği çevresindeki küçük kesilerden yapılır. Bu bölgede alınabilecek yağ miktarı sınırlıdır; beklenti buna göre belirlenir.",
+      "Bu bölgede liposuction, vücudun diğer bölgelerine göre daha hassastır. Yağ tabakası incedir, lenf damarları ve sinirler yüzeye yakındır; bu nedenle ince kanüller ve ölçülü yağ alma gerekir. Ödemin yer çekimi nedeniyle uzun sürmesi, kompresyonun daha uzun kullanılması ve cilt yüzeyinde düzensizlik riski bu bölgeye özgü dikkat noktalarıdır. Bu nedenle işlem öncesinde damar ve lenf sistemi durumunun değerlendirilmesi önemlidir.",
+      "En önemli nokta, ayak bileği kalınlığının her zaman yağdan kaynaklanmadığıdır. Bileğin dolgun görünmesi ödemden (damar yetmezliği, lenfödem, kalp, böbrek ya da ilaç kaynaklı) veya lipödem gibi ayrı bir hastalıktan kaynaklanabilir; bu durumlarda liposuction uygun değildir ve ödemi artırabilir. Muayenede bu ayrım yapılır. Bacağın geri kalanı için Vaserle Bacak Estetiği ayrı bir işlemdir."
+    ],
+    "uygun_giris": "Ayak bileği liposuction, bileğindeki kalınlığın yağ birikiminden kaynaklandığı muayenede belirlenen ve ödem ya da damar sorunu bulunmayan yetişkinler için düşünülür.",
+    "uygun": [
+      "Ayak bileği çevresinde diyet ve egzersize yanıt vermeyen yağ birikimi olanlar",
+      "Kalınlığın ödemden değil, yağdan kaynaklandığı belirlenenler",
+      "Damar yetmezliği, lenfödem ya da lipödemi bulunmayanlar",
+      "Cildi yeterince esnek olanlar",
+      "Uzun süreli kompresyon ve şişlik sürecini kabul edebilenler"
+    ],
+    "surec": [
+      [
+        "Muayene ve ayırıcı değerlendirme",
+        "Ayak bileği ve alt bacak ayakta incelenir; kalınlığın yağ mı yoksa ödem mi olduğu ayırt edilir. Damar yetmezliği, lenfödem ve lipödem açısından gerekirse Doppler ultrason gibi tetkikler ya da ilgili uzman görüşü istenir. Uygunluk ve beklentiler bu aşamada belirlenir."
+      ],
+      [
+        "Hazırlık",
+        "Ameliyat öncesinde sigara ve nikotin kullanımı bırakılır, kan sulandırıcı ilaçlar ve takviyeler doktorun önerisine göre düzenlenir. Alt bacak dolaşımına ilişkin tetkikler tamamlanır ve pıhtı riskine karşı önlemler belirlenir. Ameliyat günü ayak bileği çevresi işaretlenir ve kompresyon çorabı için ölçü alınır."
+      ],
+      [
+        "Ameliyat günü",
+        "Sedasyon ya da genel anestezi altında, ayak bileği çevresinde küçük kesilerden tümesan sıvı verilir ve ince kanüllerle yağ alınır. Geçişin düzgün olması için iki bileğin simetrisi sürekli kontrol edilir. Kesiler kapatılır ve kompresyon çorabı ya da bandaj uygulanır."
+      ],
+      [
+        "İlk günler",
+        "Ayak bileğinde ödem, morluk ve hassasiyet beklenir. Kompresyon çorabı sürekli giyilir; kısa yürüyüşler yapılır, dinlenirken ayaklar yükseltilir. Uzun süre ayakta kalmak ve oturmak kısıtlanır. Ağrı kesicilerle rahatlama sağlanır; pıhtıya karşı önlemler sürdürülür."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde yapılır; kesiler, ödem ve dolaşım izlenir. Sonraki kontrollerle ödemin azalışı ve cilt yüzeyi takip edilir; gerekirse lenf drenajı planlanır. Ayak bileğindeki şişlik aylarca sürebilir; son şekil bu süreç tamamlandıktan sonra netleşir."
+      ]
+    ],
+    "iyilesme": [
+      "Ayak bileği, ödemin en uzun sürdüğü bölgelerden biridir. İlk haftalarda bileklerde belirgin şişlik, morluk ve gerginlik beklenir; ayakkabı giymek zorlaşabilir. Kompresyon çorabı genellikle 6–8 hafta giyilir. Kısa yürüyüşler ilk günlerden başlar; dinlenirken ayaklar yükseltilir ve uzun süre ayakta kalmaktan kaçınılır.",
+      "Masa başı işlere çoğu kişi 1–2 hafta içinde dönebilir; koşu ve yoğun egzersiz için genellikle 4–6 hafta beklenir. Ödemin tamamen çözülmesi birkaç ay sürebilir ve son şekil bu sürede belli olur. Şişlik artıyorsa, tek taraflı ağrı, kızarıklık ya da ısı artışı varsa gecikmeden doktora başvurulmalıdır."
+    ],
+    "sss": [
+      [
+        "Ayak bileğim kalın; bu yağ mı, ödem mi?",
+        "Ayırt etmek için muayene gerekir. Parmakla bastığınızda iz kalıyor ve gün sonunda şişlik artıyorsa ödem düşünülür; yağ birikimi ise gün içinde çok değişmez. Ödem ya da lipödem varsa liposuction uygun değildir ve sorun önce ilgili uzmanla değerlendirilir."
+      ],
+      [
+        "Ayak bileği liposuction işleminin riskleri nelerdir?",
+        "Uzun süren ödem, morluk, uyuşukluk, cilt yüzeyinde düzensizlik, asimetri, enfeksiyon ve sıvı birikimi görülebilir. Bu bölgede lenf damarlarının etkilenmesiyle kalıcı şişlik gelişmesi ya da var olan ödemin artması riski vardır. Derin ven trombozu nadirdir ancak ciddidir; önlem alınır."
+      ],
+      [
+        "Şişlik ne kadar sürer?",
+        "Ayak bileğinde ödem diğer bölgelere göre çok daha yavaş çözülür. Belirgin şişlik haftalar, hafif ödem ise birkaç ay sürebilir. Kompresyon çorabı, yürüyüş, ayakları yükseltme ve gerekirse lenf drenajı süreci kolaylaştırır; süre kişiye göre değişir."
+      ],
+      [
+        "Beklenen sonuç nedir?",
+        "Alınabilecek yağ miktarı bu bölgede sınırlıdır; amaç bileğin hatlarını belirginleştirmek ve alt bacak ile ayak arasındaki geçişi dengelemektir. Sonuç yağ tabakasının kalınlığına, cilt esnekliğine ve ödem eğilimine göre kişiden kişiye değişir; kemik yapısı ve kas hatları değişmez."
+      ],
+      [
+        "Ameliyat sonrası ağrı olur mu?",
+        "İşlem sırasında anestezi nedeniyle ağrı hissedilmez. Sonrasında ayak bileğinde gerginlik, hassasiyet ve yanma hissi olur; ağrı kesicilerle kontrol altına alınır ve haftalar içinde azalır. Şiddeti kişiye göre değişir."
+      ],
+      [
+        "Ne zaman spora dönebilirim?",
+        "Kısa yürüyüşler ilk günlerden başlar. Hafif egzersizlere genellikle 2–3 hafta sonra, koşu ve yoğun egzersize 4–6 hafta sonra doktor onayıyla dönülür. Bu bölgede ödem uzun sürebildiğinden süre kişiye göre uzayabilir."
+      ]
+    ]
+  },
+  {
+    "slug": "kalca-estetigi-bbl",
+    "name": "Kalça Estetiği (BBL)",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Kalça Estetiği (BBL)",
+    "aciklama": "Vücudun başka bölgelerinden alınan yağın kalçaya nakledilmesiyle hacim ve şekil kazandıran Kalça Estetiği (BBL) işlemini ve güvenlik noktalarını anlatır.",
+    "ozet": "BBL, vücudun fazla yağ olan bölgelerinden alınan yağın işlenip kalçanın cilt altına nakledilmesiyle kalça hacmini ve hatlarını düzenleyen bir yağ nakli ameliyatıdır.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 2–4 saat"
+      ],
+      [
+        "Anestezi",
+        "Genel anestezi"
+      ],
+      [
+        "Hastanede kalış",
+        "Genellikle 1 gece"
+      ],
+      [
+        "Oturma kısıtı",
+        "Genellikle 2–3 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Kalça estetiği (BBL), kişinin kendi yağının kalçaya nakledilmesiyle kalça hacmini ve hatlarını düzenleyen bir ameliyattır. İlk aşamada karın, bel, sırt ya da uyluk gibi yağ fazlası olan bölgelerden liposuction ile yağ alınır. Alınan yağ süzülüp işlenir, ardından ince kanüllerle kalçanın cilt altı dokusuna yerleştirilir. Böylece hem yağ alınan bölge inceltilir hem de kalça dolgunluk kazanır.",
+      "BBL'in güvenliği açısından en kritik nokta, yağın yalnızca cilt altı tabakaya verilmesidir. Kas içine ya da kasın altındaki büyük damarlara yağ verilmesi, yağ embolisi gibi yaşamı tehdit edebilen komplikasyonlara yol açabilir. Bu nedenle plastik cerrahi kuruluşlarının güvenlik önerileri, yağın kasın üzerindeki cilt altı planda kullanılmasını ve işlemin dikkatle, gerektiğinde ultrason eşliğinde yapılmasını vurgular. Hasta seçimi ve işlemin kapsamı da bu çerçevede belirlenir.",
+      "Kalçaya aktarılan yağın bir kısmı ilk aylarda emilir; kalan oran kişiye göre değişir ve önceden tam olarak öngörülemez. Yeterli yağ dokusu olmayan zayıf kişilerde elde edilebilecek hacim sınırlıdır. Kalça silikon implantı ayrı bir yöntemdir; BBL ise implant kullanmaz ve kişinin kendi dokusuyla çalışır. Kalçada sarkma ya da cilt fazlalığı varsa BBL tek başına bunu düzeltmez; bu durumda ek işlemler konuşulur."
+    ],
+    "uygun_giris": "BBL, yağ alınabilecek bölgeleri bulunan, kalça hacmi ya da şeklinden memnun olmayan ve genel sağlığı uygun yetişkinler için değerlendirilir. Çok zayıf kişilerde yağ yeterli olmayabilir.",
+    "uygun": [
+      "Karın, bel ya da uylukta alınabilecek yeterli yağ dokusu olanlar",
+      "Kalça hacmi ve hatlarını kendi yağıyla dengelemek isteyenler",
+      "Cildi yeterince esnek, kalçada belirgin sarkması olmayanlar",
+      "Genel sağlığı uygun, sigarayı bırakabilecek olanlar",
+      "İlk haftalarda oturma ve uyuma kısıtına uyabilecek olanlar",
+      "Sonucun bir kısmının zamanla azalabileceğini bilenler"
+    ],
+    "surec": [
+      [
+        "Ön muayene ve planlama",
+        "Kalçanın şekli, cilt kalitesi ve yağ alınabilecek bölgeler değerlendirilir. Boy, kilo ve vücut oranları göz önüne alınarak hedeflenen hacim ve hatlar konuşulur. Yağ miktarının yetersiz olması durumunda alternatifler ve beklentinin sınırları açıkça anlatılır."
+      ],
+      [
+        "Hazırlık",
+        "Tahliller yapılır, sigara ve nikotin bırakılır; kan sulandırıcılar ve bazı takviyeler doktorun önerisiyle kesilir. Pıhtı riskine karşı önlemler planlanır. Ameliyat öncesi kilo ve beslenme düzeni korunur. Ameliyat sonrası oturma ve uyuma düzeni için hazırlık ve yardım ayarlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "Genel anestezi altında önce seçilen bölgelerden liposuction ile yağ alınır. Yağ süzülüp işlenir, sonra ince kanüllerle kalçanın cilt altı dokusuna katmanlar halinde yerleştirilir; yağ kas içine verilmez. Kesiler küçüktür ve kapatılır; kompresyon giysisi giydirilir."
+      ],
+      [
+        "İlk günler",
+        "Hastanede genellikle bir gece gözlem yapılır. Kalçaya baskıdan kaçınmak için yüzüstü ya da yan yatılır; oturma kısıtlıdır. Yağ alınan bölgelerde ödem ve morluk görülür. Kısa yürüyüşler yapılır ve kompresyon giysisi giyilir; ağrı kesiciler ve bakım talimatı yazılı verilir."
+      ],
+      [
+        "Kontroller",
+        "Kontrollerde kalça ve yağ alınan bölgelerdeki ödem, simetri, yara iyileşmesi ve sıvı birikimi izlenir. Oturma kısıtının ne zaman gevşeyeceği kontrollerde belirlenir. Nakledilen yağın bir kısmı emildiği için son şekil birkaç ay sonra netleşir."
+      ]
+    ],
+    "iyilesme": [
+      "Kalçaya aktarılan yağın dokuya tutunması için bu bölgeye baskıdan kaçınmak gerekir. İlk haftalarda doğrudan kalçanın üzerine oturmak ve sırtüstü uzun süre yatmak kısıtlıdır; yüzüstü ya da yan yatılır, gerekirse özel yastık önerilir. Genellikle 2–3 hafta sonra doktor onayıyla kademeli oturmaya geçilir. Yağ alınan bölgelerde ödem, morluk ve hassasiyet beklenir.",
+      "Kompresyon giysisi genellikle 4–6 hafta giyilir; giysinin kalçayı ezmeyecek biçimde seçilmesi önemlidir. Masa başı işlere çoğu kişi 1–2 hafta içinde, uygun oturma düzeniyle dönebilir; yoğun egzersiz için ise genellikle 4–6 hafta beklenir. Nakledilen yağın bir kısmı ilk aylarda emilir; son şekil 3–6 ay içinde oturur. Kilo alıp vermek sonucu etkiler."
+    ],
+    "sss": [
+      [
+        "BBL güvenli midir, hangi riskleri vardır?",
+        "Tüm cerrahi işlemler gibi BBL de risk taşır. Yağ embolisi, yani yağın damara karışıp akciğere ya da beyne ulaşması nadir ancak ölümcül olabilir; bu risk yağ kas içine verildiğinde artar. Bu nedenle yağ yalnızca cilt altına verilir. Kanama, enfeksiyon, sıvı birikimi ve asimetri de görülebilir."
+      ],
+      [
+        "Nakledilen yağın ne kadarı kalır?",
+        "Nakledilen yağın bir kısmı ilk aylarda emilir; kalan oran kişiye, nakil tekniğine ve iyileşme sürecine bağlıdır ve önceden tam olarak söylenemez. Bazı kişilerde ek seans gerekebilir. Kilonun stabil tutulması kalan yağı korumaya yardımcı olur."
+      ],
+      [
+        "BBL ile kalça silikon implantı arasındaki fark nedir?",
+        "BBL kişinin kendi yağını kullanır ve yağ alınan bölgeyi de inceltir; bunun için yeterli yağ gerekir. Silikon implant ise yağ miktarından bağımsız hacim verebilir ancak yabancı bir cihazdır ve ek ameliyat gerekebilir. Hangisinin uygun olduğu vücut yapısına ve hedefe göre muayenede belirlenir."
+      ],
+      [
+        "Ameliyattan sonra ne kadar süre oturamam?",
+        "Genellikle ilk 2–3 hafta kalçaya doğrudan oturmak kısıtlanır; yüzüstü ya da yan yatılır, gerektiğinde özel yastıklar kullanılır. Daha sonra doktor onayıyla kademeli oturmaya geçilir. Süre uygulanan yönteme ve iyileşmeye göre değişir; talimatlara uymak sonucu korumak için önemlidir."
+      ],
+      [
+        "Ameliyat sonrası ağrı olur mu?",
+        "Ameliyat anestezi altında yapılır ve sırasında ağrı hissedilmez. Sonrasında yağ alınan bölgelerde ve kalçada gerginlik, hassasiyet ve morluk olur; ağrı kesicilerle kontrol altına alınır ve haftalar içinde azalır. Şiddeti kişiye göre değişir."
+      ],
+      [
+        "Kalçada sarkma varsa BBL yeterli olur mu?",
+        "BBL hacim ve şekil kazandırır, cildi sıkılaştırmaz. Belirgin sarkma varsa kalça germe ya da body lift gibi cilt çıkaran bir işlem gerekebilir. Cilt kalitesi ve sarkma muayenede değerlendirilir; her kişide BBL tek başına uygun olmayabilir."
+      ]
+    ]
+  },
+  {
+    "slug": "labioplasti",
+    "name": "Labioplasti",
+    "kategori": "Vücut Estetiği",
+    "baslik": "Labioplasti",
+    "aciklama": "İç dudakların (labia minora) boyutuna bağlı rahatsızlık ya da şekil kaygısı için uygulanan labioplastinin kime uygun olduğunu ve sürecini anlatır.",
+    "ozet": "Labioplasti, küçük dudakların (labia minora) boyutuna bağlı rahatsızlık, sürtünme ya da şekil kaygısı yaşayan yetişkinlerde uygulanan, kısa süreli bir cerrahi işlemdir.",
+    "kunye": [
+      [
+        "Ameliyat süresi",
+        "Yaklaşık 1–2 saat"
+      ],
+      [
+        "Anestezi",
+        "Lokal veya genel"
+      ],
+      [
+        "Dikişler",
+        "Kendiliğinden erir"
+      ],
+      [
+        "Aktivite kısıtı",
+        "Genellikle 4–6 hafta"
+      ]
+    ],
+    "hakkinda": [
+      "Labioplasti, vulvanın iç dudakları olarak bilinen küçük dudakların (labia minora) fazla uzun ya da asimetrik olması durumunda, dokunun bir kısmı alınarak boyutunu ve şeklini düzenleyen bir ameliyattır. İç dudakların boyutu ve şekli kişiden kişiye çok farklıdır ve çoğu zaman normal bir varyasyondur. Ameliyat, bu farklılığın rahatsızlık yarattığı kişiler için gündeme gelir.",
+      "Rahatsızlıklar arasında dar giysi ve spor sırasında sürtünme ve ağrı, hijyende zorluk, tekrarlayan tahriş, cinsel ilişki sırasında rahatsızlık ya da şekle bağlı süregelen psikolojik sıkıntı sayılabilir. Karar, kişinin kendi isteğiyle, baskı altında kalmadan ve bilgilendirilerek verilmelidir. Muayenede şikayetin gerçekten dudak boyutundan kaynaklanıp kaynaklanmadığı değerlendirilir; gerekirse jinekolojik değerlendirme önerilir. Muayene özel ve saygılı bir ortamda yapılır.",
+      "Teknik olarak dokunun kenarının düz ya da yumuşak hatlı alınması, V biçiminde bir kama çıkarılması ya da dokunun ortasından alım yapılarak kenarın korunması gibi yöntemler kullanılır; seçim doku yapısına ve beklentiye göre yapılır. Gerekirse klitoris başlığındaki fazlalık da aynı seansta düzenlenir. Ameliyat, gelişimi tamamlanmış 18 yaş ve üzerindeki kişilerde düşünülür."
+    ],
+    "uygun_giris": "Labioplasti, 18 yaşını doldurmuş, iç dudak boyutuna bağlı fiziksel ya da psikolojik rahatsızlık yaşayan ve kararı kendi isteğiyle veren kişiler için değerlendirilir.",
+    "uygun": [
+      "Giyim, spor ya da cinsel ilişki sırasında iç dudaklara bağlı rahatsızlık yaşayanlar",
+      "İç dudakların uzunluğu ya da asimetrisine bağlı tekrarlayan tahriş yaşayanlar",
+      "Şekle bağlı süregelen psikolojik sıkıntı duyanlar",
+      "Gelişimini tamamlamış, kararı kendi isteğiyle verenler",
+      "Genel sağlığı uygun, aktif enfeksiyonu bulunmayanlar",
+      "Gerekirse jinekolojik değerlendirmeyi kabul edenler"
+    ],
+    "surec": [
+      [
+        "Görüşme ve muayene",
+        "Şikayetler, beklentiler ve tıbbi öykü saygılı ve özel bir ortamda konuşulur. Dudakların boyutu, asimetrisi ve doku yapısı değerlendirilir; gerekirse jinekolojik görüş istenir. Kararın kişinin kendi isteği olduğundan emin olunur; yöntem ve beklenen sonucun sınırları anlatılır."
+      ],
+      [
+        "Hazırlık",
+        "Tahliller yapılır; aktif enfeksiyon varsa tedavi edilir. Kan sulandırıcı kullanılıyorsa doktorun önerisine göre düzenlenir. Ameliyat adet dönemi dışında planlanır. Sigara ve nikotin bırakılır. Ameliyat sonrası kullanılacak pedler ve bakım malzemeleri önceden hazırlanır."
+      ],
+      [
+        "Ameliyat günü",
+        "İşlem lokal anestezi ve sedasyon ya da genel anestezi altında yapılır. Planlanan teknikle fazla doku çıkarılır, simetri kontrol edilir. Dikişler kendiliğinden eriyen ince iplikle atılır. İşlem genellikle 1–2 saat sürer ve çoğu kişi aynı gün eve gönderilir."
+      ],
+      [
+        "İlk günler",
+        "Bölgede şişlik, morluk ve hassasiyet olur. Soğuk uygulama ve ağrı kesiciler rahatlatır. Bölge temiz ve kuru tutulur, doktorun önerdiği bakım uygulanır. Dar ve sıkan giysilerden, uzun süre oturmaktan ve sürtünmeden kaçınılır. Gerekirse ek kontrol yapılır."
+      ],
+      [
+        "Kontroller",
+        "İlk kontrol ilk günlerde yapılır; yara ve şişlik izlenir. Sonraki kontrollerde iyileşme ve simetri değerlendirilir. Dikişler kendiliğinden erir. Cinsel ilişki, spor ve tampon kullanımına dönüş zamanı iyileşmeye göre kontrollerde belirlenir. Son görünüm birkaç ay içinde netleşir."
+      ]
+    ],
+    "iyilesme": [
+      "İlk günlerde bölgede şişlik, morluk, hassasiyet ve hafif akıntı olması beklenir; ağrı kesiciler ve soğuk uygulama rahatlatır. Dikişler kendiliğinden erir. Bölgenin temiz ve kuru tutulması ve doktorun önerdiği bakımın uygulanması enfeksiyon riskini azaltır. Dar giysilerden, bisiklet ya da at binme gibi bölgeye baskı yapan aktivitelerden ve havuz, deniz gibi ortamlardan kaçınılır.",
+      "Masa başı işlere çoğu kişi 3–7 gün içinde dönebilir. Cinsel ilişki, tampon ve spor için genellikle 4–6 hafta beklenir; net zaman doktor kontrolüyle belirlenir. Şişlik haftalar içinde azalır, son görünüm ve dokunun yumuşaması birkaç ay sürebilir. İlk haftalardaki hafif asimetri ya da kızarıklık iyileşmenin bir parçası olabilir."
+    ],
+    "sss": [
+      [
+        "İç dudakların büyük olması normal midir?",
+        "İç dudakların boyutu ve şekli kişiden kişiye çok değişir ve çoğunlukla normal bir varyasyondur; hastalık değildir. Ameliyat, bu farklılığın fiziksel rahatsızlık ya da süregelen sıkıntı yarattığı durumlarda gündeme gelir. Muayenede şikayetiniz ve beklentiniz özel bir ortamda, saygıyla ele alınır."
+      ],
+      [
+        "Labioplastinin riskleri nelerdir?",
+        "Kanama, enfeksiyon, yara kenarında ayrılma, asimetri, kabarık ya da hassas iz, fazla doku alınması ve düzeltme ihtiyacı görülebilir. Duyu azalması ya da artması, ilişki sırasında rahatsızlık da olabilir. Bu riskler muayenede ayrıntılı konuşulur; fazla doku alınmaması için ölçülü planlama yapılır."
+      ],
+      [
+        "Ameliyattan sonra duyu kaybı olur mu?",
+        "Bu bölge çok sayıda sinir ucu içerdiğinden geçici duyu değişiklikleri sıktır; kalıcı duyu azalması ya da artması nadirdir. Doku alma miktarı ve teknik, duyuyu koruyacak biçimde planlanır. Gerçek risk durumu ve alternatifler muayenede konuşulur."
+      ],
+      [
+        "Doğum yapmayı etkiler mi?",
+        "Labioplasti gebeliği ve doğum yapma yeteneğini etkilemez; normal doğum genellikle mümkündür. Ancak doğum sırasında bölgede yırtık oluşursa iz dokusu etkilenebilir. Gebelik planınız varsa bunu muayenede bildirmeniz, zamanlamanın planlanmasına yardımcı olur."
+      ],
+      [
+        "Ağrı olur mu, ne zaman normal hayata dönülür?",
+        "İşlem sırasında anestezi nedeniyle ağrı hissedilmez. Sonrasında şişlik, hassasiyet ve ağrı birkaç gün belirgindir; ağrı kesicilerle kontrol altına alınır. Masa başı işe çoğu kişi 3–7 günde döner; cinsel ilişki ve spor için genellikle 4–6 hafta beklenir."
+      ],
+      [
+        "Hangi yaştan sonra yapılabilir?",
+        "Labioplasti, gelişimin tamamlandığı 18 yaş ve üzerindeki, kararı kendi isteğiyle veren ve ne beklediğini bilen kişilerde düşünülür. Ergenlik döneminde iç dudaklar hâlâ gelişebildiği için daha genç yaşta ameliyat genellikle önerilmez."
+      ]
+    ]
+  }
+]

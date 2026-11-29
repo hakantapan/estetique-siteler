@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+build/
+dist/
+web/uploads/
+.claude/
+.claude-flow/
+.playwright-mcp/
+.shipstudio/
+.vscode/
+.superpowers/

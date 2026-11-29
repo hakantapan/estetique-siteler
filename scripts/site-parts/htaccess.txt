@@ -1,0 +1,25 @@
+# Güvenlik ayarları (Hostinger / LiteSpeed-Apache). scripts/build_sites.py tarafından üretilir.
+Options -Indexes
+# Hostinger'in public_html'e koyduğu varsayılan index.php / default.php yerine her zaman bizim sayfamız açılsın
+DirectoryIndex index.html
+RewriteEngine On
+
+# Her istek HTTPS'e
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Gizli dosyalar (.git, .env, .htaccess, .DS_Store) erişime kapalı; SSL doğrulaması için .well-known açık
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+$maintenance
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # ponytail: sayfalar satır içi <script>/<style> ve onclick kullandığı için 'unsafe-inline' şart; dış kaynaklar tek tek izinli
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+</IfModule>

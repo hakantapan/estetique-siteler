@@ -1,0 +1,25 @@
+# PinMe configuration for this static Scarlet Klinik preview.
+# Build/deploy commands should upload only the prepared output folder, not the
+# repository root, because the root contains local workspace metadata.
+
+project_name = "scarlet-klinik"
+
+[site]
+type = "static"
+source_dir = "."
+publish_dir = "dist"
+entry = "index.html"
+
+[site.assets]
+html = [
+  "index.html",
+  "hakkimizda.html",
+  "doktor-betul-kizilkan.html",
+  "doktor-jehat-kizilkan.html",
+]
+directories = ["img"]
+files = ["ph.jpeg", "ph2.jpeg"]
+
+[pinme]
+upload_target = "dist"
+upload_command = "pinme upload dist"

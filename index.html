@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scarlet Klinik — Dermatoloji &amp; Estetik Cerrahi Kliniği</title>
+<meta name="description" content="Türkiye'nin ödüllü medikal estetik ve estetik cerrahi kliniği. JCI akredite, 7 dilde koordinasyon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='6' fill='%2354575F'/%3E%3Crect x='6' y='6' width='10' height='10' rx='2' transform='rotate(45 11 11)' fill='%23A23446'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F0EEEA; --bg-bright:#F4F2EE; --fg:#222329; --primary:#A23446;
+    --card:#FFFFFF; --border:rgba(34,35,41,.12); --border-2:rgba(34,35,41,.18);
+    --hairline:rgba(34,35,41,.18); --muted:#22232999; --subtle:#22232966;
+    --grid:rgba(34,35,41,.13);
+    --whatsapp:#25D366; --ok:#10b981;
+    --fg-dark:#3F4148; --fg-deep:#2D2F35; --pink:#E8B4BD;
+    --shadow-sm:0 1px 0 rgba(34,35,41,.04);
+    --shadow-md:0 1px 2px rgba(34,35,41,.06), 0 4px 12px -4px rgba(34,35,41,.08);
+    --shadow-lg:0 1px 2px rgba(34,35,41,.06), 0 24px 48px -16px rgba(34,35,41,.15);
+    --shadow-xl:0 1px 2px rgba(34,35,41,.06), 0 32px 64px -24px rgba(34,35,41,.2);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01';font-variant-numeric:tabular-nums;overflow-x:hidden;max-width:100vw}
+
+  /* ============================================================
+     SECTION 01 — HERO
+     ============================================================ */
+  .hero{position:relative;min-height:100vh;overflow:hidden;background:var(--bg-bright)}
+  .hero .grid-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:20px 30px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 60%,transparent 100%)}
+  .hero .glow{position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:1200px;height:620px;z-index:1;pointer-events:none;background:radial-gradient(ellipse,rgba(162,52,70,.08) 0%,transparent 65%)}
+  .hero .basefade{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,var(--bg-bright) 0%,var(--bg) 80%)}
+  .nav{position:fixed;top:0;left:0;right:0;padding:18px 28px;z-index:100}
+  .menu-toggle{display:none;background:transparent;border:1px solid var(--border);border-radius:9px;cursor:pointer;padding:8px;color:var(--fg);align-items:center;justify-content:center;width:36px;height:36px}
+  .menu-toggle svg{display:block;width:18px;height:18px}
+  .mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;flex-direction:column;padding:84px 28px 32px}
+  .mobile-menu.open{display:flex}
+  .mobile-menu__close{position:absolute;top:18px;right:28px;background:transparent;border:1px solid var(--border);border-radius:9px;color:var(--fg);cursor:pointer;padding:8px;width:36px;height:36px;display:grid;place-items:center}
+  .mobile-menu__close svg{width:18px;height:18px}
+  .mobile-menu__brand{position:absolute;top:24px;left:28px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--fg);display:flex;align-items:center;gap:8px}
+  .mobile-menu__brand .mark{width:22px;height:22px;background:var(--fg);border-radius:6px;display:grid;place-items:center;flex-shrink:0}
+  .mobile-menu__brand .mark::before{content:'';width:9px;height:9px;background:var(--primary);border-radius:2px;transform:rotate(45deg)}
+  .mobile-menu nav{display:flex;flex-direction:column;margin:auto 0}
+  .mobile-menu nav a{font-size:32px;font-weight:600;color:var(--fg);text-decoration:none;padding:18px 0;border-bottom:1px solid var(--border);letter-spacing:-.028em;display:flex;align-items:center;justify-content:space-between;transition:color .15s}
+  .mobile-menu nav a:hover{color:var(--primary)}
+  .mobile-menu nav a::after{content:'→';font-size:22px;color:var(--muted);transition:transform .15s}
+  .mobile-menu nav a:hover::after{transform:translateX(4px);color:var(--primary)}
+  .mobile-menu__cta{background:var(--fg);color:var(--bg);padding:16px 24px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;box-shadow:var(--shadow-md)}
+  body.menu-open{overflow:hidden}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1180px;margin:0 auto;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;padding:10px 14px 10px 18px;box-shadow:var(--shadow-sm)}
+  .logo{font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--fg);display:flex;align-items:center;gap:8px;text-decoration:none}
+  .logo .mark{width:22px;height:22px;background:var(--fg);border-radius:6px;position:relative;display:grid;place-items:center;flex-shrink:0}
+  .logo .mark::before{content:'';width:9px;height:9px;background:var(--primary);border-radius:2px;transform:rotate(45deg)}
+  .logo img{height:40px;width:auto;display:block;mix-blend-mode:multiply}
+  .mobile-menu__brand img{height:34px;width:auto;display:block;mix-blend-mode:multiply}
+  .menu{display:flex;gap:4px;align-items:center}
+  .menu a{color:var(--fg);font-size:13px;text-decoration:none;font-weight:500;padding:7px 12px;border-radius:6px;transition:background .15s}
+  .menu a:hover{background:rgba(34,35,41,.06)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .nav-ghost{color:var(--fg);font-size:13px;padding:8px 14px;border-radius:8px;font-weight:500;text-decoration:none}
+  .nav-cta{background:var(--fg);color:var(--bg);font-size:13px;padding:8px 14px;border-radius:8px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .nav-cta::after{content:'→'}
+
+  .hero-container{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:150px 32px 40px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border:1px solid var(--border);padding:6px 12px 6px 6px;border-radius:999px;font-size:12px;color:var(--fg);font-weight:500;box-shadow:var(--shadow-sm);margin-bottom:30px;text-decoration:none}
+  .badge .pill{background:var(--primary);color:var(--bg);font-size:10px;padding:3px 9px;border-radius:999px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .badge .arrow{color:var(--muted);font-size:14px;margin-left:2px}
+  .hero h1{font-size:clamp(2.5rem,8vw,5.25rem);line-height:1.02;font-weight:600;letter-spacing:-.04em;max-width:900px;color:var(--fg);margin:0}
+  .hero h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--primary);font-size:1.06em;letter-spacing:-.025em}
+  .hero .sub{font-size:18px;line-height:1.55;color:var(--muted);margin-top:26px;max-width:580px;font-weight:400}
+  .hero-media{position:relative;width:100%;max-width:600px;margin:34px auto 0;aspect-ratio:16/7;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);opacity:0;transform:translateY(18px);animation:heroMediaIn .9s cubic-bezier(.2,.7,.2,1) .15s forwards}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.06);animation:heroKen 20s ease-in-out 1.1s infinite alternate;will-change:transform}
+  .hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(34,35,41,.22),transparent 46%);pointer-events:none}
+  .hero-media .tagchip{position:absolute;left:13px;bottom:11px;display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#F0EEEA;background:rgba(34,35,41,.42);border:1px solid rgba(240,238,234,.2);padding:5px 10px;border-radius:7px;backdrop-filter:blur(4px)}
+  .hero-media .tagchip .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:heroPulse 2.4s ease-out infinite}
+  @keyframes heroMediaIn{to{opacity:1;transform:translateY(0)}}
+  @keyframes heroKen{from{transform:scale(1.06)}to{transform:scale(1.13) translate(-1.2%,-1.4%)}}
+  @keyframes heroPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  @media (max-width:560px){.hero-media{aspect-ratio:16/10;margin-top:26px}}
+  @media (prefers-reduced-motion:reduce){
+    .hero-media{animation:none;opacity:1;transform:none}
+    .hero-media img{animation:none;transform:scale(1.03)}
+    .hero-media .tagchip .dot{animation:none}
+  }
+  .ctas{margin-top:36px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .btn{font-size:14px;padding:11px 18px;border-radius:9px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .15s;border:1px solid transparent}
+  .btn--primary{background:var(--fg);color:var(--bg);border-color:var(--fg);box-shadow:var(--shadow-md)}
+  .btn--ghost{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);color:var(--fg);border-color:var(--border)}
+  .kbd{font-family:'Geist Mono',monospace;font-size:11px;background:rgba(34,35,41,.08);color:var(--muted);padding:2px 6px;border-radius:4px;border:1px solid var(--border)}
+  .bento{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 32px 100px}
+  .bento-strip{background:var(--card);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;box-shadow:var(--shadow-md)}
+  .bstat{padding:22px 28px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+  .bstat:last-child{border-right:none}
+  .bstat .lbl{font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:7px}
+  .bstat .lbl .ic{color:var(--primary);display:inline-flex}
+  .bstat .lbl .ic svg{width:14px;height:14px;display:block}
+  .bstat .v{font-size:32px;font-weight:600;color:var(--fg);letter-spacing:-.035em;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+  .bstat .v em{color:var(--primary);font-style:normal;font-size:18px;margin-left:1px}
+
+  /* ============================================================ shared overline + section heads ============================================================ */
+  .overline{display:inline-flex;align-items:center;gap:12px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--primary);letter-spacing:.22em;text-transform:uppercase;font-weight:500;margin-bottom:20px}
+  .overline::before{content:'';width:32px;height:1px;background:var(--primary)}
+  .section-head h2{font-family:'Jost',sans-serif;font-weight:600}
+  .section-head em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--primary)}
+
+  /* ============================================================ SECTION 02 — CONTACT ============================================================ */
+  .contact{padding:60px 32px 60px;position:relative;overflow:hidden;background:var(--bg)}
+  .contact::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:20px 30px;-webkit-mask-image:radial-gradient(ellipse 60% 50% at 80% 20%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 60% 50% at 80% 20%,#000 50%,transparent 100%);opacity:.7;pointer-events:none}
+  .contact-inner{max-width:1180px;margin:0 auto;position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+  .contact .meta{display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;background:#fff;border:1px solid var(--border);padding:6px 12px;border-radius:999px;margin-bottom:24px}
+  .contact .meta .dot{width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px rgba(162,52,70,.18)}
+  .contact h2{font-size:clamp(2.25rem,5vw,3.375rem);line-height:1.02;font-weight:600;letter-spacing:-.035em;color:var(--fg);margin:0}
+  .contact h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--primary);font-size:1.06em}
+  .contact .lead{font-size:18px;line-height:1.55;color:var(--muted);margin-top:22px;max-width:480px}
+  .trust{display:flex;gap:18px;margin-top:28px;flex-wrap:wrap}
+  .trust .item{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg);font-weight:500}
+  .trust .item svg{width:16px;height:16px;color:var(--ok);flex-shrink:0}
+  .channels{margin-top:36px;display:grid;gap:10px}
+  .channel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;transition:all .2s;box-shadow:var(--shadow-sm)}
+  .channel:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:var(--border-2)}
+  .channel .icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
+  .channel .icon svg{width:22px;height:22px}
+  .channel .info .label{font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+  .channel .info .value{font-size:18px;font-weight:600;color:var(--fg);margin-top:2px}
+  .channel .arr{margin-left:auto;font-size:18px;color:var(--muted)}
+  .channel.wa .icon{background:rgba(37,211,102,.12);color:var(--whatsapp)}
+  .channel.phone .icon{background:rgba(162,52,70,.08);color:var(--primary)}
+  .channel.email .icon{background:rgba(34,35,41,.08);color:var(--fg)}
+  .hours{margin-top:14px;display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .hours .live{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(16,185,129,.2);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(16,185,129,.1)}}
+
+  .form-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:32px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+  .form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary) 0%,var(--fg) 100%)}
+  .form-card .h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .form-card .h h3{font-size:24px;font-weight:600;color:var(--fg);letter-spacing:-.02em;line-height:1.15}
+  .form-card .h .tag{font-family:'Geist Mono',monospace;font-size:10px;background:rgba(162,52,70,.08);color:var(--primary);padding:5px 10px;border-radius:6px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px}
+  .form-card .h .tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--primary)}
+  .form-card .h-sub{font-size:13.5px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--fg);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .field label .req{color:var(--primary);margin-left:3px}
+  .field input,.field select,.field textarea{font-family:inherit;font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--border-2);border-radius:9px;padding:11px 14px;outline:none;width:100%}
+  .field textarea{resize:vertical;min-height:90px}
+  .row-2{display:grid;grid-template-columns:1fr 1.2fr;gap:10px}
+  .phone-input{display:grid;grid-template-columns:auto 1fr;gap:8px}
+  .phone-input .country{background:var(--bg);border:1px solid var(--border-2);border-radius:9px;padding:11px 12px;font-family:'Geist Mono',monospace;font-size:13px;color:var(--fg);font-weight:600;cursor:pointer}
+  .select-wrap{position:relative}
+  .select-wrap::after{content:'▼';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--muted);pointer-events:none}
+  .select-wrap select{appearance:none;-webkit-appearance:none;padding-right:32px;cursor:pointer}
+  .consent{display:flex;gap:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin:8px 0 18px;align-items:flex-start}
+  .consent input{margin-top:3px;accent-color:var(--primary);width:14px;height:14px}
+  .consent label{font-size:11.5px;color:var(--muted);line-height:1.5;font-weight:400;font-family:inherit;cursor:pointer}
+  .consent a{color:var(--primary);text-decoration:underline}
+  .submit{width:100%;background:var(--primary);color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:600;padding:14px 18px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow-md)}
+  .post-submit{margin-top:14px;text-align:center;font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+  .post-submit svg{width:13px;height:13px;color:var(--ok)}
+
+  /* ============================================================ SECTION 03 — SERVICES ============================================================ */
+  .services{padding:60px 32px 60px}
+  .services-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:48px;max-width:1180px;margin-left:auto;margin-right:auto}
+  .services-head h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1;font-weight:600;letter-spacing:-.04em;color:var(--fg)}
+  .services-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--primary);font-size:1.08em}
+  .tabs{display:flex;align-items:center;background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px;box-shadow:var(--shadow-sm);overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{font-family:inherit;font-size:13.5px;font-weight:500;padding:6px 14px 6px 6px;border-radius:999px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;white-space:nowrap}
+  .tabs button:hover{color:var(--fg)}
+  .tabs button.active{background:var(--fg);color:var(--bg);font-weight:600}
+  .tabs button .ic{width:30px;height:30px;border-radius:50%;background:rgba(162,52,70,.08);color:var(--primary);display:grid;place-items:center;flex-shrink:0;transition:all .25s}
+  .tabs button .ic svg{width:14px;height:14px;display:block}
+  .tabs button.active .ic{background:var(--primary);color:#fff}
+  .tabs .count{font-family:'Geist Mono',monospace;font-size:11px;opacity:.7;margin-left:2px;flex-shrink:0}
+  .mrow{grid-template-columns:64px 1fr 56px auto !important;gap:20px !important}
+  .mrow .pic{width:56px;height:56px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#E8E4DE,#D8D2C8);box-shadow:0 0 0 1px var(--border);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .mrow .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+  .mrow:hover .pic{transform:scale(1.08)}
+  .mrow:hover .pic img{transform:scale(1.12)}
+  .panel{display:none;max-width:1180px;margin:0 auto}
+  .panel.active{display:block}
+  .panel-head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 22px;border-bottom:1px solid var(--hairline)}
+  .panel-head .desc{font-size:15px;color:var(--muted);max-width:440px}
+  .panel-head .total{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+  .panel-head .total strong{color:var(--primary);font-weight:600;font-size:22px;margin-right:4px;vertical-align:middle}
+  .mlist{list-style:none;padding:0;margin:0}
+  .mrow{display:grid;grid-template-columns:64px 1fr auto auto;gap:24px;align-items:center;padding:32px 0;border-bottom:1px solid var(--hairline);cursor:pointer;transition:all .35s;position:relative}
+  .mrow::before{content:'';position:absolute;left:-32px;top:50%;transform:translateY(-50%);width:0;height:1px;background:var(--primary);transition:width .35s}
+  .mrow:hover::before{width:18px}
+  .mrow:hover{padding-left:28px}
+  .mrow .idx{font-family:'Geist Mono',monospace;font-size:13px;color:var(--subtle);letter-spacing:.04em;transition:color .25s}
+  .mrow:hover .idx{color:var(--primary)}
+  .mrow .name{font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1;font-weight:500;letter-spacing:-.025em;color:var(--fg);transition:color .35s}
+  .mrow:hover .name{color:var(--primary)}
+  .mrow .smeta{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+  .mrow .smeta .dot{width:5px;height:5px;border-radius:50%;background:var(--subtle)}
+  .mrow:hover .smeta{color:var(--primary)}
+  .mrow:hover .smeta .dot{background:var(--primary)}
+  .mrow .ar{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--fg);transition:all .35s}
+  .mrow:hover .ar{background:var(--primary);color:#fff;border-color:var(--primary);transform:rotate(-45deg)}
+  .mrow.has-info{grid-template-rows:auto auto}
+  .mrow .minfo{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .mrow .minfo>p{overflow:hidden;font-size:15px;line-height:1.65;color:var(--muted);max-width:760px}
+  .mrow.open .minfo{grid-template-rows:1fr}
+  .mrow.open .minfo>p{padding-top:14px}
+  .mrow.has-info:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:6px}
+  .mrow.open .ar{background:var(--primary);color:#fff;border-color:var(--primary);transform:rotate(90deg)}
+  .panel-foot{margin-top:48px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .panel-foot .hint{font-size:13px;color:var(--muted);max-width:480px}
+  .panel-foot .hint strong{color:var(--fg);font-weight:600}
+  .more-btn{display:inline-flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:600;padding:14px 22px;border-radius:10px;text-decoration:none;box-shadow:var(--shadow-md)}
+
+  /* ============================================================ SECTION 04 — WHY US ============================================================ */
+  .why{padding:60px 32px 60px;position:relative;overflow:hidden;background:var(--bg-bright)}
+  .why::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:20px 30px;-webkit-mask-image:radial-gradient(ellipse 60% 50% at 20% 0%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 60% 50% at 20% 0%,#000 50%,transparent 100%);opacity:.6;pointer-events:none}
+  .why-container{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+  .why-head{margin-bottom:64px;max-width:1180px;display:grid;grid-template-columns:1fr .8fr;gap:48px;align-items:center}
+  .why-head h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.05;font-weight:600;letter-spacing:-.035em;color:var(--fg)}
+  .why-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--primary);font-size:1.08em}
+  .why-head .lead{font-size:17px;line-height:1.6;color:var(--muted);margin-top:26px;max-width:560px}
+  .why-media{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow-lg);opacity:0;transform:translateY(18px);animation:whyMediaIn 1s cubic-bezier(.2,.7,.2,1) .1s forwards}
+  .why-media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.05);animation:whyKen 24s ease-in-out 1s infinite alternate;will-change:transform}
+  .why-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(34,35,41,.22),transparent 46%);pointer-events:none}
+  .why-media .tagchip{position:absolute;left:13px;bottom:11px;display:inline-flex;align-items:center;gap:8px;font-family:'Geist Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#F0EEEA;background:rgba(34,35,41,.42);border:1px solid rgba(240,238,234,.2);padding:5px 10px;border-radius:7px;backdrop-filter:blur(4px)}
+  .why-media .tagchip .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:heroPulse 2.4s ease-out infinite}
+  @keyframes whyMediaIn{to{opacity:1;transform:translateY(0)}}
+  @keyframes whyKen{from{transform:scale(1.05)}to{transform:scale(1.12) translate(-1%,1.2%)}}
+  @media (max-width:900px){.why-head{grid-template-columns:1fr;gap:28px;margin-bottom:44px}.why-media{aspect-ratio:16/9}}
+  @media (prefers-reduced-motion:reduce){.why-media{animation:none;opacity:1;transform:none}.why-media img{animation:none;transform:scale(1.03)}.why-media .tagchip .dot{animation:none}}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .why-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:30px;box-shadow:var(--shadow-md);transition:all .3s;display:flex;flex-direction:column;justify-content:space-between;min-height:480px;position:relative;overflow:hidden}
+  .why-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .why-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:0;background:var(--primary);transition:height .3s}
+  .why-card:hover::after{height:2px}
+  .why-card .index{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .why-card .index .num{color:var(--primary);margin-right:3px}
+  .why-card h3{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--fg);margin-top:14px}
+  .why-card h3 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--primary)}
+  .why-card .wdesc{font-size:14px;color:var(--muted);line-height:1.6;margin-top:12px}
+  .vz{margin-top:26px;flex:1;display:flex;flex-direction:column;justify-content:center;background:var(--bg-bright);border:1px solid var(--hairline);border-radius:14px;padding:24px}
+  .timeline{display:flex;flex-direction:column;position:relative}
+  .timeline::before{content:'';position:absolute;left:13px;top:13px;bottom:13px;width:1.5px;background:linear-gradient(180deg,var(--primary) 0%,var(--border-2) 100%)}
+  .ts{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:7px 0;position:relative;z-index:1}
+  .ts .dot{width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--border-2);display:grid;place-items:center;color:var(--fg);font-family:'Geist Mono',monospace;font-size:10.5px;font-weight:600}
+  .ts.first .dot{border-color:var(--primary);color:var(--primary);background:rgba(162,52,70,.06)}
+  .ts .label{font-size:13px;color:var(--fg);font-weight:500}
+  .ts .when{font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .badges-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .badge-cell{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center}
+  .badge-cell .blogo{font-family:'Geist Mono',monospace;font-size:13px;font-weight:700;color:var(--fg)}
+  .badge-cell .blogo em{color:var(--primary);font-style:normal}
+  .badge-cell .bsub{font-family:'Geist Mono',monospace;font-size:8.5px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+  .badge-cell .year{font-family:'Geist Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:2px}
+  .langs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+  .lang{background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:8px}
+  .lang .flag{width:22px;height:16px;border-radius:3px;background:#ddd;border:1px solid var(--border);overflow:hidden}
+  .lang .flag svg{width:100%;height:100%}
+  .lang .name{font-size:11.5px;font-weight:500;color:var(--fg)}
+  .lang .code{margin-left:auto;font-family:'Geist Mono',monospace;font-size:10px;color:var(--muted)}
+  .why-card .wfoot{margin-top:24px;padding-top:18px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center}
+  .why-card .stat .v{font-size:20px;font-weight:600;color:var(--fg);letter-spacing:-.02em;line-height:1}
+  .why-card .stat .v em{color:var(--primary);font-style:normal;font-size:13px}
+  .why-card .stat .l{font-family:'Geist Mono',monospace;font-size:9.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+  .why-card .more{font-family:'Geist Mono',monospace;font-size:10.5px;font-weight:600;color:var(--fg);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--fg);padding-bottom:2px}
+
+  /* ============================================================ SECTION 05 — DOCTORS (minimal) ============================================================ */
+  .doctors{padding:60px 32px 60px;background:var(--bg)}
+  .doctors-container{max-width:1180px;margin:0 auto}
+  .doctors-head{margin:0 auto 40px;max-width:520px;text-align:center}
+  .doctors-head h2{font-size:32px;font-weight:600;letter-spacing:-.025em;color:var(--fg)}
+  .doctors-head p{font-size:14.5px;color:var(--muted);margin:10px auto 0;line-height:1.55;max-width:420px}
+  .doctors-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:960px;margin:0 auto}
+  .dcard{background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);transition:all .2s;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:20px;align-items:center}
+  .dcard:hover{border-color:var(--border-2);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .dcard .dmedia{width:168px;height:168px;border-radius:14px;overflow:hidden;background:#E8E4DE;flex-shrink:0}
+  .dcard .dmedia img{width:100%;height:100%;object-fit:cover}
+  .dcard .dbody{min-width:0}
+  .dbadge{display:inline-flex;align-items:center;font-family:'Geist Mono',monospace;font-size:10px;color:var(--primary);background:rgba(162,52,70,.07);border:1px solid rgba(162,52,70,.15);padding:3px 9px;border-radius:5px;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+  .dname{font-size:19px;font-weight:600;color:var(--fg);line-height:1.2;margin:10px 0 3px}
+  .drole{font-size:14px;color:var(--muted);margin-bottom:12px}
+  .dfoot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border)}
+  .dmeta{font-family:'Geist Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+  .dlink{font-size:13px;color:var(--fg);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+  .dlink:hover{color:var(--primary)}
+
+  /* ============================================================ SECTION 07 — FAQ ============================================================ */
+  .faq{padding:60px 32px 60px;background:var(--bg)}
+  .faq-container{max-width:1180px;margin:0 auto}
+  .faq-head{margin:0 auto 40px;max-width:520px;text-align:center}
+  .faq-head h2{font-size:32px;font-weight:600;letter-spacing:-.025em;color:var(--fg)}
+  .faq-head p{font-size:14.5px;color:var(--muted);margin:10px auto 0;line-height:1.55;max-width:460px}
+  .acc{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .acc details{border-bottom:1px solid var(--border)}
+  .acc details:last-child{border-bottom:none}
+  .acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:18px 22px;font-size:15px;font-weight:500;color:var(--fg)}
+  .acc summary::-webkit-details-marker{display:none}
+  .chev{width:24px;height:24px;border-radius:50%;background:#fafaf7;border:1px solid var(--border);display:grid;place-items:center;transition:all .25s;flex-shrink:0}
+  .chev svg{width:11px;height:11px;color:var(--fg);transition:color .15s}
+  .acc details[open] .chev{background:var(--primary);border-color:var(--primary);transform:rotate(180deg)}
+  .acc details[open] .chev svg{color:#fff}
+  .answer{padding:0 22px 22px;font-size:14px;line-height:1.65;color:var(--muted);max-width:600px}
+  .answer strong{color:var(--fg);font-weight:600}
+  .qtag{display:inline-flex;font-family:'Geist Mono',monospace;font-size:9.5px;color:var(--primary);background:rgba(162,52,70,.08);border:1px solid rgba(162,52,70,.15);padding:2px 7px;border-radius:5px;letter-spacing:.06em;font-weight:600;margin-right:10px}
+  .faq-contact{margin-top:28px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .faq-contact a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:1px solid var(--fg);padding-bottom:2px}
+
+  /* ============================================================ SECTION 08 — CTA (dark) ============================================================ */
+  .cta{background:var(--fg);color:var(--bg);padding:120px 32px;position:relative;overflow:hidden}
+  .cta::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(240,238,234,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(240,238,234,.06) 1px,transparent 1px);background-size:20px 30px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 90%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 30%,transparent 90%);opacity:.8;pointer-events:none}
+  .cta::after{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(162,52,70,.25) 0%,transparent 65%);pointer-events:none}
+  .cta-container{max-width:1180px;margin:0 auto;position:relative;z-index:2;text-align:center}
+  .cta-overline{display:inline-flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--pink);letter-spacing:.2em;text-transform:uppercase;margin-bottom:22px}
+  .cta-overline::before,.cta-overline::after{content:'';width:24px;height:1px;background:rgba(232,180,189,.5)}
+  .cta h2{font-size:clamp(2.25rem,5vw,3.5rem);line-height:1.05;font-weight:600;letter-spacing:-.035em;color:var(--bg);margin:0}
+  .cta h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--pink);font-size:1.06em}
+  .cta-lead{font-size:17px;line-height:1.55;color:rgba(240,238,234,.7);margin:22px auto 0;max-width:560px}
+  .cta-buttons{margin-top:36px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .cta-btn{font-size:14px;padding:13px 20px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;border:1px solid transparent}
+  .cta-btn svg{width:18px;height:18px}
+  .cta-btn.primary{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+  .cta-btn.wa{background:var(--whatsapp);color:#fff;border-color:var(--whatsapp)}
+  .cta-btn.ghost{background:transparent;color:var(--bg);border-color:rgba(240,238,234,.25)}
+  .cta-trust{margin-top:32px;display:inline-flex;align-items:center;gap:18px;font-family:'Geist Mono',monospace;font-size:11px;color:rgba(240,238,234,.55);letter-spacing:.06em;flex-wrap:wrap;justify-content:center;padding:14px 20px;border:1px solid rgba(240,238,234,.12);border-radius:999px;background:rgba(0,0,0,.15)}
+  .cta-trust .item{display:inline-flex;align-items:center;gap:6px}
+  .cta-trust .item svg{width:13px;height:13px;color:var(--ok)}
+  .cta-trust .sep{color:rgba(240,238,234,.2)}
+
+  /* ============================================================ SECTION 09 — FOOTER ============================================================ */
+  .footer{background:var(--fg-dark);color:var(--bg);padding:64px 32px 0}
+  .footer-container{max-width:1180px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:1.4fr .9fr .9fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(240,238,234,.1)}
+  .fbrand .flogo{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:var(--bg);text-decoration:none;margin-bottom:18px}
+  .fbrand .flogo .mark{width:26px;height:26px;background:var(--bg);border-radius:7px;display:grid;place-items:center}
+  .fbrand .flogo .mark::before{content:'';width:11px;height:11px;background:var(--primary);border-radius:2px;transform:rotate(45deg)}
+  .ftag{font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:var(--bg);line-height:1.35;margin-bottom:16px;max-width:300px}
+  .ftag .accent{color:var(--pink)}
+  .fdesc{font-size:13px;color:rgba(240,238,234,.55);line-height:1.6;margin-bottom:20px;max-width:340px}
+  .flangs{display:flex;flex-wrap:wrap;gap:5px}
+  .flang{display:inline-flex;align-items:center;gap:5px;font-family:'Geist Mono',monospace;font-size:10px;color:var(--bg);background:rgba(255,255,255,.05);border:1px solid rgba(240,238,234,.1);padding:3px 7px;border-radius:5px;font-weight:600}
+  .flang .flag{width:14px;height:10px;border-radius:1.5px;overflow:hidden}
+  .flang .flag svg{width:100%;height:100%}
+  .fcol h4{font-family:'Geist Mono',monospace;font-size:10.5px;color:rgba(240,238,234,.55);letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px;padding:0}
+  .fcol li{font-size:13.5px}
+  .fcol a{color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .15s}
+  .fcol a:hover{color:var(--pink)}
+  .fcol a .pop{font-family:'Geist Mono',monospace;font-size:9px;background:var(--primary);color:#fff;padding:1px 5px;border-radius:4px;font-weight:600}
+  .fcontact ul li{display:flex;flex-direction:column;gap:2px}
+  .fcontact .l{font-family:'Geist Mono',monospace;font-size:9.5px;color:rgba(240,238,234,.55);letter-spacing:.16em;text-transform:uppercase}
+  .fcontact .v{font-size:13.5px;color:var(--bg)}
+  .fcontact .v a{color:inherit;text-decoration:none}
+  .fmid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(240,238,234,.1)}
+  .fcerts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fcerts .l{font-family:'Geist Mono',monospace;font-size:10px;color:rgba(240,238,234,.55);letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-right:6px}
+  .fcert{display:inline-flex;align-items:center;gap:6px;font-family:'Geist Mono',monospace;font-size:11px;color:var(--bg);background:rgba(255,255,255,.05);border:1px solid rgba(240,238,234,.1);padding:6px 10px;border-radius:6px;font-weight:600}
+  .fcert em{color:var(--pink);font-style:normal;font-weight:700}
+  .fsocials{display:flex;gap:6px}
+  .fsoc{width:34px;height:34px;border-radius:9px;border:1px solid rgba(240,238,234,.1);background:rgba(255,255,255,.04);display:grid;place-items:center;color:var(--bg);text-decoration:none;transition:all .2s}
+  .fsoc:hover{background:var(--primary);border-color:var(--primary)}
+  .fsoc svg{width:15px;height:15px}
+  .fbot{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:20px 0 28px;font-size:12.5px;color:rgba(240,238,234,.55)}
+  .flegal{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .flegal a{color:rgba(240,238,234,.55);text-decoration:none;font-size:12.5px}
+  .fmade{font-family:'Geist Mono',monospace;font-size:10.5px;color:rgba(240,238,234,.35);letter-spacing:.06em;text-align:right}
+  .fwordmark{text-align:center;font-family:'Jost',sans-serif;font-weight:600;font-size:clamp(5rem,18vw,15rem);line-height:.85;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(240,238,234,.1);background:linear-gradient(180deg,rgba(240,238,234,.08) 0%,transparent 100%);-webkit-background-clip:text;background-clip:text;padding:24px 0 12px;user-select:none;margin:0 -32px;overflow:hidden}
+  .fwordmark .dot{color:var(--primary);-webkit-text-stroke:0;background:none;-webkit-background-clip:initial;background-clip:initial}
+
+  /* responsive */
+  @media (max-width:900px){
+    .menu{display:none}
+    .menu-toggle{display:inline-flex}
+    .nav-cta{padding:7px 12px;font-size:12.5px}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .b-wide{grid-column:span 2}
+    .contact-inner{grid-template-columns:1fr;gap:36px}
+    .row-2{grid-template-columns:1fr}
+    .services-head{grid-template-columns:1fr;align-items:start}
+    .mrow{grid-template-columns:auto 1fr auto;gap:14px}
+    .mrow .smeta{display:none}
+    .why-grid{grid-template-columns:1fr;gap:14px}
+    .why-card{min-height:auto}
+    .doctors-grid{grid-template-columns:1fr;gap:12px}
+    .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+    .fbrand{grid-column:span 2}
+    .fmid{grid-template-columns:1fr;gap:18px;align-items:start}
+    .fbot{grid-template-columns:1fr;gap:14px;text-align:center}
+  }
+  @media (max-width:720px){
+    .nav{padding:14px 16px}
+    .contact,.services,.why,.doctors,.faq,.cta,.footer{padding-left:16px;padding-right:16px}
+    .bento{padding:0 16px 60px}
+    .bento-strip{grid-template-columns:1fr 1fr}
+    .bstat{padding:16px 18px;border-right:none;border-bottom:1px solid var(--border)}
+    .bstat:nth-child(odd){border-right:1px solid var(--border)}
+    .bstat:nth-child(3),.bstat:nth-child(4){border-bottom:none}
+    .bstat .v{font-size:26px}
+    .tabs{width:100%;display:flex;box-sizing:border-box}
+    .tabs button{flex:1;padding:5px 12px 5px 5px;font-size:12.5px;gap:8px;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tabs button .thumb{width:30px;height:30px;flex-shrink:0}
+    .tabs button .count{font-size:10.5px;margin-left:2px;flex-shrink:0}
+    .hero-container{padding:120px 20px 32px}
+    .hero h1{font-size:clamp(2rem,8vw,3rem)}
+    .cat summary{padding:16px 16px;gap:10px}
+    .cat-ic{width:32px;height:32px;border-radius:8px}
+    .cat-ic svg{width:16px;height:16px}
+    .cat-name{font-size:15px}
+    .cat-count{font-size:9.5px;padding:3px 7px}
+    .treatments{grid-template-columns:1fr;padding:0 16px 14px 58px}
+    .treatments li:nth-child(odd):not(:last-child){border-right:none}
+    .treatments li a{font-size:13.5px;padding:10px 0}
+  }
+  @media (max-width:560px){
+    .cta-buttons{flex-direction:column;align-items:stretch}
+    .cta-btn{justify-content:center}
+    .footer-top{grid-template-columns:1fr;gap:32px}
+    .fbrand{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========== 01 HERO =========== -->
+<section class="hero" id="hero">
+  <div class="basefade"></div>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#hero"><img src="img/scarlet-klinik-logo.jpg" alt="Scarlet Klinik"></a>
+      <div class="menu">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#doktorlar">Doktorlar</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="#sss">SSS</a>
+      </div>
+      <div class="nav-right">
+        <a href="https://www.medicana.com.tr/hekim-detay/26712/betul-kizilkan" target="_blank" rel="noopener" class="nav-cta">Ücretsiz Randevu Al</a>
+        <button class="menu-toggle" aria-label="Menü" aria-expanded="false" onclick="toggleMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-container">
+    <a href="#yeni" class="badge"><span class="pill">Yeni</span>Doku Studio 3D analizi geldi <span class="arrow">→</span></a>
+    <h1>Doğal güzelliğin <em>bilimsel</em> mimarisi.</h1>
+    <p class="sub">Kişiye özel planlama, kanıta dayalı protokoller ve ödüllü ekip — tek bir kliniğin altında.</p>
+    <figure class="hero-media">
+      <img src="img/klinik-danisma.webp" alt="Scarlet Klinik danışma ve karşılama alanı" fetchpriority="high" decoding="async">
+      <figcaption class="tagchip"><span class="dot"></span>Danışma · Scarlet Klinik</figcaption>
+    </figure>
+    <div class="ctas">
+      <a href="#iletisim" class="btn btn--primary">Ücretsiz konsültasyon →</a>
+      <a href="#hizmetler" class="btn btn--ghost">Hizmetleri keşfet <span class="kbd">↵</span></a>
+    </div>
+  </div>
+</section>
+<div class="bento">
+  <div class="bento-strip">
+    <div class="bstat">
+      <div class="lbl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>tecrübe</div>
+      <div class="v">30<em>+</em></div>
+    </div>
+    <div class="bstat">
+      <div class="lbl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>hasta</div>
+      <div class="v">12K<em>+</em></div>
+    </div>
+    <div class="bstat">
+      <div class="lbl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>memnuniyet</div>
+      <div class="v">4.9/5</div>
+    </div>
+    <div class="bstat">
+      <div class="lbl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></span>akreditasyon</div>
+      <div class="v">JCI</div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== 02 CONTACT =========== -->
+<section class="contact" id="iletisim">
+  <div class="contact-inner">
+    <div>
+      <span class="meta"><span class="dot"></span>1-2 saat içinde dönüş · Pzt-Cmt</span>
+      <h2>Konsültasyon<br><em>ücretsiz.</em></h2>
+      <p class="lead">Uzman ekibimiz fotoğraflarınızı inceler, size en uygun protokolü ve fiyat aralığını WhatsApp ya da telefonla 1-2 saat içinde paylaşır.</p>
+      <div class="trust">
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>KVKK uyumlu</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>%100 gizli</div>
+        <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Spam yok</div>
+      </div>
+      <div class="channels">
+        <a href="#" class="channel wa"><div class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div><div class="info"><div class="label">WhatsApp · En hızlı</div><div class="value">+90 5XX XXX XX XX</div></div><span class="arr">→</span></a>
+        <a href="#" class="channel phone"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="info"><div class="label">Telefon · Pzt-Cmt 09:00-19:00</div><div class="value">+90 212 5XX XX XX</div></div><span class="arr">→</span></a>
+        <a href="#" class="channel email"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="info"><div class="label">E-posta · Detaylı sorular için</div><div class="value">info@estetique.com</div></div><span class="arr">→</span></a>
+      </div>
+      <div class="hours"><span class="live"></span><span>ŞU AN AÇIK · Pzt-Cmt 09:00-19:00 · UTC+3</span></div>
+    </div>
+    <form class="form-card" onsubmit="event.preventDefault();alert('Bu mockup — gerçek form WordPress\'te bağlanacak.');">
+      <div class="h"><h3>Ücretsiz konsültasyon<br>talebi</h3><span class="tag">Ücretsiz</span></div>
+      <p class="h-sub">Bu formu doldur, 1-2 saat içinde uzman ekibimiz size dönüş yapsın.</p>
+      <div class="field"><label>Ad Soyad <span class="req">*</span></label><input type="text" placeholder="Adınız Soyadınız" required></div>
+      <div class="row-2">
+        <div class="field"><label>Telefon <span class="req">*</span></label><div class="phone-input"><button type="button" class="country">🇹🇷 +90</button><input type="tel" placeholder="5XX XXX XX XX" required></div></div>
+        <div class="field"><label>E-posta</label><input type="email" placeholder="ornek@email.com"></div>
+      </div>
+      <div class="field"><label>İlgilendiğiniz hizmet</label><div class="select-wrap"><select><option>Seçiniz...</option><option>Medikal Estetik · Botoks &amp; Dolgu</option><option>Medikal Estetik · Lazer</option><option>Estetik Cerrahi · Rinoplasti</option><option>Estetik Cerrahi · Liposuction</option><option>Karar vermedim</option></select></div></div>
+      <div class="field"><label>Mesajınız (opsiyonel)</label><textarea placeholder="Beklentilerinizi yazabilirsiniz..."></textarea></div>
+      <div class="consent"><input type="checkbox" id="kvkk" required><label for="kvkk">Bilgilerimin <a href="#kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenmesini onaylıyorum.</label></div>
+      <button type="submit" class="submit">Konsültasyon Talep Et →</button>
+      <div class="post-submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>1-2 SAAT İÇİNDE DÖNÜŞ · TAMAMEN ÜCRETSİZ</div>
+    </form>
+  </div>
+</section>
+
+<!-- =========== 03 SERVICES =========== -->
+<section class="services" id="hizmetler">
+  <div class="services-head">
+    <div><div class="overline">Hizmetlerimiz</div><h2>Uzmanlıklarımız</h2></div>
+    <div class="tabs">
+      <button class="active" data-tab="yuz" onclick="switchTab(this,'yuz')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>Yüz Estetiği <span class="count">/09</span></button>
+      <button data-tab="medikal" onclick="switchTab(this,'medikal')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg></span>Medikal Estetik <span class="count">/08</span></button>
+      <button data-tab="meme" onclick="switchTab(this,'meme')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>Meme <span class="count">/08</span></button>
+      <button data-tab="vucut" onclick="switchTab(this,'vucut')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>Vücut <span class="count">/14</span></button>
+      <button data-tab="deri" onclick="switchTab(this,'deri')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span>Deri <span class="count">/10</span></button>
+      <button data-tab="rekonstruktif" onclick="switchTab(this,'rekonstruktif')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></span>Rekonstrüktif <span class="count">/02</span></button>
+    </div>
+  </div>
+  <!-- Yüz Estetiği -->
+  <div class="panel active" data-panel="yuz">
+    <div class="panel-head"><p class="desc">Göz, burun, kulak ve yüz hatlarında doğal sonuç odaklı cerrahi.</p><div class="total"><strong>09</strong>tedavi</div></div>
+    <ul class="mlist">
+      <li class="mrow"><span class="idx">Y—01</span><span class="name">Blefaroplasti (Üst Göz Kapağı Estetiği)</span><span class="pic"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—02</span><span class="name">Alt Göz Kapağı Estetiği</span><span class="pic"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—03</span><span class="name">Burun Estetiği (Rinoplasti)</span><span class="pic"><img src="https://images.unsplash.com/photo-1559757175-7cb036ad4c2c?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—04</span><span class="name">Burun Ucu Estetiği</span><span class="pic"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—05</span><span class="name">Bişektomi (Hollywood Yanağı)</span><span class="pic"><img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—06</span><span class="name">Dudak Estetiği</span><span class="pic"><img src="https://images.unsplash.com/photo-1583224994076-ae3ec85b864e?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—07</span><span class="name">Kepçe Kulak Estetiği (Otoplasti)</span><span class="pic"><img src="https://images.unsplash.com/photo-1567214253506-6a7b58f2ee19?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—08</span><span class="name">Kepçe Kulak Onarımı</span><span class="pic"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">Y—09</span><span class="name">Kulak Estetiği</span><span class="pic"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+    </ul>
+    <div class="panel-foot"><p class="hint"><strong>İlk konsültasyon ücretsiz.</strong> Doktorlarımız foto + analizle size uygun protokolü önerir.</p><a href="#iletisim" class="more-btn">Konsültasyon talep et →</a></div>
+  </div>
+
+  <!-- Medikal Estetik -->
+  <div class="panel" data-panel="medikal">
+    <div class="panel-head"><p class="desc">Cerrahi olmayan, kısa iyileşmeli medikal estetik uygulamalar.</p><div class="total"><strong>08</strong>uygulama</div></div>
+    <ul class="mlist">
+      <li class="mrow has-info"><span class="idx">M—01</span><span class="name">Botoks</span><span class="pic"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Botoks, kasları geçici olarak gevşeten botulinum toksininin ince iğnelerle uygulanmasıdır. Alın, kaş arası ve göz çevresindeki mimik çizgilerini yumuşatmak için kullanılır; etkisi genellikle 2-3 günde başlar, ortalama 4-6 ay sürer.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—02</span><span class="name">Botulinum Toksin Uygulamaları</span><span class="pic"><img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Botulinum toksini yalnızca kırışıklıkta değil; aşırı terleme (hiperhidroz), belirgin çene kası (masseter) ve diş sıkma gibi durumlarda da kullanılır. Doz ve uygulama noktaları muayenede belirlenir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—03</span><span class="name">Botoks ve Dolgu</span><span class="pic"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Botoks mimik kaynaklı çizgileri, dolgu ise hacim kaybını ve derin çizgileri hedefler. İkisi birlikte planlandığında yüzün üst ve alt bölgesi dengeli biçimde ele alınabilir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—04</span><span class="name">Dolgu Uygulamaları</span><span class="pic"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Dolgu, çoğunlukla hyalüronik asit içeren jellerle kaybolan hacmi yerine koyma ve çizgileri doldurma işlemidir. Yanak, çene, jawline, göz altı ve burun-dudak çizgisine uygulanabilir; kalıcılığı ürüne ve bölgeye göre değişir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—05</span><span class="name">Dudak Dolgusu</span><span class="pic"><img src="https://images.unsplash.com/photo-1583224994076-ae3ec85b864e?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Dudak dolgusunda hyalüronik asitle dudak hacmi, sınırı ve simetrisi düzenlenir. Amaç yüz oranlarıyla uyumlu, doğal bir görünümdür; işlem sonrası birkaç gün hafif şişlik olabilir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—06</span><span class="name">Kırışıklık Tedavileri</span><span class="pic"><img src="https://images.unsplash.com/photo-1633113088631-2efa5907fe27?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Kırışıklıklar mimik, güneş, yaş ve cilt kalitesine bağlı olarak oluşur. Tedavi; botoks, dolgu, mezoterapi, PRP ve cihaz destekli uygulamalar arasından kişiye uygun olanların seçilmesiyle planlanır.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—07</span><span class="name">Altın İğne</span><span class="pic"><img src="img/hizmet/altin-igne.webp" alt="Altın İğne" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Altın iğne, mikro iğnelerle cildin derin katmanlarına radyofrekans enerjisi veren bir cihaz uygulamasıdır. Cilt sıkılığı, gözenek, akne izi ve ince çizgilerde kolajen yapımını desteklemeyi amaçlar; genellikle birkaç seans olarak planlanır.</p></div></li>
+      <li class="mrow has-info"><span class="idx">M—08</span><span class="name">Mezoterapi ve PRP</span><span class="pic"><img src="img/hizmet/prp-mezoterapi.webp" alt="Mezoterapi ve PRP" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Mezoterapi; vitamin, mineral ve hyalüronik asit gibi içeriklerin cilde mikro enjeksiyonlarla verilmesidir. PRP ise kişinin kendi kanından elde edilen, trombositten zengin plazmadır. Cilt kalitesi ve saç dökülmesinde tek başına ya da birlikte kullanılabilir.</p></div></li>
+    </ul>
+    <div class="panel-foot"><p class="hint"><strong>Aynı gün hayatınıza dönersiniz.</strong> Çoğu uygulama 30-60 dk, iyileşme süresi yoktur.</p><a href="#iletisim" class="more-btn">Konsültasyon talep et →</a></div>
+  </div>
+
+  <!-- Meme Estetiği ve Cerrahisi -->
+  <div class="panel" data-panel="meme">
+    <div class="panel-head"><p class="desc">Meme estetiği ve rekonstrüktif cerrahide kişiye özel çözümler.</p><div class="total"><strong>08</strong>tedavi</div></div>
+    <ul class="mlist">
+      <li class="mrow"><span class="idx">ME—01</span><span class="name">Meme Büyütme</span><span class="pic"><img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—02</span><span class="name">Meme Küçültme</span><span class="pic"><img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—03</span><span class="name">Meme Dikleştirme (Mastopeksi)</span><span class="pic"><img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b7e96?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—04</span><span class="name">Meme Asimetrisi Düzeltme</span><span class="pic"><img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—05</span><span class="name">Mamoplasti</span><span class="pic"><img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—06</span><span class="name">Makromasti (Büyük Meme Sorunları)</span><span class="pic"><img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b7e96?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—07</span><span class="name">Jinekomasti (Erkekte Meme Büyümesi)</span><span class="pic"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">ME—08</span><span class="name">Estetik ve Rekonstrüktif Meme Cerrahisi</span><span class="pic"><img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+    </ul>
+    <div class="panel-foot"><p class="hint"><strong>Uçtan uca sağlık turizmi paketi:</strong> uçuş + transfer + 3 gece otel + işlem + kontrol.</p><a href="#iletisim" class="more-btn">Detay teklif al →</a></div>
+  </div>
+
+  <!-- Vücut Şekillendirme + Genital -->
+  <div class="panel" data-panel="vucut">
+    <div class="panel-head"><p class="desc">Liposuction, abdominoplasti, body lift — kontur cerrahisinin tamamı.</p><div class="total"><strong>14</strong>tedavi</div></div>
+    <ul class="mlist">
+      <li class="mrow"><span class="idx">V—01</span><span class="name">Liposuction</span><span class="pic"><img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—02</span><span class="name">Karın Germe (Abdominoplasti)</span><span class="pic"><img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b7e96?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—03</span><span class="name">360° Body Lift</span><span class="pic"><img src="https://images.unsplash.com/photo-1518644961665-ed172691aaa1?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—04</span><span class="name">Anne Estetiği (Mommy Makeover)</span><span class="pic"><img src="https://images.unsplash.com/photo-1493606278519-11aa9f86e40a?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—05</span><span class="name">Kol Germe</span><span class="pic"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—06</span><span class="name">Kolda Sarkma Tedavisi</span><span class="pic"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—07</span><span class="name">Bacak Germe</span><span class="pic"><img src="https://images.unsplash.com/photo-1518644961665-ed172691aaa1?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—08</span><span class="name">Bacak Estetiği</span><span class="pic"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—09</span><span class="name">Bacak Kontur Düzeltme</span><span class="pic"><img src="https://images.unsplash.com/photo-1518644961665-ed172691aaa1?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—10</span><span class="name">Ayak Bileği Liposuction</span><span class="pic"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—11</span><span class="name">Bacak Protezi</span><span class="pic"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—12</span><span class="name">Kalça (Popo) Estetiği</span><span class="pic"><img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—13</span><span class="name">Labioplasti (Genital Estetik)</span><span class="pic"><img src="https://images.unsplash.com/photo-1542736143-29a8db4be81b?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">V—14</span><span class="name">Selülit Tedavisi</span><span class="pic"><img src="img/hizmet/selulit.webp" alt="Selülit Tedavisi" loading="lazy"></span><span class="ar">→</span></li>
+    </ul>
+    <div class="panel-foot"><p class="hint"><strong>İyileşme genelde 7-14 gün.</strong> Bireysel planlama ve sonrası destek dahildir.</p><a href="#iletisim" class="more-btn">Detay teklif al →</a></div>
+  </div>
+
+  <!-- Deri ve Yumuşak Doku -->
+  <div class="panel" data-panel="deri">
+    <div class="panel-head"><p class="desc">Ben ve deri tümörlerinin cerrahisinden akne, leke, saç ve alerjik deri hastalıklarına kadar deri sağlığı.</p><div class="total"><strong>10</strong>tedavi</div></div>
+    <ul class="mlist">
+      <li class="mrow has-info"><span class="idx">D—01</span><span class="name">Ben Tedavisi</span><span class="pic"><img src="https://images.unsplash.com/photo-1633113088631-2efa5907fe27?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Benler, pigment hücrelerinin bir araya gelmesiyle oluşan ve çoğunlukla zararsız lezyonlardır. Şekli, rengi ya da boyutu değişen, kanayan veya kaşınan benlerin dermoskopiyle muayene edilmesi önerilir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—02</span><span class="name">Benlerin Cerrahi Tedavisi</span><span class="pic"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Şüpheli görülen ya da estetik nedenle istenmeyen benler lokal anestezi altında cerrahi olarak alınabilir. Alınan doku gerekirse patolojik incelemeye gönderilir; iz en aza indirilecek şekilde planlanır.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—03</span><span class="name">Deri Tümörleri</span><span class="pic"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Deride iyi huylu (seboreik keratoz, lipom, kist gibi) ya da kötü huylu tümörler gelişebilir. Tanı muayene, dermoskopi ve gerektiğinde biyopsiyle konur; tedavi tümörün tipine göre belirlenir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—04</span><span class="name">Deri Kanserleri</span><span class="pic"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Deri kanseri nedir? Deri hücrelerinin kontrolsüz çoğalmasıyla oluşan kanserlerdir; en sık türleri bazal hücreli karsinom, skuamöz hücreli karsinom ve melanomdur. En önemli risk etkeni güneş ışığıdır. Erken fark edildiğinde tedavi başarısı yüksektir; iyileşmeyen yara ya da büyüyen, renk değiştiren lezyonlar muayene edilmelidir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—05</span><span class="name">Melanom (Deri Kanseri)</span><span class="pic"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span><div class="minfo"><p>Melanom, pigment hücrelerinden gelişen ve diğer deri kanserlerine göre daha hızlı yayılabilen bir türdür. Asimetri, düzensiz kenar, renk farklılığı, 6 mm'den büyük çap ve zamanla değişim (ABCDE kuralı) uyarı işaretleridir. Şüpheli benler vakit kaybetmeden değerlendirilmelidir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—06</span><span class="name">Akne ve Akne İzleri</span><span class="pic"><img src="img/hizmet/akne.webp" alt="Akne ve Akne İzleri" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Akne, yağ bezleri ve kıl köklerinin tıkanıp iltihaplanmasıyla oluşan yaygın bir cilt hastalığıdır. Tedavi; kremler, gerektiğinde ağızdan ilaçlar ve doğru cilt bakımıyla planlanır. Akne izleri için kimyasal peeling, lazer ve altın iğne gibi yöntemler kullanılabilir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—07</span><span class="name">Rozasea</span><span class="pic"><img src="img/hizmet/rosacea.webp" alt="Rozasea" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Rozasea; yüzde kızarıklık, belirgin kılcal damarlar ve sivilceye benzer kabarıklıklarla seyreden kronik bir cilt hastalığıdır. Güneş, sıcak, baharat ve alkol belirtileri artırabilir. Uygun tedaviyle şikâyetler kontrol altına alınabilir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—08</span><span class="name">Saç Dökülmesi ve Saç Hastalıkları</span><span class="pic"><img src="img/hizmet/sac-tirnak.webp" alt="Saç Dökülmesi ve Saç Hastalıkları" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Saç dökülmesinin hormonal, genetik, beslenme, stres ve hastalıklara bağlı pek çok nedeni vardır. Doğru tedavi için önce neden belirlenir; muayene ve gerekirse kan tetkikleriyle kişiye özel plan yapılır. Kepek, saçlı deri iltihapları ve alopesi areata da bu kapsamdadır.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—09</span><span class="name">Cilt Lekeleri</span><span class="pic"><img src="img/hizmet/leke-lazeri.webp" alt="Cilt Lekeleri" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Güneş lekeleri, melazma (gebelik maskesi) ve sivilce sonrası lekeler en sık görülen cilt lekeleridir. Lekenin tipi ve derinliği muayenede belirlenir; tedavide kremler, kimyasal peeling, mezoterapi ve lazer değerlendirilir. Güneşten korunma tedavinin temelidir.</p></div></li>
+      <li class="mrow has-info"><span class="idx">D—10</span><span class="name">Egzama ve Alerjik Hastalıklar</span><span class="pic"><img src="img/hizmet/egzama.webp" alt="Egzama ve Alerjik Hastalıklar" loading="lazy"></span><span class="ar">→</span><div class="minfo"><p>Egzama, ciltte kuruluk, kaşıntı ve kızarıklıkla seyreden iltihabi bir hastalıktır; atopik dermatit ve kontakt dermatit en sık tipleridir. Ürtiker (kurdeşen) gibi alerjik deri hastalıkları da bu gruptadır. Tetikleyicilerin belirlenmesi ve düzenli bakım tedavinin önemli parçasıdır.</p></div></li>
+    </ul>
+    <div class="panel-foot"><p class="hint"><strong>Erken teşhis önemlidir.</strong> Şüpheli leke veya benleri lütfen geciktirmeyin.</p><a href="#iletisim" class="more-btn">Muayene talep et →</a></div>
+  </div>
+
+  <!-- Rekonstrüktif Cerrahi -->
+  <div class="panel" data-panel="rekonstruktif">
+    <div class="panel-head"><p class="desc">Kırık ve fonksiyon kayıplarında doku onarımı ve rekonstrüksiyon.</p><div class="total"><strong>02</strong>tedavi</div></div>
+    <ul class="mlist">
+      <li class="mrow"><span class="idx">R—01</span><span class="name">Kırık Tedavileri</span><span class="pic"><img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+      <li class="mrow"><span class="idx">R—02</span><span class="name">Kol ve El Cerrahisi</span><span class="pic"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=180&q=70" alt=""></span><span class="ar">→</span></li>
+    </ul>
+    <div class="panel-foot"><p class="hint"><strong>Acil durumlar için 7/24 ulaşılabilir.</strong> Rekonstrüktif vakalar SGK uyumlu olabilir.</p><a href="#iletisim" class="more-btn">Konsültasyon talep et →</a></div>
+  </div>
+</section>
+
+<!-- =========== 04 WHY US =========== -->
+<section class="why" id="neden">
+  <div class="why-container">
+    <div class="why-head">
+      <div class="why-head-text">
+        <div class="overline">Neden Scarlet Klinik</div>
+        <h2>Klinik ötesi <em>deneyim,</em><br>uluslararası standart.</h2>
+        <p class="lead">Türkiye'nin lider medikal estetik kliniklerinden biri olarak hastalarımıza uçtan uca deneyim sunuyoruz. Akredite altyapı, çok dilli koordinasyon, kişiye özel süreç.</p>
+      </div>
+      <figure class="why-media">
+        <img src="img/klinik-estetik-oda.webp" alt="Scarlet Klinik estetik uygulama odası" loading="lazy" decoding="async">
+        <figcaption class="tagchip"><span class="dot"></span>Uygulama Odası</figcaption>
+      </figure>
+    </div>
+    <div class="why-grid">
+      <article class="why-card">
+        <div>
+          <div class="index"><span class="num">01</span>Koordinasyon</div>
+          <h3>Uçtan uca <em>tek elden</em> bakım.</h3>
+          <p class="wdesc">İlk görüşmeden iyileşme dönemine kadar, kişisel koordinatörünüz tüm sürecin başında.</p>
+          <div class="vz">
+            <div class="timeline">
+              <div class="ts first"><div class="dot">01</div><div class="label">Online konsültasyon</div><div class="when">GÜN 0</div></div>
+              <div class="ts"><div class="dot">02</div><div class="label">Uçuş + transfer + otel</div><div class="when">GÜN 1</div></div>
+              <div class="ts"><div class="dot">03</div><div class="label">Klinik kontrol &amp; planlama</div><div class="when">GÜN 1</div></div>
+              <div class="ts"><div class="dot">04</div><div class="label">Operasyon / uygulama</div><div class="when">GÜN 2</div></div>
+              <div class="ts"><div class="dot">05</div><div class="label">Bakım &amp; takip</div><div class="when">+30 GÜN</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wfoot"><div class="stat"><div class="v">5<em> adım</em></div><div class="l">Tek koordinatör</div></div><a href="#" class="more">Detay →</a></div>
+      </article>
+      <article class="why-card">
+        <div>
+          <div class="index"><span class="num">02</span>Akreditasyon</div>
+          <h3>Uluslararası <em>standart,</em> denetlenmiş kalite.</h3>
+          <p class="wdesc">Ekipmanlar, ekip ve süreçlerimiz dünya standartlarında akredite kurumlar tarafından denetlenir.</p>
+          <div class="vz"><div class="badges-2">
+            <div class="badge-cell"><div class="blogo"><em>JCI</em></div><div class="bsub">Joint Commission Int'l</div><div class="year">2019'dan beri</div></div>
+            <div class="badge-cell"><div class="blogo">ISAPS</div><div class="bsub">Plastic Surgery</div><div class="year">Üye 2018</div></div>
+            <div class="badge-cell"><div class="blogo">EBOPRAS</div><div class="bsub">European Board</div><div class="year">Sertifikalı</div></div>
+            <div class="badge-cell"><div class="blogo">TPCD</div><div class="bsub">Türk Plastik Derneği</div><div class="year">Üye 2012</div></div>
+          </div></div>
+        </div>
+        <div class="wfoot"><div class="stat"><div class="v">04<em> akreditasyon</em></div><div class="l">Aktif</div></div><a href="#" class="more">Belgeler →</a></div>
+      </article>
+      <article class="why-card">
+        <div>
+          <div class="index"><span class="num">03</span>Çok Dil</div>
+          <h3>7 dilde <em>hasta</em> koordinatörü.</h3>
+          <p class="wdesc">Konsültasyondan operasyon sonrası bakıma kadar ana dilinizde iletişim, tek koordinatör.</p>
+          <div class="vz"><div class="langs-grid">
+            <div class="lang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="4.2" fill="#fff"/><circle cx="12" cy="10" r="3.4" fill="#E30A17"/></svg></span><span class="name">Türkçe</span><span class="code">TR</span></div>
+            <div class="lang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="3"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="5"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3"/></svg></span><span class="name">English</span><span class="code">EN</span></div>
+            <div class="lang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><rect y="15" width="30" height="5" fill="#fff"/><rect width="30" height="5" fill="#fff"/></svg></span><span class="name">العربية</span><span class="code">AR</span></div>
+            <div class="lang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/></svg></span><span class="name">Русский</span><span class="code">RU</span></div>
+            <div class="lang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg></span><span class="name">Deutsch</span><span class="code">DE</span></div>
+            <div class="lang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></span><span class="name">Français</span><span class="code">FR</span></div>
+            <div class="lang" style="grid-column:span 2"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span><span class="name">Español</span><span class="code">ES</span></div>
+          </div></div>
+        </div>
+        <div class="wfoot"><div class="stat"><div class="v">7<em> dil</em></div><div class="l">7/24 koordinasyon</div></div><a href="#" class="more">Detay →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========== 05 DOCTORS =========== -->
+<section class="doctors" id="doktorlar">
+  <div class="doctors-container">
+    <div class="doctors-head">
+      <h2>Doktorlarımız</h2>
+      <p>Scarlet Klinik'in uzman ekibi — uluslararası sertifikalı, kişiye özel yaklaşım.</p>
+    </div>
+    <div class="doctors-grid">
+      <article class="dcard">
+        <div class="dmedia"><img src="img/dr-betul-kizilkan.webp" alt="Uzm. Dr. Betül Kızılkan"></div>
+        <div class="dbody">
+          <span class="dbadge">Dermatoloji</span>
+          <h3 class="dname">Uzm. Dr. Betül Kızılkan</h3>
+          <p class="drole">Deri &amp; Zührevi Hastalıkları Uzmanı</p>
+          <div class="dfoot"><span class="dmeta">UZM. 2023 · LİV TOPKAPI</span><a href="doktor-betul-kizilkan.html" class="dlink">Profil →</a></div>
+        </div>
+      </article>
+      <article class="dcard">
+        <div class="dmedia"><img src="img/dr-jehat-kizilkan.webp" alt="Op. Dr. Jehat Kızılkan"></div>
+        <div class="dbody">
+          <span class="dbadge">Plastik Cerrahi</span>
+          <h3 class="dname">Op. Dr. Jehat Kızılkan</h3>
+          <p class="drole">Plastik, Rekonstrüktif &amp; Estetik Cerrahi Uzmanı</p>
+          <div class="dfoot"><span class="dmeta">UZM. 2018 · ACADEMIC HOSPITAL</span><a href="doktor-jehat-kizilkan.html" class="dlink">Profil →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =========== 07 FAQ =========== -->
+<section class="faq" id="sss">
+  <div class="faq-container">
+    <div class="faq-head">
+      <h2>Sıkça sorulan sorular</h2>
+      <p>Yanıt aradığınızı bulamadıysanız, ekibimiz WhatsApp veya telefonla yardımcı olur.</p>
+    </div>
+    <div class="acc">
+      <details open><summary><span><span class="qtag">EN ÇOK</span>Konsültasyon ücretli mi?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer">Hayır. İlk konsültasyon <strong>tamamen ücretsiz</strong>. Online olarak fotoğraflarınızı incelediğimizde size en uygun protokolü ve fiyat aralığını paylaşırız.</div></details>
+      <details><summary><span>Operasyon sonrası ne kadar sürede iyileşirim?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer">İşleme göre değişir. Medikal estetik uygulamaların çoğu <strong>iyileşme süresi gerektirmez</strong>. Cerrahi operasyonlarda sosyal iyileşme 7-14 gün.</div></details>
+      <details><summary><span>Yurt dışından geliyorum, paket dahilinde neler var?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer"><strong>Uçtan uca sağlık turizmi paketi</strong>: uçuş koordinasyonu, transfer, 3 gece otel, koordinatör, operasyon, kontroller.</div></details>
+      <details><summary><span>Hangi dillerde iletişim kurabiliyorum?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer"><strong>7 dilde</strong> hasta koordinatörümüz var: TR, EN, AR, RU, DE, FR, ES.</div></details>
+      <details><summary><span>Hangi ödeme yöntemleri kabul ediliyor?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer">Banka havalesi, kredi kartı (taksit dahil), nakit, uluslararası transfer. Belirli operasyonlar için <strong>2-6 ay taksit</strong>.</div></details>
+      <details><summary><span>Randevu için ne kadar önce planlamalıyım?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer">Medikal estetik için aynı hafta. Cerrahi için <strong>3-4 hafta önceden</strong> planlama önerilir.</div></details>
+      <details><summary><span>Sonuçlar kalıcı mı?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer">Cerrahi operasyonlar <strong>kalıcıdır</strong>. Botoks 4-6 ay, dolgu 9-12 ay, lazer yıllık 1-2 seans.</div></details>
+      <details><summary><span>Bilgilerim ne kadar güvende?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></span></summary><div class="answer">Tüm bilgileriniz <strong>KVKK ve GDPR</strong> standartlarında. 3. taraflarla paylaşılmaz.</div></details>
+    </div>
+    <p class="faq-contact">Sorunuzun cevabı yok mu? <a href="#">WhatsApp ile sorun →</a></p>
+  </div>
+</section>
+
+<!-- =========== 08 CTA =========== -->
+<section class="cta" id="cta">
+  <div class="cta-container">
+    <div class="cta-overline">Bir adım kaldı</div>
+    <h2>Doğal sonuca bir<br><em>konsültasyon</em> kadar yakın.</h2>
+    <p class="cta-lead">Fotoğrafınızı paylaşın, uzman ekibimiz <strong>1-2 saat içinde</strong> size en uygun protokolü ve fiyat aralığını WhatsApp ya da telefonla iletsin.</p>
+    <div class="cta-buttons">
+      <a href="#iletisim" class="cta-btn primary">Ücretsiz konsültasyon →</a>
+      <a href="#" class="cta-btn wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+      <a href="#" class="cta-btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+90 212 5XX XX XX</a>
+    </div>
+    <div class="cta-trust">
+      <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>ÜCRETSİZ KONSÜLTASYON</span><span class="sep">·</span>
+      <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>1-2 SAAT İÇİNDE DÖNÜŞ</span><span class="sep">·</span>
+      <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>KVKK UYUMLU · GİZLİ</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========== 09 FOOTER =========== -->
+<footer class="footer" id="footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="fbrand">
+        <a href="#hero" class="flogo"><span class="mark"></span>Scarlet Klinik</a>
+        <p class="ftag">Doğal güzelliğin <span class="accent">bilimsel</span> mimarisi.</p>
+        <p class="fdesc">Türkiye'nin ödüllü medikal estetik ve estetik cerrahi kliniği. JCI akredite, 7 dilde koordinasyon.</p>
+        <div class="flangs">
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#E30A17"/><circle cx="11" cy="10" r="4" fill="#fff"/><circle cx="12" cy="10" r="3.2" fill="#E30A17"/></svg></span>TR</span>
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="3"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="5"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3"/></svg></span>EN</span>
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#006C35"/><rect y="15" width="30" height="5" fill="#fff"/><rect width="30" height="5" fill="#fff"/></svg></span>AR</span>
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039A6"/><rect y="13.33" width="30" height="6.67" fill="#D52B1E"/></svg></span>RU</span>
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg></span>DE</span>
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></span>FR</span>
+          <span class="flang"><span class="flag"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span>ES</span>
+        </div>
+      </div>
+      <div class="fcol"><h4>Hizmetler</h4><ul>
+        <li><a href="#">Botoks &amp; Dolgu <span class="pop">POPÜLER</span></a></li>
+        <li><a href="#">Lazer Cilt Yenileme</a></li>
+        <li><a href="#">Mezoterapi &amp; PRP</a></li>
+        <li><a href="#">Rinoplasti</a></li>
+        <li><a href="#">Liposuction</a></li>
+        <li><a href="#">Yüz Germe</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Klinik</h4><ul>
+        <li><a href="#">Hakkımızda</a></li><li><a href="#">Doktorlar</a></li>
+        <li><a href="#">Öncesi / Sonrası</a></li><li><a href="#">Sağlık Turizmi</a></li><li><a href="#">Blog</a></li><li><a href="#">SSS</a></li>
+      </ul></div>
+      <div class="fcol fcontact"><h4>İletişim</h4><ul>
+        <li><span class="l">Adres</span><span class="v">Etiler Mah., Nispetiye Cad. No: 00<br>Beşiktaş, İstanbul</span></li>
+        <li><span class="l">Telefon</span><span class="v"><a href="#">+90 212 5XX XX XX</a></span></li>
+        <li><span class="l">WhatsApp</span><span class="v"><a href="#">+90 5XX XXX XX XX</a></span></li>
+        <li><span class="l">E-posta</span><span class="v"><a href="#">info@estetique.com</a></span></li>
+      </ul></div>
+    </div>
+    <div class="fmid">
+      <div class="fcerts"><span class="l">Akreditasyon</span><span class="fcert"><em>JCI</em> Joint Commission Int'l</span><span class="fcert">ISAPS</span><span class="fcert">EBOPRAS</span><span class="fcert">TPCD · TPD</span></div>
+      <div class="fsocials">
+        <a href="#" class="fsoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="#" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43V9a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.43z"/></svg></a>
+        <a href="#" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a href="#" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14M8.34 18V9.71H5.67V18h2.67M7 8.53a1.55 1.55 0 100-3.1 1.55 1.55 0 000 3.1m11 9.47v-4.74c0-2.5-1.35-3.66-3.15-3.66a2.72 2.72 0 00-2.47 1.36V9.71h-2.67V18h2.67v-4.42c0-1.16.45-1.91 1.48-1.91s1.47.75 1.47 1.91V18H18z"/></svg></a>
+        <a href="#" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+      </div>
+    </div>
+    <div class="fbot">
+      <div>© 2026 Scarlet Klinik · Tüm hakları saklıdır.</div>
+      <nav class="flegal"><a href="#">KVKK</a><a href="#">Gizlilik Politikası</a><a href="#">Çerez Politikası</a><a href="#">Şartlar</a><a href="#">Sitemap</a></nav>
+      <div class="fmade">İSTANBUL · TÜRKİYE</div>
+    </div>
+    <div class="fwordmark">scarlet<span class="dot">.</span></div>
+  </div>
+</footer>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-menu__brand" href="#hero" onclick="toggleMobileMenu()"><img src="img/scarlet-klinik-logo.jpg" alt="Scarlet Klinik"></a>
+  <button class="mobile-menu__close" aria-label="Kapat" onclick="toggleMobileMenu()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <nav>
+    <a href="#hizmetler" onclick="toggleMobileMenu()">Hizmetler</a>
+    <a href="#doktorlar" onclick="toggleMobileMenu()">Doktorlar</a>
+    <a href="#neden" onclick="toggleMobileMenu()">Hakkımızda</a>
+    <a href="#sss" onclick="toggleMobileMenu()">SSS</a>
+  </nav>
+  <a href="https://www.medicana.com.tr/hekim-detay/26712/betul-kizilkan" target="_blank" rel="noopener" class="mobile-menu__cta" onclick="toggleMobileMenu()">Ücretsiz Randevu Al →</a>
+</div>
+
+<script>
+function toggleMobileMenu(){
+  var m = document.getElementById('mobileMenu');
+  var btn = document.querySelector('.menu-toggle');
+  var isOpen = m.classList.toggle('open');
+  document.body.classList.toggle('menu-open', isOpen);
+  if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+// Medikal ve Deri maddeleri: tıklayınca bilgi metnini aç/kapat
+document.querySelectorAll('.mrow.has-info').forEach(function(r){
+  r.setAttribute('role','button'); r.setAttribute('tabindex','0'); r.setAttribute('aria-expanded','false');
+  function t(){ var o=r.classList.toggle('open'); r.setAttribute('aria-expanded',o); }
+  r.addEventListener('click',t);
+  r.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t(); } });
+});
+function switchTab(btn, tab){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+}
+</script>
+</body>
+</html>
