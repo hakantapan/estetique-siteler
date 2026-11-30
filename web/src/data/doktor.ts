@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 import { db } from "@/db";
 import * as t from "@/db/schema";
-import type { TedaviDetay } from "@/db/schema";
+import type { HakkimdaSayfa, TedaviDetay } from "@/db/schema";
 import { getSiteKey } from "@/lib/site";
 
 export type DoktorSite = "jehat" | "betul";
@@ -108,6 +108,12 @@ export async function getDoktorSayfa(site: DoktorSite): Promise<DoktorSayfa> {
   // oku doğrudan verilir: anahtar fonksiyon metnini içerir, kod değişince eski şekilli önbellek kaydı okunmaz
   const veri = await unstable_cache(oku, ["doktor-sayfa"], { tags: [`site:${site}`], revalidate: 60 })(site);
   return { ...veri, metin: METIN[site] };
+}
+
+/** Hakkımda sayfası: ana sayfa verisi + özgeçmişin `sayfa` alanı (aynı önbellek kaydı); alan yoksa 404. */
+export async function getHakkimda(site: DoktorSite): Promise<DoktorSayfa & { hakkimda: HakkimdaSayfa }> {
+  const s = await getDoktorSayfa(site);
+  return s.ozgecmis.sayfa ? { ...s, hakkimda: s.ozgecmis.sayfa } : notFound();
 }
 
 export type TedaviSayfa = {

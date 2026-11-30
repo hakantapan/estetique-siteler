@@ -1,13 +1,14 @@
 // Kullanım (web/ içinden): npx tsx scripts/seed.ts
 // Jehat ve Betül'ün eski statik ana sayfalarını okuyup içeriği veritabanına yazar.
-// Ardından scripts/hizmetler/*.json'daki tedavi detaylarını ve görsellerini ekler (seedDetay).
+// Ardından scripts/hizmetler/*.json'daki tedavi detaylarını ve görsellerini ekler (seedDetay),
+// son olarak kökteki doktor-<doktor>-kizilkan.html Hakkımda sayfasını özgeçmişe yazar (seedHakkimda).
 // Her site için tüm içerik tek işlemde silinip yeniden yazılır; tekrar çalıştırmak güvenlidir
 // ama panelde o siteye yapılmış içerik değişikliklerini de siler.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import * as cheerio from "cheerio";
 import { and, eq } from "drizzle-orm";
-import type { OzgecmisVeri, SiteAyar, TedaviDetay } from "@/db/schema";
+import type { HakkimdaSayfa, OzgecmisVeri, SiteAyar, TedaviDetay } from "@/db/schema";
 
 type DoktorSite = "jehat" | "betul";
 export type SeedSayim = { kategori: number; tedavi: number; sss: number; konu: number; video: number };
@@ -266,6 +267,72 @@ export async function seedDetay(site: DoktorSite, jsonDosyalari: string[]): Prom
   return { detay: kayitlar.length, kapak };
 }
 
+/**
+ * Eski Hakkımda sayfasını (kökteki doktor-<doktor>-kizilkan.html) okuyup özgeçmiş kaydının `sayfa` alanına yazar.
+ * seedSite'tan sonra çağrılır (seedSite özgeçmişi silip yeniden yazdığı için bu alan da sıfırlanır).
+ */
+export async function seedHakkimda(site: DoktorSite, htmlPath: string): Promise<void> {
+  const { db } = await import("@/db");
+  const { ozgecmis } = await import("@/db/schema");
+  const $ = cheerio.load(readFileSync(htmlPath, "utf8"));
+  const bolumler = new Map(
+    $(".pcontent .psec")
+      .toArray()
+      .map((e) => [metin($(e).find(".psec-head h2").text()), $(e)] as const),
+  );
+  const bolum = (ad: string) => bolumler.get(ad) ?? $(); // yoksa boş seçim: liste boş kalır
+  const ilgi = [...bolumler.keys()].find((k) => k.endsWith("Alanları"));
+  if (!ilgi) throw new Error(`${site}: ilgi alanları bölümü yok`);
+  const h1 = $(".page-header h1");
+  const sayfa: HakkimdaSayfa = {
+    ust: metin($(".page-header .overline").text()),
+    baslik: metin(h1.clone().find("em").remove().end().text()),
+    vurgu: metin(h1.find("em").text()),
+    lead: metin($(".page-header .lead").text()),
+    rozet: metin($(".pcard .pbadge").text()),
+    rol: metin($(".pcard .prole").text()),
+    bilgiler: $(".pcard .pfact")
+      .toArray()
+      .map((f) => ({ etiket: metin($(f).find(".l").text()), deger: metin($(f).find(".v").text()) })),
+    bio: metin(bolum("Özgeçmiş").find("p.bio").html() ?? ""), // <strong> vurguları korunur
+    egitim: bolum("Eğitim")
+      .find(".erow")
+      .toArray()
+      .map((r) => ({ baslik: metin($(r).find(".t").text()), alt: metin($(r).find(".s").text()), etiket: metin($(r).find(".etag").text()) })),
+    deneyim: bolum("İş Deneyimi")
+      .find(".trow")
+      .toArray()
+      .map((r) => ({
+        rol: metin($(r).find(".role").text()),
+        yer: metin($(r).find(".place").text()),
+        yil: metin($(r).find(".year").text()),
+        guncel: $(r).hasClass("current"),
+      })),
+    ilgi: { baslik: ilgi, liste: bolum(ilgi).find(".irow").toArray().map((r) => metin($(r).text())) },
+    sertifikalar: bolum("Sertifikalar & Kurslar")
+      .find(".crow")
+      .toArray()
+      .map((r) => ({ ad: metin($(r).find("span").first().text()), yil: metin($(r).find(".y").text()) })),
+    yayinlar: bolum("Yayınlar")
+      .find(".pub")
+      .toArray()
+      .map((p) => ({
+        baslik: metin($(p).find(".ptitle").text()).replace(/^"|"$/g, ""), // tırnaklar çizimde eklenir
+        kunye: metin($(p).find(".pmeta").clone().find("a").remove().end().text()).replace(/\s*·\s*$/, ""),
+        url: $(p).find(".pmeta a").attr("href") ?? "",
+      })),
+    diller: bolum("Yabancı Diller").find(".langp").toArray().map((l) => metin($(l).text())),
+    eposta: $(".pcard .pmail").length > 0,
+    seo: { baslik: metin($("head title").text()), aciklama: metin($('head meta[name="description"]').attr("content") ?? "") },
+    cta: metin($(".cta-band p").text()),
+  };
+  if (!/<strong>/.test(sayfa.bio) || /<(?!\/?strong>)/.test(sayfa.bio)) throw new Error(`${site}: bio yalnız <strong> içermeli`);
+
+  const [kayit] = await db.select().from(ozgecmis).where(eq(ozgecmis.site, site));
+  if (!kayit) throw new Error(`${site}: özgeçmiş kaydı yok (önce seedSite)`);
+  await db.update(ozgecmis).set({ veri: { ...kayit.veri, sayfa } }).where(eq(ozgecmis.site, site));
+}
+
 // paket CJS; tsx üst düzey await desteklemez
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   process.loadEnvFile(); // web/.env; @/db içe aktarılmadan önce
@@ -275,6 +342,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
       console.log(site, await seedSite(site, path.join(KOK, KLASOR[site], "index.html")));
       const dosyalar = readdirSync(hizmetler).filter((f) => f.startsWith(`${site}-`) && f.endsWith(".json")).map((f) => path.join(hizmetler, f));
       console.log(site, "detay", await seedDetay(site, dosyalar));
+      await seedHakkimda(site, path.join(KOK, `doktor-${KLASOR[site]}.html`));
+      console.log(site, "hakkimda", "tamam");
     }
   })().then(
     () => process.exit(0),

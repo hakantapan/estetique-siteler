@@ -67,6 +67,27 @@ export type OzgecmisVeri = {
   calisma: OzgecmisKayit[];
   diller: string[];
   sertifikalar: string[];
+  sayfa?: HakkimdaSayfa; // /hakkimda; seedHakkimda eski doktor-*-kizilkan.html'den doldurur
+};
+
+export type HakkimdaSayfa = {
+  ust: string; // page-header: overline, h1 (+em), lead
+  baslik: string;
+  vurgu: string;
+  lead: string;
+  rozet: string; // pbadge, prole
+  rol: string;
+  bilgiler: { etiket: string; deger: string }[]; // pfacts
+  bio: string; // yalnız <strong> içeren HTML
+  egitim: { baslik: string; alt: string; etiket: string }[];
+  deneyim: { rol: string; yer: string; yil: string; guncel: boolean }[];
+  ilgi: { baslik: string; liste: string[] }; // "Uzmanlık Alanları" / "Mesleki İlgi Alanları"
+  sertifikalar: { ad: string; yil: string }[]; // boşsa bölüm yok
+  yayinlar: { baslik: string; kunye: string; url: string }[]; // boşsa bölüm yok
+  diller: string[]; // "Yabancı Diller" (Türkçe hariç)
+  eposta: boolean; // kartta e-posta bağlantısı
+  seo: { baslik: string; aciklama: string }; // eski <title> ve meta description
+  cta: string; // cta-band paragrafı
 };
 
 // --- ortak sütunlar ---

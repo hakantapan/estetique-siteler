@@ -6,8 +6,8 @@ import * as cheerio from "cheerio";
 import { and, asc, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { db } from "@/db";
-import { siteAyar, sss, tedavi, tedaviKategori } from "@/db/schema";
-import { seedDetay, seedSite } from "../scripts/seed";
+import { ozgecmis, siteAyar, sss, tedavi, tedaviKategori } from "@/db/schema";
+import { seedDetay, seedHakkimda, seedSite } from "../scripts/seed";
 
 test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kayıt üretmez", async () => {
   const a = await seedSite("jehat", "../jehat-kizilkan/index.html");
@@ -149,5 +149,53 @@ describe("seedDetay", () => {
     const bos = path.join(gecici, "bos.html");
     writeFileSync(bos, $.html());
     expect(await seedSite("jehat", bos)).toMatchObject({ sss: 0, konu: 0, video: 0 });
+  });
+});
+
+// --- Hakkımda sayfası ---
+
+describe("seedHakkimda", () => {
+  beforeAll(async () => {
+    for (const site of ["jehat", "betul"] as const) {
+      await seedSite(site, `../${site}-kizilkan/index.html`);
+      await seedHakkimda(site, `../doktor-${site}-kizilkan.html`);
+    }
+  });
+  const sayfa = async (site: "jehat" | "betul") => (await db.select().from(ozgecmis).where(eq(ozgecmis.site, site)))[0].veri.sayfa!;
+
+  test("Jehat: 7 deneyim, sertifika/yayın yok, Uzmanlık Alanları", async () => {
+    const h = await sayfa("jehat");
+    expect(h.deneyim).toHaveLength(7);
+    expect(h.deneyim[0]).toEqual({ rol: "Plastik Cerrahi Uzmanı", yer: "Central Hospital Kozyatağı · Kadıköy, İstanbul", yil: "Günümüz", guncel: true });
+    expect(h.deneyim.slice(1).every((d) => !d.guncel)).toBe(true);
+    expect(h.sertifikalar).toEqual([]);
+    expect(h.yayinlar).toEqual([]);
+    expect(h.ilgi.baslik).toBe("Uzmanlık Alanları");
+    expect(h.ilgi.liste).toHaveLength(12);
+    expect(h.eposta).toBe(false);
+    expect(h).toMatchObject({ ust: "Hakkımda · Plastik Cerrahi", baslik: "Op. Dr. Jehat", vurgu: "Kızılkan", rozet: "Plastik Cerrahi" });
+    expect(h.egitim[0]).toEqual({ baslik: "Dokuz Eylül Üniversitesi — Tıp Fakültesi", alt: "Tıp Doktorluğu · 2013", etiket: "Lisans" });
+    expect(h.bilgiler[0]).toEqual({ etiket: "Kurum", deger: "Central Hospital Kozyatağı" });
+    expect(h.diller).toEqual(["İngilizce", "Almanca"]);
+  });
+
+  test("Betül: 12 sertifika, yayın DOI'si, Mesleki İlgi Alanları, kartta e-posta", async () => {
+    const h = await sayfa("betul");
+    expect(h.sertifikalar).toHaveLength(12);
+    expect(h.sertifikalar[0]).toEqual({ ad: "Dermoskopi Kursu", yil: "2019" });
+    expect(h.yayinlar[0].url).toBe("https://doi.org/10.1080/15569527.2024.2442584");
+    expect(h.yayinlar[0].kunye).toBe("Cutaneous and Ocular Toxicology · Volume 44, 2025");
+    expect(h.ilgi.baslik).toBe("Mesleki İlgi Alanları");
+    expect(h.eposta).toBe(true);
+  });
+
+  test("bio yalnız <strong> etiketi içerir; ana sayfa özgeçmişi korunur", async () => {
+    for (const site of ["jehat", "betul"] as const) {
+      const h = await sayfa(site);
+      expect(h.bio).toContain("<strong>");
+      expect(h.bio.match(/<\/?([a-z]+)/gi)!.every((t) => /^<\/?strong$/i.test(t))).toBe(true);
+      const [{ veri }] = await db.select().from(ozgecmis).where(eq(ozgecmis.site, site));
+      expect(veri.tanitim).toBeTruthy();
+    }
   });
 });

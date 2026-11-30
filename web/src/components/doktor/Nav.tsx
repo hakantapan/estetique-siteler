@@ -1,7 +1,8 @@
 import { Asagi, Kapat, Menu, Ok } from "./ikonlar";
 import { HAKKIMDA, bolum, tedaviHref, type Props } from "./yardimci";
 
-export function Nav({ s }: Props) {
+/** `aktif`: eski Hakkımda sayfasındaki gibi menüde o bağlantı seçili görünür. */
+export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" }) {
   return (
     <div className="nav">
       <div className="nav-inner">
@@ -23,7 +24,7 @@ export function Nav({ s }: Props) {
               <a className="mm-feat" href={bolum("iletisim")}><small>Öne çıkan</small><b>{s.metin.menuOne.baslik}</b><span>{s.metin.menuOne.metin}</span><i><Ok /></i></a>
             </div>
           </details>
-          <a href={HAKKIMDA}>Hakkımda</a>
+          <a href={HAKKIMDA} className={aktif === "hakkimda" ? "is-current" : undefined}>Hakkımda</a>
           <a href={bolum("sss")}>SSS</a>
           <a href={bolum("iletisim")}>İletişim</a>
         </div>
