@@ -3,6 +3,7 @@
 Plan 1'in (`2026-11-30-nextjs-temel.md`) görev incelemeleri ve son bütün incelemesinden kalan, bilerek ertelenmiş işler. Her madde sahibi olan plana eklenmeli.
 
 ## Plan 2 (Hakkımda, tedavi detay, KVKK, yönlendirmeler, bakım, güvenlik başlıkları)
+- **Kapandı** (branch `nextjs-sayfalar`). Aşağıdakiler tamamlanmış işlerin kaydı; yapılmayanlar Plan 3–5'e taşındı.
 - `/kvkk` ve diğer politika rotaları (SSS cevabı ve bakım sayfası zaten `/kvkk`'ya bağlanıyor); doktor footer'ındaki `href="#"` politika linkleri.
 - CSP: `cdn.jsdelivr.net` script ve style için izinli olmalı (intl-tel-input dinamik `import()` ile yükleniyor).
 - `tedavi.kapak` boş; `img/<site>/tedavi/` görselleri kopyalanıp tohumlanmalı. Detay içeriği eski `jehat-kizilkan/<slug>.html` ve `betul-kizilkan/<slug>.html` sayfalarından tohumlanacak (başka bir oturum bu sayfaları şu an düzenliyor; o iş bitince).
@@ -12,9 +13,18 @@ Plan 1'in (`2026-11-30-nextjs-temel.md`) görev incelemeleri ve son bütün ince
 
 ## Plan 3 (Scarlet)
 - Scarlet Hakkımızda için `img/klinik-*.webp` (5 dosya, ~6.3 MB) `web/public/img/scarlet/` altına kopyalanmalı.
+- Scarlet `site_ayar` kaydı gelince bakım sayfası footer'ındaki politika linkleri (`/kvkk` vb.) çalışır; o zamana kadar 404.
+- Scarlet'in eski `.html` adres haritası (`next.config.ts` `ESKI_SAYFALAR`'da yalnız `/hakkimizda.html` var; genel `/:slug.html` kuralı `/tedaviler/:slug`'a gider, Scarlet'te karşılığı yok).
 
 ## Plan 4 (Panel modülleri)
 - **Zorunlu:** SSS cevabı HTML olarak basılıyor (`Sss.tsx`); panelden kayıtta izin listesiyle temizlenmeli (strong, em, a[href] yalnız http/https/göreli).
+- **Zorunlu:** Hakkımda `bio` (`ozgecmis.veri.sayfa.bio`) `dangerouslySetInnerHTML` ile basılıyor; panelden kayıtta yalnız `<strong>` izinli temizleme.
+- **Zorunlu:** form talepleri `talepSaklamaAy` ay sonra silinmeli; KVKK ve Gizlilik metni bunu vaat ediyor, şu an silme işi yok.
+- E-posta bildirimi (`bildirimEpostalari`) gönderimi yok; KVKK metni adres girilince bildirimden bahsediyor.
+- Tedavi "son güncelleme" tarih alanı (şu an sabit 30 Kasım 2026, `TedaviHero` `GUNCELLEME`).
+- `METIN` sabitindeki alanlar (`menuOne`, `hizmetAlt`, `birim`, `hizmetSon`, `plan`, `hakkimdaIkinci`, `slogan`, `footerEk`, `talep`) panele taşınmalı.
+- SEO alanları (`seoBaslik`/`seoAciklama`) panelden dolunca JSON-LD açıklaması da onları kullanmalı.
+- Panel `bakim` alanını boolean zorunlu kaydetmeli (`undefined` şu an canlı sayılıyor).
 - **Zorunlu:** panelde site yetkisi (`getSessionUser().siteler`); her panel sayfası ve server action `requireUser()` çağırmalı.
 - **Zorunlu, Plan 4'ten önce:** Hostinger veritabanı türünü doğrula. MariaDB ise `json()` kolonları string döner; `customType` ile `JSON.parse`.
 - DB'den gelen linkler (`video.url`, `randevuUrl`, `sosyal.*`, `oneCikan.hedef`) kayıtta `javascript:` vb. için doğrulanmalı.
@@ -36,3 +46,7 @@ Plan 1'in (`2026-11-30-nextjs-temel.md`) görev incelemeleri ve son bütün ince
 - Dev veritabanındaki test kullanıcısı `admin@ornek.test` üretim verisine taşınmamalı.
 - `web/README.md` ve `db:migrate`/`seed` npm komutları; kökteki `package-lock.json` yüzünden `turbopack.root`/`outputFileTracingRoot`.
 - Sondaki noktalı alan adı, `x-forwarded-host` davranışı.
+- HTTP→HTTPS yönlendirmesi Next'te yok (eski `.htaccess`'te vardı; Gizlilik metni vaat ediyor); Hostinger'da doğrulanmalı.
+- DB kapalı ve önbellek soğukken doktor `/bakim` sayfası 500 veriyor; sade yedek metin gösterilmeli.
+- Form olmayan sayfalarda (tedavi detay, Hakkımda) intl-tel-input CSS'i boşuna yükleniyor.
+- Üretim başlıkları (CSP vb.) `next start` yanıtında elle kontrol edilmeli.
