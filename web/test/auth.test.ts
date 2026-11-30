@@ -80,16 +80,16 @@ test("requireUser: geçerli oturum yoksa /panel/giris'e yönlendirir, varsa kull
   expect(await requireUser()).toEqual({ id: kullaniciId, rol: "editor", siteler: ["jehat"] });
 });
 
-test("proxy: çerezsiz /panel girişe yönlenir; giriş sayfası ve çerezli istek geçer", () => {
+test("proxy: çerezsiz /panel girişe yönlenir; giriş sayfası ve çerezli istek geçer", async () => {
   const istek = (yol: string, cerezli = false) =>
     proxy(new NextRequest(`http://jehat.localhost:3000${yol}`, { headers: { host: "jehat.localhost:3000", ...(cerezli && { cookie: "oturum=abc" }) } }));
 
   for (const yol of ["/panel", "/panel/tedaviler"]) {
-    const r = istek(yol);
+    const r = await istek(yol);
     expect(r.status).toBe(307);
     expect(r.headers.get("location")).toBe("http://jehat.localhost:3000/panel/giris");
   }
-  expect(istek("/panel/giris").headers.get("location")).toBeNull();
-  expect(istek("/panel", true).headers.get("location")).toBeNull();
-  expect(istek("/panelx").headers.get("location")).toBeNull();
+  expect((await istek("/panel/giris")).headers.get("location")).toBeNull();
+  expect((await istek("/panel", true)).headers.get("location")).toBeNull();
+  expect((await istek("/panelx")).headers.get("location")).toBeNull();
 });

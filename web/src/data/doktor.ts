@@ -8,7 +8,7 @@ import { getSiteKey } from "@/lib/site";
 
 export type DoktorSite = "jehat" | "betul";
 
-/** İstekteki doktor sitesi; Scarlet'in "/" isteği proxy'de /bakim'e yeniden yazılır, diğer Scarlet yolları 404. */
+/** İstekteki doktor sitesi; Scarlet bakımda (site_ayar kaydı yok) olduğundan proxy isteklerini /bakim'e yazar, buraya ulaşan Scarlet yolları 404. */
 export async function doktorSitesi(): Promise<DoktorSite> {
   const site = await getSiteKey();
   return site === "scarlet" ? notFound() : site;
