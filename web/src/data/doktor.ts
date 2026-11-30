@@ -1,9 +1,9 @@
-import { and, asc, eq, ne } from "drizzle-orm";
+import { and, asc, eq, ne, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 import { db } from "@/db";
 import * as t from "@/db/schema";
-import type { HakkimdaSayfa, TedaviDetay } from "@/db/schema";
+import type { HakkimdaSayfa, SiteAyar, SiteMetin, TedaviDetay } from "@/db/schema";
 import { getSiteKey } from "@/lib/site";
 
 export type DoktorSite = "jehat" | "betul";
@@ -14,24 +14,12 @@ export async function doktorSitesi(): Promise<DoktorSite> {
   return site === "scarlet" ? notFound() : site;
 }
 
-/** Ana sayfanın veritabanında alanı olmayan metinleri; panel modülleri gelince tablolara taşınabilir. */
-type SiteMetin = {
-  menuOne: { baslik: string; metin: string }; // İşlemler menüsündeki öne çıkan kutu
-  hizmetAlt: string; // {k} = başlık sayısı (yazıyla), {n} = tedavi sayısı
-  birim: { varsayilan: string; kategori?: Record<string, string> }; // kart sayacı: "16 tedavi" / "08 uygulama"
-  hizmetSon: { vurgu: string; metin: string; buton: string };
-  plan: string; // "size uygun ___ planı"
-  hakkimdaIkinci: { href: string; metin: string; dis?: boolean };
-  slogan: [string, string, string];
-  footerEk: string; // footer açıklamasının unvandan sonraki cümlesi
-  talep: string; // detay sayfasındaki ikincil talep düğmesi
-};
-
-const METIN: Record<DoktorSite, SiteMetin> = {
+/** `site_ayar.veri.metin` yokken (eski kayıt) kullanılan metinler; tohum da bunu yazar. */
+export const METIN: Record<DoktorSite, SiteMetin> = {
   jehat: {
     menuOne: { baslik: "Ücretsiz konsültasyon", metin: "Fotoğraf ve kısa bir görüşmeyle size uygun işlemi birlikte belirleyelim." },
     hizmetAlt: "{k} başlıkta {n} tedavi ve uygulama. Hangi yöntemin size uygun olduğunu ilk görüşmede birlikte belirliyoruz.",
-    birim: { varsayilan: "tedavi", kategori: { "Medikal Estetik": "uygulama" } },
+    birim: { varsayilan: "tedavi" },
     hizmetSon: { vurgu: "İlk konsültasyon ücretsiz.", metin: "Dr. Jehat Kızılkan fotoğraf ve analizle size uygun planı önerir.", buton: "Konsültasyon talep et →" },
     plan: "operasyon",
     hakkimdaIkinci: { href: "/#iletisim", metin: "Konsültasyon al" },
@@ -51,6 +39,9 @@ const METIN: Record<DoktorSite, SiteMetin> = {
     talep: "Muayene talep et",
   },
 };
+
+/** Panelden kaydedilmiş metin; yoksa koddaki varsayılan. */
+export const siteMetin = (ayar: SiteAyar, site: DoktorSite): SiteMetin => ayar.metin ?? METIN[site];
 
 export type DoktorSayfa = Awaited<ReturnType<typeof oku>> & { metin: SiteMetin };
 
@@ -84,12 +75,13 @@ async function oku(site: DoktorSite) {
     site,
     ayar: ayar.veri,
     ozgecmis: ozgecmis.veri,
-    kategoriler: kategoriler.map(({ id, ad, aciklama, renk, cizim, genis }) => ({
+    kategoriler: kategoriler.map(({ id, ad, aciklama, renk, cizim, genis, birim }) => ({
       ad,
       aciklama,
       renk,
       cizim,
       genis,
+      birim,
       tedaviler: tedaviler.filter((x) => x.kategoriId === id).map(({ ad, slug, detay }) => ({ ad, slug, detay })),
       // kartta görünenler kendi sırasıyla (eski sayfada menü sırasından farklı)
       oneCikanlar: tedaviler
@@ -107,7 +99,7 @@ async function oku(site: DoktorSite) {
 export async function getDoktorSayfa(site: DoktorSite): Promise<DoktorSayfa> {
   // oku doğrudan verilir: anahtar fonksiyon metnini içerir, kod değişince eski şekilli önbellek kaydı okunmaz
   const veri = await unstable_cache(oku, ["doktor-sayfa"], { tags: [`site:${site}`], revalidate: 60 })(site);
-  return { ...veri, metin: METIN[site] };
+  return { ...veri, metin: siteMetin(veri.ayar, site) };
 }
 
 /** Hakkımda sayfası: ana sayfa verisi + özgeçmişin `sayfa` alanı (aynı önbellek kaydı); alan yoksa 404. */
@@ -130,7 +122,8 @@ export type TedaviSayfa = {
   kardesler: { ad: string; slug: string; detay: boolean }[];
 };
 
-async function tedaviOku(site: DoktorSite, slug: string): Promise<TedaviSayfa | null> {
+/** Tedavi + kategori + kardeşler; koşul tedaviyi seçer (yayındaki sayfa: slug + yayında; panel önizlemesi: id). */
+async function tedaviSorgu(site: DoktorSite, kosul: SQL | undefined): Promise<TedaviSayfa | null> {
   const [x] = await db
     .select({
       ad: t.tedavi.ad,
@@ -145,7 +138,7 @@ async function tedaviOku(site: DoktorSite, slug: string): Promise<TedaviSayfa | 
     })
     .from(t.tedavi)
     .innerJoin(t.tedaviKategori, eq(t.tedaviKategori.id, t.tedavi.kategoriId))
-    .where(and(eq(t.tedavi.site, site), eq(t.tedavi.slug, slug), eq(t.tedavi.yayinda, true), eq(t.tedavi.detayYayinda, true)));
+    .where(and(eq(t.tedavi.site, site), kosul));
   if (!x) return null;
   const kardesler = await db
     .select({ ad: t.tedavi.ad, slug: t.tedavi.slug, detay: t.tedavi.detayYayinda })
@@ -156,6 +149,12 @@ async function tedaviOku(site: DoktorSite, slug: string): Promise<TedaviSayfa | 
   const { ad, slug: kayitSlug, kapak, kisaAciklama, seoBaslik, seoAciklama, detay, kategori } = x;
   return { tedavi: { ad, slug: kayitSlug, kapak, kisaAciklama, seoBaslik, seoAciklama, detay: detay ?? {} }, kategori: { ad: kategori }, kardesler };
 }
+
+const tedaviOku = (site: DoktorSite, slug: string) =>
+  tedaviSorgu(site, and(eq(t.tedavi.slug, slug), eq(t.tedavi.yayinda, true), eq(t.tedavi.detayYayinda, true)));
+
+/** Panel önizlemesi: yayında olup olmamasına bakmadan kaydedilmiş hâl; önbelleksiz. Yetki çağıranın işidir. */
+export const getTedaviTaslak = (site: DoktorSite, id: number) => tedaviSorgu(site, eq(t.tedavi.id, id));
 
 /**
  * Tedavi detay sayfası; tedavi yoksa, yayında değilse ya da detayı yayında değilse null. Ana sayfayla aynı etiket ve süre.

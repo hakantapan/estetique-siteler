@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  customType,
   index,
   int,
-  json,
   mediumtext,
   mysqlEnum,
   mysqlTable,
@@ -16,6 +16,19 @@ import {
 import type { SiteKey } from "@/lib/site";
 
 // --- JSON alan tipleri (boş değer = "" / []; panel formları bunu varsayar) ---
+
+/** Sitenin ana sayfasında/alt sayfalarında görünen, başka tablosu olmayan metinler (panel "Sayfa metinleri"). */
+export type SiteMetin = {
+  menuOne: { baslik: string; metin: string }; // İşlemler menüsündeki öne çıkan kutu
+  hizmetAlt: string; // {k} = başlık sayısı (yazıyla), {n} = tedavi sayısı
+  birim: { varsayilan: string }; // kart sayacı: "16 tedavi"; kategori bazında tedavi_kategori.birim
+  hizmetSon: { vurgu: string; metin: string; buton: string };
+  plan: string; // "size uygun ___ planı"
+  hakkimdaIkinci: { href: string; metin: string; dis?: boolean };
+  slogan: [string, string, string];
+  footerEk: string; // footer açıklamasının unvandan sonraki cümlesi
+  talep: string; // detay sayfasındaki ikincil talep düğmesi
+};
 
 export type SiteAyar = {
   ad: string;
@@ -45,6 +58,8 @@ export type SiteAyar = {
   bakim: boolean;
   bildirimEpostalari: string[];
   talepSaklamaAy: number;
+  /** Yoksa koddaki varsayılan (data/doktor.ts METIN) kullanılır; tohum doldurur. */
+  metin?: SiteMetin;
 };
 
 /** Tedavi detay sayfası alanları; hepsi isteğe bağlı (scripts/hizmetler/*.json ile aynı içerik). */
@@ -57,8 +72,10 @@ export type TedaviDetay = {
   surec?: { baslik: string; metin: string }[];
   iyilesme?: string[];
   sss?: { soru: string; cevap: string }[];
+  guncelleme?: string; // ISO tarih (2026-11-30); yoksa sayfada sabit tarih
 };
 
+// `yil` panelde "Yıl / not" etiketiyle girilir: "2018–2019", "Bugün", "Uzmanlık · 2023" gibi serbest metin
 type OzgecmisKayit = { yil: string; baslik: string; guncel: boolean };
 
 export type OzgecmisVeri = {
@@ -92,6 +109,17 @@ export type HakkimdaSayfa = {
 
 // --- ortak sütunlar ---
 
+/**
+ * JSON kolonu; DDL drizzle'ın json() kolonuyla aynı. MySQL nesne döner, MariaDB'de JSON = LONGTEXT olduğundan string:
+ * string gelirse ayrıştırılır, nesne olduğu gibi kalır.
+ */
+export const jsonKolon = <T>() =>
+  customType<{ data: T; driverData: string }>({
+    dataType: () => "json",
+    toDriver: (v) => JSON.stringify(v),
+    fromDriver: (v) => (typeof v === "string" ? JSON.parse(v) : v),
+  })();
+
 const id = () => int().primaryKey().autoincrement();
 const site = () => varchar({ length: 16 }).$type<SiteKey>().notNull();
 const sira = () => int().notNull().default(0);
@@ -100,7 +128,7 @@ const sira = () => int().notNull().default(0);
 
 export const siteAyar = mysqlTable("site_ayar", {
   site: varchar({ length: 16 }).$type<SiteKey>().primaryKey(),
-  veri: json().$type<SiteAyar>().notNull(),
+  veri: jsonKolon<SiteAyar>().notNull(),
 });
 
 export const tedaviKategori = mysqlTable("tedavi_kategori", {
@@ -111,6 +139,7 @@ export const tedaviKategori = mysqlTable("tedavi_kategori", {
   renk: mysqlEnum(["koyu", "bordo", "acik"]).notNull(),
   cizim: varchar({ length: 40 }), // koddaki hazır çizimin anahtarı
   genis: boolean().notNull().default(false),
+  birim: varchar({ length: 40 }), // kart sayacı birimi ("08 uygulama"); boşsa metin.birim.varsayilan
   sira: sira(),
 });
 
@@ -132,10 +161,10 @@ export const tedavi = mysqlTable(
     seoBaslik: varchar({ length: 200 }),
     seoAciklama: varchar({ length: 400 }),
     yayinda: boolean().notNull().default(true),
-    detay: json().$type<TedaviDetay>(),
+    detay: jsonKolon<TedaviDetay>(),
     detayYayinda: boolean().notNull().default(false),
   },
-  (t) => [uniqueIndex("tedavi_site_slug").on(t.site, t.slug)],
+  (t) => [uniqueIndex("tedavi_site_slug").on(t.site, t.slug), index("tedavi_site_sira").on(t.site, t.sira)],
 );
 
 export const sss = mysqlTable("sss", {
@@ -165,7 +194,7 @@ export const video = mysqlTable("video", {
 
 export const ozgecmis = mysqlTable("ozgecmis", {
   site: varchar({ length: 16 }).$type<SiteKey>().primaryKey(),
-  veri: json().$type<OzgecmisVeri>().notNull(),
+  veri: jsonKolon<OzgecmisVeri>().notNull(),
 });
 
 export const blogKategori = mysqlTable(
@@ -199,18 +228,22 @@ export const blogYazi = mysqlTable(
   (t) => [uniqueIndex("blog_yazi_site_slug").on(t.site, t.slug)],
 );
 
-export const formTalep = mysqlTable("form_talep", {
-  id: id(),
-  site: site(),
-  ad: varchar({ length: 160 }).notNull(),
-  telefon: varchar({ length: 40 }).notNull(),
-  eposta: varchar({ length: 255 }),
-  islem: varchar({ length: 200 }),
-  mesaj: text(),
-  kvkkOnay: boolean().notNull(),
-  okundu: boolean().notNull().default(false),
-  olusturma: timestamp().notNull().defaultNow(),
-});
+export const formTalep = mysqlTable(
+  "form_talep",
+  {
+    id: id(),
+    site: site(),
+    ad: varchar({ length: 160 }).notNull(),
+    telefon: varchar({ length: 40 }).notNull(),
+    eposta: varchar({ length: 255 }),
+    islem: varchar({ length: 200 }),
+    mesaj: text(),
+    kvkkOnay: boolean().notNull(),
+    okundu: boolean().notNull().default(false),
+    olusturma: timestamp().notNull().defaultNow(),
+  },
+  (t) => [index("form_talep_site_olusturma").on(t.site, t.olusturma)],
+);
 
 export const medya = mysqlTable("medya", {
   id: id(),
@@ -249,13 +282,17 @@ export const kullaniciSite = mysqlTable(
   (t) => [primaryKey({ columns: [t.kullaniciId, t.site] })],
 );
 
-export const oturum = mysqlTable("oturum", {
-  id: varchar({ length: 64 }).primaryKey(), // rastgele; çerez değeri
-  kullaniciId: int()
-    .notNull()
-    .references(() => kullanici.id, { onDelete: "cascade" }),
-  bitis: timestamp().notNull(),
-});
+export const oturum = mysqlTable(
+  "oturum",
+  {
+    id: varchar({ length: 64 }).primaryKey(), // çerez değerinin sha256 özeti (hex)
+    kullaniciId: int()
+      .notNull()
+      .references(() => kullanici.id, { onDelete: "cascade" }),
+    bitis: timestamp().notNull(),
+  },
+  (t) => [index("oturum_bitis").on(t.bitis)],
+);
 
 export const girisDeneme = mysqlTable(
   "giris_deneme",

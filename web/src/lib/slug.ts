@@ -6,7 +6,7 @@ export function slugify(s: string): string {
     .toLocaleLowerCase("tr")
     .replace(/[çğıöşü]/g, (c) => TR[c])
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "") // â, é gibi kalan aksanlar
+    .replace(/[\u0300-\u036f]/g, "") // â, é gibi kalan aksanlar
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }

@@ -1,20 +1,12 @@
-"use client";
+import { redirect } from "next/navigation";
+import { getSessionUser } from "@/lib/auth/session";
+import { GirisFormu } from "./GirisFormu";
 
-import { useActionState } from "react";
-import { girisYap } from "./actions";
-
-export default function GirisSayfasi() {
-  const [durum, eylem, bekliyor] = useActionState(girisYap, { hata: "" });
+export default async function GirisSayfasi() {
+  if (await getSessionUser()) redirect("/panel");
   return (
-    <main>
-      <form action={eylem}>
-        <label htmlFor="eposta">E-posta</label>
-        <input id="eposta" name="eposta" type="email" autoComplete="username" required />
-        <label htmlFor="parola">Parola</label>
-        <input id="parola" name="parola" type="password" autoComplete="current-password" required />
-        <p role="alert" aria-live="polite">{durum.hata}</p>
-        <button type="submit" disabled={bekliyor}>Giriş yap</button>
-      </form>
+    <main className="panel-giris-sayfa">
+      <GirisFormu />
     </main>
   );
 }

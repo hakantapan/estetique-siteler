@@ -23,7 +23,7 @@ export async function bakimdaMi(site: SiteKey): Promise<boolean> {
   return deger;
 }
 
-/** Yalnız testler için. */
+/** Süreç içi bakım önbelleğini boşaltır: ayar kaydından sonra (bakım anahtarı bu süreçte hemen geçerli olsun) ve testlerde. */
 export const bakimOnbellekTemizle = () => onbellek.clear();
 
 const MUAF = new Set(["/kvkk", "/acik-riza", "/gizlilik", "/cerez-politikasi", "/bakim", "/robots.txt", "/panel"]);

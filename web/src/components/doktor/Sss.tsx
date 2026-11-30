@@ -14,7 +14,7 @@ export function Sss({ s }: Props) {
           {s.sss.map((x, i) => (
             <details open={i === 0} key={x.soru}>
               <summary><span>{i === 0 && <span className="qtag">EN ÇOK</span>}{x.soru}</span><span className="chev"><Acilir /></span></summary>
-              {/* cevap güvenilir HTML (tohum / panel); <strong> ve bağlantı içerir */}
+              {/* cevap tohumdan ya da panelden gelir; panel kayıtta temizSssHtml'den geçirir (yalnız strong, em, a[href]) */}
               <div className="answer" dangerouslySetInnerHTML={{ __html: x.cevap }} />
             </details>
           ))}
