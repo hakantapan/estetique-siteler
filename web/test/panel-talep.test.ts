@@ -21,6 +21,7 @@ vi.mock("next/headers", () => ({
 }));
 vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag: vi.fn(), refresh: vi.fn() }));
 vi.mock("next/navigation", async (o) => ({ ...(await o<typeof import("next/navigation")>()), useRouter: () => ({ refresh() {}, push() {}, replace() {} }) }));
+const { refresh } = await import("next/cache");
 const posta = vi.hoisted(() => ({ gonder: vi.fn(), ayar: [] as unknown[] }));
 vi.mock("nodemailer", () => ({
   default: { createTransport: (a: unknown) => (posta.ayar.push(a), { sendMail: posta.gonder }) },
@@ -70,6 +71,7 @@ beforeEach(async () => {
   ortam.cerez = undefined;
   ortam.site = "jehat";
   posta.gonder.mockReset();
+  vi.mocked(refresh).mockClear();
   posta.ayar.length = 0;
   vi.unstubAllEnvs();
 });
@@ -149,6 +151,17 @@ describe("talep detayı", () => {
     expect((await db.select().from(formTalep).where(eq(formTalep.id, id)))[0].okundu).toBe(true);
     expect(await hata(async () => TalepDetay({ params: Promise.resolve({ site: "jehat", id: String(bid) }) } as never))).toBe(NOT_FOUND);
     expect(await hata(async () => TalepDetay({ params: Promise.resolve({ site: "jehat", id: "abc" }) } as never))).toBe(NOT_FOUND);
+  });
+  test("detaydan 'Okunmadı yap': okundu false kalır, listeye yönlenir (detay yeniden açılıp okundu yapmaz)", async () => {
+    await girisYap("editor", ["jehat"]);
+    const id = await talep("jehat", "Geri Alınan");
+    const detay = async () => renderToStaticMarkup(await TalepDetay({ params: Promise.resolve({ site: "jehat", id: String(id) }) } as never));
+    expect(await detay()).toContain("Okunmadı yap");
+    expect((await db.select().from(formTalep).where(eq(formTalep.id, id)))[0].okundu).toBe(true);
+    // sayfadaki bağlamayla aynı: talepOkundu.bind(null, site, id, false, true)
+    expect(await hata(() => talepOkundu.bind(null, "jehat", id, false, true)())).toMatch(/^NEXT_REDIRECT;[^;]*;\/panel\/jehat\/talepler;/);
+    expect((await db.select().from(formTalep).where(eq(formTalep.id, id)))[0].okundu).toBe(false);
+    expect(vi.mocked(refresh)).not.toHaveBeenCalled();
   });
 });
 

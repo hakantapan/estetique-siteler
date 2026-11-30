@@ -34,7 +34,7 @@ export default async function Talepler({ params, searchParams }: PageProps<"/pan
                 <span>{t.telefon}</span>
                 {t.islem && <span>{t.islem}</span>}
                 <time dateTime={t.olusturma.toISOString()}>{tarih(t.olusturma)}</time>
-                <form action={talepOkundu.bind(null, site, t.id, !t.okundu)}>
+                <form action={talepOkundu.bind(null, site, t.id, !t.okundu, false)}>
                   <button type="submit">{t.okundu ? "Okunmadı yap" : "Okundu işaretle"}</button>
                 </form>
                 <SilDugmesi ad={t.ad} sil={talepSil.bind(null, site, t.id)} />

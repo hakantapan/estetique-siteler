@@ -35,7 +35,7 @@ export default async function TalepDetay({ params }: PageProps<"/panel/[site]/ta
         ))}
       </dl>
       <div className="panel-araclar">
-        <form action={talepOkundu.bind(null, site, t.id, false)}>
+        <form action={talepOkundu.bind(null, site, t.id, false, true)}>
           <button type="submit">Okunmadı yap</button>
         </form>
         <SilDugmesi ad={t.ad} sil={talepSil.bind(null, site, t.id)} sonra={yol} />
