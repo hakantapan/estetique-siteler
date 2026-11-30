@@ -17,6 +17,19 @@ import type { SiteKey } from "@/lib/site";
 
 // --- JSON alan tipleri (boş değer = "" / []; panel formları bunu varsayar) ---
 
+/** Sitenin ana sayfasında/alt sayfalarında görünen, başka tablosu olmayan metinler (panel "Sayfa metinleri"). */
+export type SiteMetin = {
+  menuOne: { baslik: string; metin: string }; // İşlemler menüsündeki öne çıkan kutu
+  hizmetAlt: string; // {k} = başlık sayısı (yazıyla), {n} = tedavi sayısı
+  birim: { varsayilan: string; kategori?: Record<string, string> }; // kart sayacı: "16 tedavi" / "08 uygulama"
+  hizmetSon: { vurgu: string; metin: string; buton: string };
+  plan: string; // "size uygun ___ planı"
+  hakkimdaIkinci: { href: string; metin: string; dis?: boolean };
+  slogan: [string, string, string];
+  footerEk: string; // footer açıklamasının unvandan sonraki cümlesi
+  talep: string; // detay sayfasındaki ikincil talep düğmesi
+};
+
 export type SiteAyar = {
   ad: string;
   unvan: string;
@@ -45,6 +58,8 @@ export type SiteAyar = {
   bakim: boolean;
   bildirimEpostalari: string[];
   talepSaklamaAy: number;
+  /** Yoksa koddaki varsayılan (data/doktor.ts METIN) kullanılır; tohum doldurur. */
+  metin?: SiteMetin;
 };
 
 /** Tedavi detay sayfası alanları; hepsi isteğe bağlı (scripts/hizmetler/*.json ile aynı içerik). */

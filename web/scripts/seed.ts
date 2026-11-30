@@ -54,6 +54,7 @@ const slugHref = (href: string) => /^([\w-]+)\.html$/.exec(href)?.[1]; // eski a
 export async function seedSite(site: DoktorSite, htmlPath: string): Promise<SeedSayim> {
   const { db } = await import("@/db"); // CLI'de .env yüklendikten sonra bağlansın
   const s = await import("@/db/schema");
+  const { METIN } = await import("@/data/doktor"); // sayfada olmayan metinler panelde düzenlenebilsin diye tohumdan kayda yazılır
   const $ = cheerio.load(readFileSync(htmlPath, "utf8"));
   const resim = (src: string) => `/img/${site}/${src.replace(/^img\//, "")}`;
   const cizimler = cizimAdlari();
@@ -161,6 +162,7 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
     bakim: false, // build_sites.py: doktor sitelerinde maintenance=False
     bildirimEpostalari: [],
     talepSaklamaAy: 12,
+    metin: METIN[site],
   };
 
   // --- özgeçmiş (#hakkimda)

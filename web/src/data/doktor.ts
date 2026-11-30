@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 import { db } from "@/db";
 import * as t from "@/db/schema";
-import type { HakkimdaSayfa, TedaviDetay } from "@/db/schema";
+import type { HakkimdaSayfa, SiteAyar, SiteMetin, TedaviDetay } from "@/db/schema";
 import { getSiteKey } from "@/lib/site";
 
 export type DoktorSite = "jehat" | "betul";
@@ -14,20 +14,8 @@ export async function doktorSitesi(): Promise<DoktorSite> {
   return site === "scarlet" ? notFound() : site;
 }
 
-/** Ana sayfanın veritabanında alanı olmayan metinleri; panel modülleri gelince tablolara taşınabilir. */
-type SiteMetin = {
-  menuOne: { baslik: string; metin: string }; // İşlemler menüsündeki öne çıkan kutu
-  hizmetAlt: string; // {k} = başlık sayısı (yazıyla), {n} = tedavi sayısı
-  birim: { varsayilan: string; kategori?: Record<string, string> }; // kart sayacı: "16 tedavi" / "08 uygulama"
-  hizmetSon: { vurgu: string; metin: string; buton: string };
-  plan: string; // "size uygun ___ planı"
-  hakkimdaIkinci: { href: string; metin: string; dis?: boolean };
-  slogan: [string, string, string];
-  footerEk: string; // footer açıklamasının unvandan sonraki cümlesi
-  talep: string; // detay sayfasındaki ikincil talep düğmesi
-};
-
-const METIN: Record<DoktorSite, SiteMetin> = {
+/** `site_ayar.veri.metin` yokken (eski kayıt) kullanılan metinler; tohum da bunu yazar. */
+export const METIN: Record<DoktorSite, SiteMetin> = {
   jehat: {
     menuOne: { baslik: "Ücretsiz konsültasyon", metin: "Fotoğraf ve kısa bir görüşmeyle size uygun işlemi birlikte belirleyelim." },
     hizmetAlt: "{k} başlıkta {n} tedavi ve uygulama. Hangi yöntemin size uygun olduğunu ilk görüşmede birlikte belirliyoruz.",
@@ -51,6 +39,9 @@ const METIN: Record<DoktorSite, SiteMetin> = {
     talep: "Muayene talep et",
   },
 };
+
+/** Panelden kaydedilmiş metin; yoksa koddaki varsayılan. */
+export const siteMetin = (ayar: SiteAyar, site: DoktorSite): SiteMetin => ayar.metin ?? METIN[site];
 
 export type DoktorSayfa = Awaited<ReturnType<typeof oku>> & { metin: SiteMetin };
 
@@ -107,7 +98,7 @@ async function oku(site: DoktorSite) {
 export async function getDoktorSayfa(site: DoktorSite): Promise<DoktorSayfa> {
   // oku doğrudan verilir: anahtar fonksiyon metnini içerir, kod değişince eski şekilli önbellek kaydı okunmaz
   const veri = await unstable_cache(oku, ["doktor-sayfa"], { tags: [`site:${site}`], revalidate: 60 })(site);
-  return { ...veri, metin: METIN[site] };
+  return { ...veri, metin: siteMetin(veri.ayar, site) };
 }
 
 /** Hakkımda sayfası: ana sayfa verisi + özgeçmişin `sayfa` alanı (aynı önbellek kaydı); alan yoksa 404. */
