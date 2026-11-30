@@ -21,8 +21,8 @@ export default async function KullaniciDuzenle({ params }: PageProps<"/panel/kul
       <h1>{k.eposta}</h1>
       <section className="panel-bolum">
         <h2>Rol ve siteler</h2>
-        {/* key: kayıttan sonra router.refresh() yeni değerlerle formu yeniden kursun */}
-        <KullaniciFormu key={`${k.rol}-${siteler.join()}`} gonder={kullaniciGuncelle.bind(null, id)} rolSite={{ rol: k.rol, siteler }} dugme="Kaydet" tamam="Kaydedildi." />
+        {/* key yok: alanlar zaten kaydedileni gösterir; yeniden kurulsa "Kaydedildi." kaybolurdu */}
+        <KullaniciFormu gonder={kullaniciGuncelle.bind(null, id)} rolSite={{ rol: k.rol, siteler }} dugme="Kaydet" tamam="Kaydedildi." />
       </section>
       <section className="panel-bolum">
         <h2>Parola sıfırla</h2>
