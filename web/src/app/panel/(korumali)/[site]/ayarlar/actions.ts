@@ -15,7 +15,7 @@ const URL_HATA = "Geçerli bir bağlantı girin (https://…).";
 
 /**
  * Form alanlarını (adlar SiteAyar yolunu izler: "sosyal.tiktok", "oneCikan.0.hedef", "metin.slogan.1") SiteAyar'a çevirir.
- * Formda olmayan alanlar (foto, metin.birim.kategori) mevcut kayıttan korunur. Hata anahtarı alan adıdır.
+ * Formda olmayan alanlar (metin.birim.kategori) mevcut kayıttan korunur. Hata anahtarı alan adıdır.
  */
 function ayarCoz(form: FormData, mevcut: SiteAyar, metin0: SiteMetin): { veri: SiteAyar } | { hatalar: Record<string, string> } {
   const hatalar: Record<string, string> = {};
@@ -82,6 +82,7 @@ function ayarCoz(form: FormData, mevcut: SiteAyar, metin0: SiteMetin): { veri: S
     },
     oneCikan,
     portre: url("portre"),
+    foto: url("foto"),
     footerHizmetler,
     footerUyari,
     kvkk: { sorumlu: al("kvkk.sorumlu"), adres: al("kvkk.adres"), eposta: al("kvkk.eposta") },

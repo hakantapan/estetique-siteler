@@ -152,10 +152,11 @@ describe("ayarKaydet", () => {
     f.set("oneCikan.0.hedef", "//evil.com");
     f.set("metin.hakkimdaIkinci.href", "JAVASCRIPT:x");
     f.set("portre", "javascript:x");
+    f.set("foto", "//evil.com/a.webp");
     const msg = "Geçerli bir bağlantı girin (https://…).";
     expect(await ayarKaydet("jehat", f)).toEqual({
       ok: false,
-      hatalar: { randevuUrl: msg, "sosyal.tiktok": msg, "oneCikan.0.hedef": msg, "metin.hakkimdaIkinci.href": msg, portre: msg },
+      hatalar: { randevuUrl: msg, "sosyal.tiktok": msg, "oneCikan.0.hedef": msg, "metin.hakkimdaIkinci.href": msg, portre: msg, foto: msg },
     });
     expect(await oku("jehat")).toEqual(jehat);
     expect(revalidateTag).not.toHaveBeenCalled();

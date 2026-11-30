@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, startTransition, useActionState, useRef, useState, type ReactNode } from "react";
+import { MedyaSec } from "@/components/panel/MedyaSec";
 import type { SiteAyar, SiteMetin } from "@/db/schema";
 import { ayarKaydet, type AyarSonuc } from "./actions";
 
@@ -28,6 +29,13 @@ export function AyarFormu({ site, ayar: a, metin: m, tedaviler }: Props) {
         {yardim && <small>{yardim}</small>}
         {hatalar[ad] && <p className="panel-hata" role="alert">{hatalar[ad]}</p>}
       </div>
+    </div>
+  );
+  const gorsel = (ad: string, etiket: string, deger: string) => (
+    <div className="panel-alan">
+      <label htmlFor={ad}>{etiket}</label>
+      <MedyaSec site={site} name={ad} deger={deger} hatali={!!hatalar[ad]} onDegis={() => setDegisti(true)} />
+      <div id={`${ad}-ek`}>{hatalar[ad] && <p className="panel-hata" role="alert">{hatalar[ad]}</p>}</div>
     </div>
   );
   const onay = (ad: string, etiket: string, isaretli: boolean) => (
@@ -77,8 +85,8 @@ export function AyarFormu({ site, ayar: a, metin: m, tedaviler }: Props) {
         alan("hero.alt", "Alt metin", a.hero.alt, { uzun: true }),
         alan("hero.deneyim.deger", "Deneyim değeri", a.hero.deneyim.deger),
         alan("hero.deneyim.etiket", "Deneyim etiketi", a.hero.deneyim.etiket),
-        alan("portre", "Portre görseli (adres)", a.portre),
       )}
+      {bolum("Görseller", gorsel("portre", "Portre (ana sayfa girişi)", a.portre), gorsel("foto", "Hakkımda fotoğrafı", a.foto))}
       <section className="panel-bolum">
         <h2>Öne çıkan kutular</h2>
         {a.oneCikan.map((o, i) => (

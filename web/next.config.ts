@@ -21,6 +21,9 @@ const ESKI_SAYFALAR: [string, string][] = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Medya yükleme Server Action ile gelir (varsayılan sınır 1 MB). Görsel en fazla 8 MB (lib/medya.ts); multipart ek yükü için 64 KB pay.
+  // Proxy'nin gövde tamponu (proxyClientMaxBodySize) varsayılan 10 MB, yeterli.
+  experimental: { serverActions: { bodySizeLimit: 8 * 1024 * 1024 + 64 * 1024 } },
   async redirects() {
     return [...ESKI_SAYFALAR, ["/:slug.html", "/tedaviler/:slug"]].map(([source, destination]) => ({ source, destination, permanent: true }));
   },
