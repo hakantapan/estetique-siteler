@@ -10,7 +10,7 @@ import { validateTalep } from "@/lib/form";
 const baslik = vi.hoisted(() => ({ site: "jehat" }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-site": baslik.site }) }));
 
-const iyi = { ad: "Ayşe Yılmaz", telefon: "0532 123 45 67", islem: "Rinoplasti", mesaj: "Bilgi", kvkk: true, web: "" };
+const iyi = { ad: "Ayşe Yılmaz", telefon: "0532 123 45 67", islem: "Rinoplasti", mesaj: "Bilgi", kvkk: true, riza: true, web: "" };
 
 describe("validateTalep", () => {
   test("geçerli talep kabul edilir; alanlar kırpılır, boş isteğe bağlılar null olur", () => {
@@ -26,6 +26,12 @@ describe("validateTalep", () => {
     expect(validateTalep({ ...iyi, telefon: "05ab" })).toMatchObject({ ok: false, hatalar: { telefon: "Geçerli bir telefon numarası yazın." } });
     expect(validateTalep({ ...iyi, kvkk: false })).toMatchObject({ ok: false, hatalar: { kvkk: "Devam etmek için KVKK metnini onaylayın." } });
     expect(validateTalep({ ...iyi, mesaj: "x".repeat(2001) })).toMatchObject({ ok: false, hatalar: { mesaj: "Mesaj en fazla 2000 karakter olabilir." } });
+  });
+
+  test("açık rıza yalnızca true kabul edilir", () => {
+    for (const riza of [false, undefined, "true"]) {
+      expect(validateTalep({ ...iyi, riza })).toEqual({ ok: false, hatalar: { riza: "Açık rıza onayı gerekli." } });
+    }
   });
 
   test("honeypot dolu ise spam", () => {
@@ -88,6 +94,37 @@ describe("POST /api/talep", () => {
     expect(await kayitlar()).toEqual([]);
   });
 
+  test("açık rıza yok ya da false: 400 ve hata metni; kayıt yazılmaz", async () => {
+    // riza: undefined JSON'a hiç yazılmaz
+    for (const govde of [{ ...iyi, riza: undefined }, { ...iyi, riza: false }]) {
+      const r = await gonder(govde);
+      expect(r.status).toBe(400);
+      expect(await r.json()).toEqual({ ok: false, hatalar: { riza: "Açık rıza onayı gerekli." } });
+    }
+    expect(await kayitlar()).toEqual([]);
+  });
+
+  test("content-length sınırı aşan istek gövde okunmadan 400", async () => {
+    const req = new Request("http://jehat.localhost:3000/api/talep", {
+      method: "POST",
+      headers: { "content-type": "application/json", "content-length": "20000", "x-forwarded-for": "10.6.6.6" },
+      body: JSON.stringify(iyi),
+    });
+    const oku = vi.spyOn(req, "text");
+    const r = await POST(req);
+    expect(r.status).toBe(400);
+    expect(oku).not.toHaveBeenCalled();
+    expect(await kayitlar()).toEqual([]);
+  });
+
+  test("x-forwarded-for yokken sınır anahtarı x-real-ip", async () => {
+    const istek = (ip: string) =>
+      POST(new Request("http://jehat.localhost:3000/api/talep", { method: "POST", headers: { "content-type": "application/json", "x-real-ip": ip }, body: JSON.stringify(iyi) }));
+    for (let i = 0; i < 5; i++) expect((await istek("10.5.5.5")).status).toBe(201);
+    expect((await istek("10.5.5.5")).status).toBe(429);
+    expect((await istek("10.5.5.6")).status).toBe(201);
+  });
+
   test("honeypot dolu: 201 döner, yazılmaz, hız sınırına sayılmaz", async () => {
     const ip = { "x-forwarded-for": "10.9.9.9" };
     for (let i = 0; i < 6; i++) {
@@ -136,6 +173,14 @@ describe("POST /api/talep", () => {
       expect(konsol).toHaveBeenCalledWith(expect.any(String), "ECONNRESET");
       const gunluk = inspect(konsol.mock.calls, { depth: 10 });
       for (const deger of [veri.ad, veri.telefon, veri.eposta, veri.mesaj]) expect(gunluk).not.toContain(deger);
+    });
+
+    test("Error olmayan fırlatılan değer de 500 JSON döner", async () => {
+      vi.spyOn(db, "insert").mockImplementation((() => ({ values: () => Promise.reject(null) })) as unknown as typeof db.insert);
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const r = await gonder(iyi);
+      expect(r.status).toBe(500);
+      expect(await r.json()).toMatchObject({ ok: false, hata: expect.any(String) });
     });
   });
 

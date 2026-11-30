@@ -1,11 +1,12 @@
 import type { DoktorSayfa } from "@/data/doktor";
 import { Betikler } from "./Betikler";
 import { Footer } from "./Footer";
+import { KvkkPencere } from "./KvkkPencere";
 import { MobilMenu } from "./Nav";
 import { Cta } from "./Sss";
 
 /**
- * Her doktor sayfasının ortak kabuğu: yazı tipi ve telefon alanı stilleri, sayfa içeriği (kendi hero'su ve Nav'ı ile), CTA, footer, mobil menü ve betikler.
+ * Her doktor sayfasının ortak kabuğu: yazı tipi ve telefon alanı stilleri, sayfa içeriği (kendi hero'su ve Nav'ı ile), CTA, footer, mobil menü, betikler ve KVKK bilgi penceresi.
  * `cta` verilmezse ana sayfadaki CTA; `null` CTA'yı kaldırır.
  */
 export function Kabuk({ s, children, cta }: { s: DoktorSayfa; children: React.ReactNode; cta?: React.ReactNode }) {
@@ -22,6 +23,7 @@ export function Kabuk({ s, children, cta }: { s: DoktorSayfa; children: React.Re
       <Footer s={s} />
       <MobilMenu s={s} />
       <Betikler />
+      <KvkkPencere />
     </>
   );
 }

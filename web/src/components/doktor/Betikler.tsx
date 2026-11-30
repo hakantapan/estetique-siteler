@@ -180,6 +180,7 @@ export function Betikler() {
                 eposta: f.get("eposta"),
                 mesaj: f.get("mesaj"),
                 kvkk: f.get("kvkk") === "on",
+                riza: f.get("riza") === "on",
                 web: f.get("web"),
               }),
             });

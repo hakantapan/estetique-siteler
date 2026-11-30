@@ -1,5 +1,5 @@
 import { Eposta, Onay, Telefon, WhatsApp } from "./ikonlar";
-import { telHref, waHref, type Props } from "./yardimci";
+import { POLITIKA, telHref, waHref, type Props } from "./yardimci";
 
 // Telefon alanı (intl-tel-input), çalışma saati ve form gönderimi Betikler'de; hata/başarı kutuları boş gelir, oradan doldurulur.
 // name'ler ve method=post: betik yüklenmeden gönderilirse bilgiler adres çubuğuna düşmesin.
@@ -31,8 +31,11 @@ export function Iletisim({ s }: Props) {
             <div className="field"><label>E-posta</label><input type="email" name="eposta" placeholder="ornek@email.com" aria-describedby="hata-eposta" /><div className="field-err" id="hata-eposta" data-hata="eposta"></div></div>
           </div>
           <div className="field"><label>Mesajınız (opsiyonel)</label><textarea name="mesaj" placeholder="Beklentilerinizi yazabilirsiniz..." aria-describedby="hata-mesaj"></textarea><div className="field-err" id="hata-mesaj" data-hata="mesaj"></div></div>
-          <div className="consent"><input type="checkbox" id="kvkk" name="kvkk" required aria-describedby="hata-kvkk" /><label htmlFor="kvkk">Bilgilerimin <a href="/kvkk">KVKK Aydınlatma Metni</a> kapsamında işlenmesini onaylıyorum.</label></div>
+          {/* eski yayın düzeni (build_sites.py kvkk_page): aydınlatma ve açık rıza ayrı, ikisi de zorunlu */}
+          <div className="consent"><input type="checkbox" id="kvkk" name="kvkk" required aria-describedby="hata-kvkk" /><label htmlFor="kvkk"><a href={POLITIKA.kvkk} data-kvkk-modal="KVKK Aydınlatma Metni">KVKK Aydınlatma Metni</a>&apos;ni okudum ve anladım.</label></div>
+          <div className="consent"><input type="checkbox" id="kvkk-riza" name="riza" required aria-describedby="hata-riza" /><label htmlFor="kvkk-riza">Paylaştığım sağlık bilgilerimin ön değerlendirme amacıyla işlenmesine <a href={POLITIKA.acikRiza} data-kvkk-modal="Açık Rıza Metni">Açık Rıza Metni</a> kapsamında açık rıza veriyorum.</label></div>
           <div className="field-err" id="hata-kvkk" data-hata="kvkk"></div>
+          <div className="field-err" id="hata-riza" data-hata="riza"></div>
           <div className="hp" aria-hidden="true"><label>Web sitesi<input type="text" name="web" tabIndex={-1} autoComplete="off" /></label></div>
           <div className="form-msg" id="formMesaj" role="status" aria-live="polite"></div>
           <noscript><p className="form-msg" data-durum="hata">Formu göndermek için JavaScript gerekir. Bize telefonla ulaşabilirsiniz.</p></noscript>

@@ -51,8 +51,8 @@ export async function POST(req: Request) {
   try {
     await db.insert(formTalep).values({ site, ...r.veri });
   } catch (e) {
-    // DrizzleQueryError mesajı ve params'ı bağlı değerlerin (ad, telefon, e-posta, mesaj) hepsini taşır; hata nesnesi asla günlüğe yazılmaz
-    console.error("form_talep yazılamadı:", (e as { cause?: { code?: string } }).cause?.code);
+    // DrizzleQueryError mesajı ve params'ı bağlı değerlerin (ad, telefon, e-posta, mesaj) hepsini taşır; hata nesnesi asla günlüğe yazılmaz; fırlatılan değer null da olabilir
+    console.error("form_talep yazılamadı:", (e as { cause?: { code?: string } } | null)?.cause?.code);
     return Response.json(
       { ok: false, hata: "Talebiniz kaydedilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın." },
       { status: 500 },

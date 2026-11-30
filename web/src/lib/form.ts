@@ -4,7 +4,7 @@ export type TalepGirdi = {
   eposta: string | null;
   islem: string | null;
   mesaj: string | null;
-  kvkkOnay: true;
+  kvkkOnay: true; // aydınlatma (kvkk) ve açık rıza (riza) ikisi birden true
 };
 
 export type TalepSonuc =
@@ -31,6 +31,7 @@ export function validateTalep(v: unknown): TalepSonuc {
   if (islem.length > 120) hatalar.islem = "İşlem en fazla 120 karakter olabilir.";
   if (mesaj.length > 2000) hatalar.mesaj = "Mesaj en fazla 2000 karakter olabilir.";
   if (o.kvkk !== true) hatalar.kvkk = "Devam etmek için KVKK metnini onaylayın.";
+  if (o.riza !== true) hatalar.riza = "Açık rıza onayı gerekli.";
   if (Object.keys(hatalar).length) return { ok: false, hatalar };
 
   return { ok: true, veri: { ad, telefon, eposta: eposta || null, islem: islem || null, mesaj: mesaj || null, kvkkOnay: true } };

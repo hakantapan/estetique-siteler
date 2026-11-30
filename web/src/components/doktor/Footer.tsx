@@ -50,7 +50,11 @@ export function Footer({ s }: Props) {
         <p className="fnote">{a.footerUyari}</p>
         <div className="fbot">
           <div>© {new Date().getFullYear()} {tamAd(s)} · Tüm hakları saklıdır.</div>
-          <nav className="flegal"><a href={POLITIKA.kvkk}>KVKK</a><a href={POLITIKA.gizlilik}>Gizlilik Politikası</a><a href={POLITIKA.cerez}>Çerez Politikası</a></nav>
+          <nav className="flegal">
+            <a href={POLITIKA.kvkk} data-kvkk-modal="KVKK Aydınlatma Metni">KVKK</a>
+            <a href={POLITIKA.gizlilik} data-kvkk-modal="Gizlilik Politikası">Gizlilik Politikası</a>
+            <a href={POLITIKA.cerez} data-kvkk-modal="Çerez Politikası">Çerez Politikası</a>
+          </nav>
         </div>
       </div>
     </footer>
