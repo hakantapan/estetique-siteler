@@ -15,7 +15,7 @@ export function Nav({ s }: Props) {
                   <a className="mm-h" href={bolum("hizmetler")}>{k.ad}<Ok /></a>
                   <ul>
                     {k.tedaviler.map((t) => (
-                      <li key={t.slug}><a href={tedaviHref(t.slug)}>{t.ad}</a></li>
+                      <li key={t.slug}><a href={tedaviHref(t)}>{t.ad}</a></li>
                     ))}
                   </ul>
                 </div>
@@ -52,7 +52,7 @@ export function MobilMenu({ s }: Props) {
           {s.kategoriler.map((k) => [
             <div className="mm-mcat" key={k.ad}>{k.ad}</div>,
             ...k.tedaviler.map((t) => (
-              <a href={tedaviHref(t.slug)} data-mobil-menu key={t.slug}>{t.ad}</a>
+              <a href={tedaviHref(t)} data-mobil-menu key={t.slug}>{t.ad}</a>
             )),
           ])}
         </details>

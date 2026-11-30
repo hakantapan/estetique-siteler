@@ -49,7 +49,14 @@ async function oku(site: DoktorSite) {
   const [kategoriler, tedaviler, sss, konular, videolar] = await Promise.all([
     db.select().from(t.tedaviKategori).where(eq(t.tedaviKategori.site, site)).orderBy(asc(t.tedaviKategori.sira), asc(t.tedaviKategori.id)),
     db
-      .select({ kategoriId: t.tedavi.kategoriId, ad: t.tedavi.ad, slug: t.tedavi.slug, oneCikar: t.tedavi.oneCikar, oneCikarSira: t.tedavi.oneCikarSira })
+      .select({
+        kategoriId: t.tedavi.kategoriId,
+        ad: t.tedavi.ad,
+        slug: t.tedavi.slug,
+        oneCikar: t.tedavi.oneCikar,
+        oneCikarSira: t.tedavi.oneCikarSira,
+        detay: t.tedavi.detayYayinda,
+      })
       .from(t.tedavi)
       .where(and(eq(t.tedavi.site, site), eq(t.tedavi.yayinda, true)))
       .orderBy(asc(t.tedavi.sira), asc(t.tedavi.id)),
@@ -71,12 +78,12 @@ async function oku(site: DoktorSite) {
       renk,
       cizim,
       genis,
-      tedaviler: tedaviler.filter((x) => x.kategoriId === id).map(({ ad, slug }) => ({ ad, slug })),
+      tedaviler: tedaviler.filter((x) => x.kategoriId === id).map(({ ad, slug, detay }) => ({ ad, slug, detay })),
       // kartta görünenler kendi sırasıyla (eski sayfada menü sırasından farklı)
       oneCikanlar: tedaviler
         .filter((x) => x.kategoriId === id && x.oneCikar)
         .sort((a, b) => (a.oneCikarSira ?? Infinity) - (b.oneCikarSira ?? Infinity))
-        .map(({ ad, slug }) => ({ ad, slug })),
+        .map(({ ad, slug, detay }) => ({ ad, slug, detay })),
     })),
     sss,
     konular,

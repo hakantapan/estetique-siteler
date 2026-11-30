@@ -30,7 +30,7 @@ export function Uzmanlik({ s }: Props) {
               {k.aciklama && <p className="desc">{k.aciklama}</p>}
               <ul>
                 {k.oneCikanlar.map((t) => (
-                  <li key={t.slug}><a href={tedaviHref(t.slug)}><span>{t.ad}</span><Ok /></a></li>
+                  <li key={t.slug}><a href={tedaviHref(t)}><span>{t.ad}</span><Ok /></a></li>
                 ))}
                 {kalan > 0 && (
                   <li className="more"><a href={bolum("hizmetler")} data-open-mm=""><span>+{kalan} işlem daha · tümünü gör</span><Ok /></a></li>

@@ -1,8 +1,13 @@
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as cheerio from "cheerio";
 import { and, asc, eq } from "drizzle-orm";
-import { expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { db } from "@/db";
 import { siteAyar, sss, tedavi, tedaviKategori } from "@/db/schema";
-import { seedSite } from "../scripts/seed";
+import { seedDetay, seedSite } from "../scripts/seed";
 
 test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kayıt üretmez", async () => {
   const a = await seedSite("jehat", "../jehat-kizilkan/index.html");
@@ -16,7 +21,7 @@ test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kay�
   expect(veri.footerUyari).toBe(
     "Sitede yer alan konular bilgilendirme amaçlı olup hekimin kişisel tercihlerini de içermektedir. Muayenenin yerini tutmaz. Reklam amaçlı kullanılamaz.",
   );
-  for (const v of [veri.hero.baslik, veri.eposta, veri.kvkk.eposta]) expect(v).not.toBe("");
+  for (const v of [veri.hero.baslik, veri.eposta, veri.kvkk.eposta]) expect(v).toBeTruthy();
 
   for (const site of ["jehat", "betul"] as const) {
     const [g] = await db.select().from(sss).where(and(eq(sss.site, site), eq(sss.soru, "Bilgilerim ne kadar güvende?")));
@@ -49,4 +54,100 @@ test("Jehat ve Betül ana sayfalarından tohum; tekrar çalıştırma çift kay�
     expect(v.foto).toMatch(new RegExp(`^/img/${site}/.+\\.webp$`));
   }
   expect(veri.footerHizmetler[0]).toEqual({ slug: "burun-estetigi", etiket: "Rinoplasti", populer: true });
+});
+
+// --- tedavi detayı ---
+
+const HIZMETLER = "../scripts/hizmetler";
+const DOSYALAR = {
+  jehat: ["jehat-vucut.json", "jehat-yuz-rekonstruktif.json", "jehat-meme-medikal.json"].map((f) => `${HIZMETLER}/${f}`),
+  betul: [`${HIZMETLER}/betul-mezoterapi.json`],
+};
+const publicYol = (url: string) => fileURLToPath(new URL(`../public${url}`, import.meta.url));
+const detaylar = async (site: "jehat" | "betul") => db.select().from(tedavi).where(and(eq(tedavi.site, site), eq(tedavi.detayYayinda, true)));
+
+describe("seedDetay", () => {
+  const gecici = mkdtempSync(path.join(tmpdir(), "seed-detay-"));
+  afterAll(() => rmSync(gecici, { recursive: true, force: true }));
+  const jsonYaz = (ad: string, veri: unknown) => {
+    const yol = path.join(gecici, ad);
+    writeFileSync(yol, JSON.stringify(veri));
+    return yol;
+  };
+  const liposuction = () =>
+    (JSON.parse(readFileSync(DOSYALAR.jehat[0], "utf8")) as { slug: string; aciklama: string }[]).find((e) => e.slug === "liposuction")!;
+
+  let sayim: Record<"jehat" | "betul", { detay: number; kapak: number }>;
+  beforeAll(async () => {
+    await seedSite("jehat", "../jehat-kizilkan/index.html");
+    await seedSite("betul", "../betul-kizilkan/index.html");
+    sayim = { jehat: await seedDetay("jehat", DOSYALAR.jehat), betul: await seedDetay("betul", DOSYALAR.betul) };
+  });
+
+  test("Jehat'ın 49, Betül'ün 15 tedavisi detayla yayında; görseli olanlar kapaklı", async () => {
+    expect(sayim).toEqual({ jehat: { detay: 49, kapak: 49 }, betul: { detay: 15, kapak: 15 } });
+    expect(await detaylar("jehat")).toHaveLength(49);
+    expect(await detaylar("betul")).toHaveLength(15);
+  });
+
+  test("liposuction: JSON alanları TedaviDetay'a eşlenir", async () => {
+    const [t] = await db.select().from(tedavi).where(and(eq(tedavi.site, "jehat"), eq(tedavi.slug, "liposuction")));
+    const d = t.detay!;
+    expect(d.baslik).toBe("Liposuction (Yağ Aldırma)");
+    expect(d.ozet).toBeTruthy();
+    expect(d.kisaca![0]).toEqual({ etiket: "Ameliyat süresi", deger: "1–3 saat" });
+    expect(d.hakkinda!.length).toBeGreaterThanOrEqual(1);
+    expect(d.uygunluk!.giris).toBeTruthy();
+    expect(d.uygunluk!.liste.length).toBeGreaterThanOrEqual(1);
+    expect(d.surec!.length).toBeGreaterThanOrEqual(1);
+    expect(d.surec![0]).toEqual({ baslik: expect.any(String), metin: expect.any(String) });
+    expect(d.iyilesme!.length).toBeGreaterThanOrEqual(1);
+    expect(d.sss!.length).toBeGreaterThanOrEqual(1);
+    expect(d.sss![0]).toEqual({ soru: expect.any(String), cevap: expect.any(String) });
+    expect(t.kisaAciklama).toBe(liposuction().aciklama); // meta description
+    expect(t.detayYayinda).toBe(true);
+    expect(t.ad).toBe("Liposuction"); // ad/kategori ana sayfa menüsünden; JSON'dan yazılmaz
+  });
+
+  test("kapak /img/<site>/tedavi/<slug>.webp ve dosya public/ altında", async () => {
+    const [t] = await db.select().from(tedavi).where(and(eq(tedavi.site, "jehat"), eq(tedavi.slug, "liposuction")));
+    expect(t.kapak).toBe("/img/jehat/tedavi/liposuction.webp");
+    for (const site of ["jehat", "betul"] as const) {
+      for (const x of await detaylar(site)) {
+        expect(x.kapak).toBe(`/img/${site}/tedavi/${x.slug}.webp`);
+        expect(existsSync(publicYol(x.kapak!)), x.kapak!).toBe(true);
+      }
+    }
+  });
+
+  test("tekrar çalıştırma aynı sonucu verir", async () => {
+    expect(await seedDetay("betul", DOSYALAR.betul)).toEqual({ detay: 15, kapak: 15 });
+    expect(await detaylar("betul")).toHaveLength(15);
+  });
+
+  test("kaynak görseli olmayan tedavi detayla yayına girer, kapağı boş kalır", async () => {
+    const [k] = await db.select().from(tedaviKategori).where(eq(tedaviKategori.site, "jehat"));
+    await db.insert(tedavi).values({ site: "jehat", kategoriId: k.id, ad: "Görselsiz", slug: "gorselsiz-test", sira: 999 });
+    const dosya = jsonYaz("gorselsiz.json", [{ ...liposuction(), slug: "gorselsiz-test" }]);
+    expect(await seedDetay("jehat", [dosya])).toEqual({ detay: 1, kapak: 0 });
+    const [t] = await db.select().from(tedavi).where(and(eq(tedavi.site, "jehat"), eq(tedavi.slug, "gorselsiz-test")));
+    expect(t.detayYayinda).toBe(true);
+    expect(t.kapak).toBeNull();
+    await db.delete(tedavi).where(eq(tedavi.id, t.id));
+  });
+
+  test("veritabanında olmayan slug tohumu durdurur; hiçbir şey yazılmaz", async () => {
+    await seedSite("jehat", "../jehat-kizilkan/index.html"); // detaylar sıfırlanır
+    const dosya = jsonYaz("yok.json", [liposuction(), { ...liposuction(), slug: "veritabaninda-yok" }]);
+    await expect(seedDetay("jehat", [dosya])).rejects.toThrow(/veritabaninda-yok/);
+    expect(await detaylar("jehat")).toHaveLength(0);
+  });
+
+  test("seedSite boş SSS, konu ve video listesiyle hata vermez", async () => {
+    const $ = cheerio.load(readFileSync("../jehat-kizilkan/index.html", "utf8"));
+    $("#sss .acc details, #konular .tcard, #instagram .vcard").remove();
+    const bos = path.join(gecici, "bos.html");
+    writeFileSync(bos, $.html());
+    expect(await seedSite("jehat", bos)).toMatchObject({ sss: 0, konu: 0, video: 0 });
+  });
 });

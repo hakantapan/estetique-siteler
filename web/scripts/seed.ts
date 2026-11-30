@@ -1,17 +1,19 @@
 // Kullanım (web/ içinden): npx tsx scripts/seed.ts
 // Jehat ve Betül'ün eski statik ana sayfalarını okuyup içeriği veritabanına yazar.
+// Ardından scripts/hizmetler/*.json'daki tedavi detaylarını ve görsellerini ekler (seedDetay).
 // Her site için tüm içerik tek işlemde silinip yeniden yazılır; tekrar çalıştırmak güvenlidir
 // ama panelde o siteye yapılmış içerik değişikliklerini de siler.
-import { readdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import * as cheerio from "cheerio";
-import { eq } from "drizzle-orm";
-import type { OzgecmisVeri, SiteAyar } from "@/db/schema";
+import { and, eq } from "drizzle-orm";
+import type { OzgecmisVeri, SiteAyar, TedaviDetay } from "@/db/schema";
 
 type DoktorSite = "jehat" | "betul";
 export type SeedSayim = { kategori: number; tedavi: number; sss: number; konu: number; video: number };
 
 const KOK = path.join(__dirname, "..", ".."); // repo kökü (eski statik site)
+const KLASOR = { jehat: "jehat-kizilkan", betul: "betul-kizilkan" } as const;
 
 // Sayfada olmayan bilgiler: KVKK ve bakım ayarları scripts/build_sites.py'deki SITES tablosundan.
 const KVKK: Record<DoktorSite, SiteAyar["kvkk"]> = {
@@ -187,9 +189,10 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
         .$returningId();
       await tx.insert(s.tedavi).values(k.tedaviler.map((t, j) => ({ site, kategoriId: id, ...t, sira: j })));
     }
-    await tx.insert(s.sss).values(sssler.map((x, i) => ({ site, ...x, sira: i })));
-    await tx.insert(s.konu).values(konular.map((x, i) => ({ site, ...x, sira: i })));
-    await tx.insert(s.video).values(videolar.map((x, i) => ({ site, ...x, sira: i })));
+    // values([]) hata verir; sayfada bölüm boşsa tablo boş kalır
+    if (sssler.length) await tx.insert(s.sss).values(sssler.map((x, i) => ({ site, ...x, sira: i })));
+    if (konular.length) await tx.insert(s.konu).values(konular.map((x, i) => ({ site, ...x, sira: i })));
+    if (videolar.length) await tx.insert(s.video).values(videolar.map((x, i) => ({ site, ...x, sira: i })));
     await tx.insert(s.siteAyar).values({ site, veri: ayar });
     await tx.insert(s.ozgecmis).values({ site, veri: ozgecmisVeri });
   });
@@ -203,12 +206,75 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
   };
 }
 
+/** scripts/hizmetler/<doktor>-*.json kaydı. */
+type HizmetJson = {
+  slug: string;
+  baslik: string;
+  aciklama: string;
+  ozet: string;
+  kunye: [string, string][];
+  hakkinda: string[];
+  uygun_giris: string;
+  uygun: string[];
+  surec: [string, string][];
+  iyilesme: string[];
+  sss: [string, string][];
+};
+
+/**
+ * Tedavi detay içeriğini (scripts/hizmetler/*.json) slug ile eşleşen tedavilere yazar, detayı yayına alar
+ * ve kaynak görseli varsa kapak olarak public/img/<site>/tedavi/'ye kopyalar. seedSite'tan sonra çağrılır
+ * (seedSite tedavileri silip yeniden eklediği için detay da sıfırlanır). JSON'da olup veritabanında olmayan
+ * slug hata verir; tek işlemdir, hata olursa hiçbir tedavi değişmez.
+ */
+export async function seedDetay(site: DoktorSite, jsonDosyalari: string[]): Promise<{ detay: number; kapak: number }> {
+  const { db } = await import("@/db");
+  const { tedavi } = await import("@/db/schema");
+  const kayitlar = jsonDosyalari.flatMap((f) => JSON.parse(readFileSync(f, "utf8")) as HizmetJson[]);
+  const kaynak = path.join(KOK, KLASOR[site], "img", "tedavi");
+  const hedef = path.join(__dirname, "..", "public", "img", site, "tedavi");
+  let kapak = 0;
+
+  await db.transaction(async (tx) => {
+    const mevcut = new Set((await tx.select({ slug: tedavi.slug }).from(tedavi).where(eq(tedavi.site, site))).map((t) => t.slug));
+    const yok = kayitlar.filter((k) => !mevcut.has(k.slug)).map((k) => k.slug);
+    if (yok.length) throw new Error(`${site}: veritabanında olmayan tedavi: ${yok.join(", ")}`);
+    mkdirSync(hedef, { recursive: true });
+    for (const k of kayitlar) {
+      const detay: TedaviDetay = {
+        baslik: k.baslik,
+        ozet: k.ozet,
+        kisaca: k.kunye.map(([etiket, deger]) => ({ etiket, deger })),
+        hakkinda: k.hakkinda,
+        uygunluk: { giris: k.uygun_giris, liste: k.uygun },
+        surec: k.surec.map(([baslik, metin]) => ({ baslik, metin })),
+        iyilesme: k.iyilesme,
+        sss: k.sss.map(([soru, cevap]) => ({ soru, cevap })),
+      };
+      const dosya = `${k.slug}.webp`;
+      const gorsel = existsSync(path.join(kaynak, dosya));
+      if (gorsel) {
+        copyFileSync(path.join(kaynak, dosya), path.join(hedef, dosya));
+        kapak++;
+      }
+      await tx
+        .update(tedavi)
+        .set({ detay, detayYayinda: true, kisaAciklama: k.aciklama, ...(gorsel && { kapak: `/img/${site}/tedavi/${dosya}` }) })
+        .where(and(eq(tedavi.site, site), eq(tedavi.slug, k.slug)));
+    }
+  });
+  return { detay: kayitlar.length, kapak };
+}
+
 // paket CJS; tsx üst düzey await desteklemez
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   process.loadEnvFile(); // web/.env; @/db içe aktarılmadan önce
   (async () => {
-    for (const [site, klasor] of [["jehat", "jehat-kizilkan"], ["betul", "betul-kizilkan"]] as const) {
-      console.log(site, await seedSite(site, path.join(KOK, klasor, "index.html")));
+    const hizmetler = path.join(KOK, "scripts", "hizmetler");
+    for (const site of ["jehat", "betul"] as const) {
+      console.log(site, await seedSite(site, path.join(KOK, KLASOR[site], "index.html")));
+      const dosyalar = readdirSync(hizmetler).filter((f) => f.startsWith(`${site}-`) && f.endsWith(".json")).map((f) => path.join(hizmetler, f));
+      console.log(site, "detay", await seedDetay(site, dosyalar));
     }
   })().then(
     () => process.exit(0),

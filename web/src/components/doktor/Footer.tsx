@@ -1,16 +1,16 @@
 import { InstagramDuz, TikTok, YouTube } from "./ikonlar";
-import { HAKKIMDA, POLITIKA, bolum, tamAd, tedaviHref, telHref, waHref, type Props } from "./yardimci";
+import { HAKKIMDA, POLITIKA, bolum, tamAd, tedaviHref, tedaviler, telHref, waHref, type Props } from "./yardimci";
 
 export function Footer({ s }: Props) {
   const a = s.ayar;
   const m = s.metin;
   const wa = waHref(a.whatsapp);
   // slug'lı öğe yayındaki tedaviye bağlanır; silinmiş/yayından kalkmışsa gösterilmez
-  const tedaviler = new Map(s.kategoriler.flatMap((k) => k.tedaviler.map((t) => [t.slug, t.ad] as const)));
+  const liste = tedaviler(s);
   const hizmetler = a.footerHizmetler.flatMap(({ slug, etiket, populer }) => {
     if (!slug) return [{ ad: etiket, hedef: bolum("hizmetler"), populer }];
-    const ad = tedaviler.get(slug);
-    return ad === undefined ? [] : [{ ad: etiket || ad, hedef: tedaviHref(slug), populer }];
+    const t = liste.get(slug);
+    return t === undefined ? [] : [{ ad: etiket || t.ad, hedef: tedaviHref(t), populer }];
   });
   const sosyal = [
     { url: a.sosyal.instagram, etiket: "Instagram", Ikon: InstagramDuz },

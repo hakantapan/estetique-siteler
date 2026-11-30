@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { iki, sayiYazi, telHref, waHref } from "@/components/doktor/yardimci";
+import { iki, sayiYazi, tedaviHref, telHref, waHref } from "@/components/doktor/yardimci";
 
 describe("doktor sayfası yardımcıları", () => {
   it("boş WhatsApp bağlantı üretmez (düğmeler gizlenir)", () => {
@@ -11,5 +11,9 @@ describe("doktor sayfası yardımcıları", () => {
     expect(iki(9)).toBe("09");
     expect(sayiYazi(5)).toBe("Beş");
     expect(sayiYazi(4)).toBe("Dört");
+  });
+  it("tedavi bağlantısı detay yayındaysa sayfaya, değilse iletişime gider", () => {
+    expect(tedaviHref({ slug: "x", detay: true })).toBe("/tedaviler/x");
+    expect(tedaviHref({ slug: "x", detay: false })).toBe("/#iletisim");
   });
 });

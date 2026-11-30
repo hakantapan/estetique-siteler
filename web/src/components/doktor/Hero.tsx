@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- eski sayfanın <img> işaretlemesi birebir korunur */
 import { Nav } from "./Nav";
-import { HAKKIMDA, bolum, mutlak, tamAd, type Props } from "./yardimci";
+import { HAKKIMDA, bolum, mutlak, tamAd, tedaviHref, tedaviler, type Props } from "./yardimci";
 
 export function Hero({ s }: Props) {
   const h = s.ayar.hero;
@@ -30,11 +30,17 @@ export function Hero({ s }: Props) {
 }
 
 export function OneCikan({ s }: Props) {
+  const liste = tedaviler(s);
+  // hedef "/tedaviler/<slug>" ise detay yayında mı diye bakılır; yayından kalkmış tedavi iletişime düşer
+  const hedef = (h: string) => {
+    const slug = /^\/tedaviler\/([\w-]+)$/.exec(h)?.[1];
+    return slug === undefined ? mutlak(h) : tedaviHref(liste.get(slug) ?? { slug, detay: false });
+  };
   return (
     <section className="feat" aria-label="Öne çıkan tedaviler">
       <ul>
         {s.ayar.oneCikan.map((o) => (
-          <li key={o.no}><a href={mutlak(o.hedef)}><i>{o.no}</i><b>{o.baslik}</b><span>{o.alt}</span></a></li>
+          <li key={o.no}><a href={hedef(o.hedef)}><i>{o.no}</i><b>{o.baslik}</b><span>{o.alt}</span></a></li>
         ))}
       </ul>
     </section>

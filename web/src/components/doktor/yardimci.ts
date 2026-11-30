@@ -8,7 +8,10 @@ export const bolum = (id: "hizmetler" | "iletisim" | "sss" | "hero") => (id === 
 /** Veritabanından gelen "#iletisim" gibi göreli hedefler alt sayfalarda da çalışsın. */
 export const mutlak = (hedef: string) => (hedef.startsWith("#") ? `/${hedef}` : hedef);
 export const POLITIKA = { kvkk: "/kvkk", acikRiza: "/acik-riza", gizlilik: "/gizlilik", cerez: "/cerez-politikasi" } as const;
-export const tedaviHref = (slug: string) => `/tedaviler/${slug}`;
+/** Detay sayfası yayında değilse tedavi bağlantısı iletişime düşer (404 yerine). */
+export const tedaviHref = ({ slug, detay }: { slug: string; detay: boolean }) => (detay ? `/tedaviler/${slug}` : bolum("iletisim"));
+/** Yayındaki tedaviler slug'a göre; footer ve öne çıkanlar slug'la bağlanır. */
+export const tedaviler = (s: DoktorSayfa) => new Map(s.kategoriler.flatMap((k) => k.tedaviler.map((t) => [t.slug, t] as const)));
 /** "Op. Dr. Jehat Kızılkan": hero başlığının tamamı. */
 export const tamAd = (s: DoktorSayfa) => `${s.ayar.hero.baslik} ${s.ayar.hero.vurgu}`;
 export const telHref = (tel: string) => `tel:${tel.replace(/[^\d+]/g, "")}`;

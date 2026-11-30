@@ -5,7 +5,7 @@ import { Hero } from "@/components/doktor/Hero";
 import { Kabuk } from "@/components/doktor/Kabuk";
 import { POLITIKA, bolum } from "@/components/doktor/yardimci";
 import { getDoktorSayfa, type DoktorSayfa } from "@/data/doktor";
-import { seedSite } from "../scripts/seed";
+import { seedDetay, seedSite } from "../scripts/seed";
 
 // unstable_cache Next istek bağlamı ister; testte işlev olduğu gibi çalışır
 vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag: () => {} }));
@@ -13,6 +13,7 @@ vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag:
 let s: DoktorSayfa;
 beforeAll(async () => {
   await seedSite("jehat", "../jehat-kizilkan/index.html");
+  await seedDetay("jehat", ["jehat-vucut", "jehat-yuz-rekonstruktif", "jehat-meme-medikal"].map((f) => `../scripts/hizmetler/${f}.json`));
   s = await getDoktorSayfa("jehat");
 });
 
@@ -70,5 +71,18 @@ describe("Kabuk", () => {
     const html = renderToStaticMarkup(<Kabuk s={s} cta={null}><p /></Kabuk>);
     expect(html).not.toContain('id="cta"');
     expect(html).toContain('id="footer"');
+  });
+});
+
+describe("tedavi bağlantıları detaya göre", () => {
+  // burun-estetigi: menüde, ana sayfa kartında, footer'da ve öne çıkanlarda
+  const HEDEF = 'href="/tedaviler/burun-estetigi"';
+  test("detayı yayındaysa her yerde sayfaya, değilse iletişime", () => {
+    expect(renderToStaticMarkup(<DoktorAnaSayfa s={s} />).split(HEDEF).length - 1).toBeGreaterThanOrEqual(5); // menü, mobil menü, kart, footer, öne çıkan
+    const kapali = <T extends { slug: string }>(x: T) => (x.slug === "burun-estetigi" ? { ...x, detay: false } : x);
+    const k = { ...s, kategoriler: s.kategoriler.map((c) => ({ ...c, tedaviler: c.tedaviler.map(kapali), oneCikanlar: c.oneCikanlar.map(kapali) })) };
+    const html = renderToStaticMarkup(<DoktorAnaSayfa s={k} />);
+    expect(html).not.toContain(HEDEF);
+    expect(html).toContain('href="/tedaviler/liposuction"'); // diğerleri etkilenmez
   });
 });

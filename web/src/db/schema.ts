@@ -49,6 +49,8 @@ export type SiteAyar = {
 
 /** Tedavi detay sayfası alanları; hepsi isteğe bağlı (scripts/hizmetler/*.json ile aynı içerik). */
 export type TedaviDetay = {
+  baslik?: string; // sayfa başlığı (h1)
+  ozet?: string; // hero alt metni
   kisaca?: { etiket: string; deger: string }[];
   hakkinda?: string[];
   uygunluk?: { giris: string; liste: string[] };
