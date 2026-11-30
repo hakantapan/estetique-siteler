@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IKON, POLITIKA, bolum } from "@/components/doktor/yardimci";
+import { IKON, POLITIKA, bolum, tamAd } from "@/components/doktor/yardimci";
 import { doktorSitesi, getDoktorSayfa } from "@/data/doktor";
 import { GUNCELLEME, politikaMetni, type PolitikaTur } from "@/lib/politika";
 
@@ -7,21 +7,23 @@ import { GUNCELLEME, politikaMetni, type PolitikaTur } from "@/lib/politika";
 
 export async function politikaMetadata(tur: PolitikaTur): Promise<Metadata> {
   const site = await doktorSitesi();
-  const { ayar } = await getDoktorSayfa(site);
-  return { title: `${politikaMetni(tur, ayar, site).baslik} — ${ayar.ad}`, robots: { index: false, follow: true }, icons: { icon: IKON } };
+  const s = await getDoktorSayfa(site);
+  // eski policy-layout $name gibi tam ad ("Op. Dr. Jehat Kızılkan")
+  return { title: `${politikaMetni(tur, s.ayar, site).baslik} — ${tamAd(s)}`, robots: { index: false, follow: true }, icons: { icon: IKON } };
 }
 
 /** `?gomulu=1`: bilgi penceresindeki iframe; başlık ve alt bilgi çizilmez, metin içi bağlantılar da gömülü kalır. */
 export async function PolitikaSayfa({ tur, searchParams }: { tur: PolitikaTur; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const site = await doktorSitesi();
-  const [{ ayar }, { gomulu }] = await Promise.all([getDoktorSayfa(site), searchParams]);
+  const [s, { gomulu }] = await Promise.all([getDoktorSayfa(site), searchParams]);
+  const { ayar } = s;
   const g = gomulu === "1";
   const { baslik, govde } = politikaMetni(tur, ayar, site);
   return (
     <div className={g ? "policy gomulu" : "policy"}>
       {!g && (
         <header className="policy-head">
-          <a href={bolum("hero")}>{ayar.ad}</a>
+          <a href={bolum("hero")}>{tamAd(s)}</a>
           <a className="back" href={bolum("hero")}>← Ana sayfaya dön</a>
         </header>
       )}

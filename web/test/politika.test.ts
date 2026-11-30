@@ -6,16 +6,22 @@ import { Footer } from "@/components/doktor/Footer";
 import { Iletisim } from "@/components/doktor/Iletisim";
 import { getDoktorSayfa, type DoktorSayfa } from "@/data/doktor";
 import { politikaMetni } from "@/lib/politika";
+import { politikaMetadata } from "@/components/politika/PolitikaSayfa";
 import { seedSite } from "../scripts/seed";
 
 vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag: () => {} }));
+const baslik = vi.hoisted(() => ({ site: "jehat" }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-site": baslik.site }) }));
 
 let s: DoktorSayfa;
 let ayar: SiteAyar;
+let betul: SiteAyar;
 beforeAll(async () => {
   await seedSite("jehat", "../jehat-kizilkan/index.html");
+  await seedSite("betul", "../betul-kizilkan/index.html");
   s = await getDoktorSayfa("jehat");
   ayar = s.ayar;
+  betul = (await getDoktorSayfa("betul")).ayar;
 });
 
 describe("politikaMetni", () => {
@@ -51,6 +57,20 @@ describe("politikaMetni", () => {
       expect(g).toContain("&lt;script&gt;");
       expect(g).not.toContain("<script>");
     }
+  });
+
+  test("sayfa başlığı eski policy-layout gibi tam adla (iki site)", async () => {
+    baslik.site = "jehat";
+    expect((await politikaMetadata("kvkk")).title).toBe("KVKK Aydınlatma Metni — Op. Dr. Jehat Kızılkan");
+    baslik.site = "betul";
+    expect((await politikaMetadata("cerez-politikasi")).title).toBe("Çerez Politikası — Uzm. Dr. Betül Kızılkan");
+  });
+
+  test("kurum adına ek yapıştırılmaz (Betül KVKK)", () => {
+    const g = politikaMetni("kvkk", betul, "betul").govde;
+    expect(betul.kurum).toBe("Medicana Kadıköy Hastanesi");
+    expect(g).toContain("ilgili hastaneye (Medicana Kadıköy Hastanesi)");
+    expect(g).not.toMatch(/Medicana Kadıköy Hastanesi['’][a-zçğıöşü]/);
   });
 
   test("kurum boşsa hastane cümleleri çıkmaz", () => {

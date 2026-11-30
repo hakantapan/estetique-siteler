@@ -69,7 +69,7 @@ ${d.kurum ? `<p>${d.kurum} bünyesinde aldığınız muayene ve tedavi hizmetler
 
 <h2>5. Kişisel verilerin aktarılması</h2>
 <ul>
-  <li><strong>Yurt içi:</strong> Kanunen yetkili kamu kurum ve kuruluşlarına, hukuki yükümlülüklerin yerine getirilmesi amacıyla${d.kurum ? `; randevu talebiniz doğrultusunda ${d.kurum}'a, randevunuzun oluşturulması amacıyla` : ""}.</li>
+  <li><strong>Yurt içi:</strong> Kanunen yetkili kamu kurum ve kuruluşlarına, hukuki yükümlülüklerin yerine getirilmesi amacıyla${d.kurum ? `; randevu talebiniz doğrultusunda, randevunuzun oluşturulması amacıyla ilgili hastaneye (${d.kurum})` : ""}.</li>
   <li><strong>Barındırma:</strong> Site, Hostinger altyapısında barındırılmaktadır; sunucu kayıtları ve sitedeki formlarla iletilen bilgiler yurt dışında bulunan sunucularda saklanabilir.</li>
   <li><strong>Üçüncü taraf içerikler:</strong> Sayfalar görüntülenirken aşağıdaki sağlayıcılardan içerik yüklenir ve bu sırada IP adresiniz ile tarayıcı bilgileriniz ilgili sağlayıcıya iletilir: ${UCUNCU_TARAF}.</li>
   <li><strong>WhatsApp:</strong> WhatsApp üzerinden iletişim kurmayı seçmeniz hâlinde yazışmalarınız, yurt dışında yerleşik Meta Platforms altyapısı üzerinden iletilir.</li>
