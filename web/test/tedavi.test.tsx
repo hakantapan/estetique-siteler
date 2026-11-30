@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, test, vi } from "vitest";
 import { Digerleri } from "@/components/tedavi/Digerleri";
 import { Icerik } from "@/components/tedavi/Icerik";
 import { Kunye } from "@/components/tedavi/Kunye";
-import { TedaviHero, emBaslik } from "@/components/tedavi/TedaviHero";
+import { TedaviHero, emBaslik, sayfaBasligi } from "@/components/tedavi/TedaviHero";
 import { getDoktorSayfa, getTedaviDetay, type DoktorSayfa, type TedaviSayfa } from "@/data/doktor";
 import { db } from "@/db";
 import { tedavi } from "@/db/schema";
@@ -19,6 +19,7 @@ beforeAll(async () => {
   await seedSite("jehat", "../jehat-kizilkan/index.html");
   await seedDetay("jehat", ["jehat-vucut", "jehat-yuz-rekonstruktif", "jehat-meme-medikal"].map((f) => `../scripts/hizmetler/${f}.json`));
   await seedSite("betul", "../betul-kizilkan/index.html");
+  await seedDetay("betul", ["../scripts/hizmetler/betul-mezoterapi.json"]);
   s = await getDoktorSayfa("jehat");
   t = (await getTedaviDetay("jehat", "liposuction"))!;
 });
@@ -62,6 +63,13 @@ describe("sayfa çıktısı", () => {
     expect(renderToStaticMarkup(emBaslik("Liposuction (Yağ Aldırma)"))).toBe("Liposuction <em>(Yağ Aldırma)</em>");
     expect(renderToStaticMarkup(emBaslik("Akne ve Akne Sonrası Mezoterapi"))).toBe("Akne ve Akne Sonrası <em>Mezoterapi</em>");
     expect(renderToStaticMarkup(emBaslik("Botoks"))).toBe("Botoks");
+  });
+  test("başlık eski sayfadaki gibi tam adla (og:title ve MedicalWebPage.name de bu)", async () => {
+    expect(sayfaBasligi(s, t)).toBe("Liposuction (Yağ Aldırma) | Op. Dr. Jehat Kızılkan");
+    const b = (await getTedaviDetay("betul", "akne-mezoterapisi"))!;
+    expect(sayfaBasligi(await getDoktorSayfa("betul"), b)).toBe("Akne ve Akne Sonrası Mezoterapi | Uzm. Dr. Betül Kızılkan");
+    const { ld } = ldOku(renderToStaticMarkup(<TedaviHero s={s} t={t} />));
+    expect((ld["@graph"][0] as { name?: string }).name).toBe("Liposuction (Yağ Aldırma) | Op. Dr. Jehat Kızılkan");
   });
   test("JSON-LD: MedicalWebPage, BreadcrumbList, FAQPage", () => {
     const { ld } = ldOku(renderToStaticMarkup(<TedaviHero s={s} t={t} />));

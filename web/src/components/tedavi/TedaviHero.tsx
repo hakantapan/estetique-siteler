@@ -20,7 +20,7 @@ export function emBaslik(b: string) {
 
 export const baslik = (t: TedaviSayfa) => t.tedavi.detay.baslik ?? t.tedavi.ad;
 export const sayfaUrl = (s: DoktorSayfa, t: TedaviSayfa) => `https://${siteDomain(s.site)}/tedaviler/${t.tedavi.slug}`;
-export const sayfaBasligi = (s: DoktorSayfa, t: TedaviSayfa) => t.tedavi.seoBaslik ?? `${baslik(t)} | ${s.ayar.ad}`;
+export const sayfaBasligi = (s: DoktorSayfa, t: TedaviSayfa) => t.tedavi.seoBaslik ?? `${baslik(t)} | ${tamAd(s)}`;
 
 function JsonLd({ s, t }: TedaviProps) {
   const kok = `https://${siteDomain(s.site)}/`;
