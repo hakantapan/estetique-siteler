@@ -1,12 +1,13 @@
-// Kullanım: npx tsx scripts/create-admin.ts <eposta>
+// Kullanım (web/ içinden): npm run admin -- <eposta>
 // Parolayı ekrana yansıtmadan sorar; e-posta varsa parolasını günceller. Rol: yonetici, üç site.
+import { existsSync } from "node:fs";
 import { createInterface } from "node:readline";
 
-process.loadEnvFile(); // web/.env; @/db içe aktarılmadan önce
+if (existsSync(".env")) process.loadEnvFile(); // web/.env (yoksa ortamdaki değişkenler); @/db içe aktarılmadan önce
 
 const eposta = process.argv[2]?.trim().toLowerCase(); // utf8mb4_turkish_ci 'I' ile 'i'yi ayırır
 if (!eposta || !eposta.includes("@")) {
-  console.error("Kullanım: npx tsx scripts/create-admin.ts <eposta>");
+  console.error("Kullanım: npm run admin -- <eposta>");
   process.exit(1);
 }
 

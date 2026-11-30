@@ -2,11 +2,12 @@
 /* eslint-disable @next/next/no-img-element -- panel önizlemesi: dosyalar zaten WebP ve ≤ 2000 px, next/image optimizasyonu gereksiz */
 
 import { useRef, useState, useTransition, type TransitionStartFunction } from "react";
-import { medyaListe, medyaYukle, type MedyaOge } from "@/app/panel/(korumali)/[site]/medya/actions";
+import { medyaListe, type MedyaOge } from "@/app/panel/(korumali)/[site]/medya/actions";
+import type { MedyaSonuc } from "@/lib/medya";
 
 const MAKS = 8 * 1024 * 1024; // lib/medya.ts MEDYA_MAKS_BAYT (sunucu yine denetler)
 
-/** Medya sayfası da kullanır. Büyük dosya sunucuya gönderilmeden reddedilir (action gövde sınırına takılıp hata sayfası çıkmasın). */
+/** Medya sayfası da kullanır. Dosya /api/panel/medya route'una gider (Server Action'ın 1 MB gövde sınırına takılmasın). Büyük dosya hiç gönderilmeden reddedilir. */
 export function yukle(site: string, dosya: File, setHata: (h: string) => void, basla: TransitionStartFunction, bitti: (url: string) => void) {
   setHata("");
   if (dosya.size > MAKS) return setHata("Dosya en fazla 8 MB olabilir.");
@@ -14,7 +15,8 @@ export function yukle(site: string, dosya: File, setHata: (h: string) => void, b
   f.set("dosya", dosya);
   basla(async () => {
     try {
-      const r = await medyaYukle(site, f);
+      const res = await fetch(`/api/panel/medya?site=${encodeURIComponent(site)}`, { method: "POST", body: f });
+      const r: MedyaSonuc = await res.json(); // 401/404/413 da { ok:false, hata } döner
       if (r.ok) bitti(r.medya.url);
       else setHata(r.hata);
     } catch {

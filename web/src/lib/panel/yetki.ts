@@ -11,13 +11,16 @@ const panelSitesiMi = (v: string): v is PanelSite => (PANEL_SITELERI as readonly
 export const izinliSiteler = (k: OturumKullanici): PanelSite[] =>
   PANEL_SITELERI.filter((s) => k.rol === "yonetici" || k.siteler.includes(s));
 
+/** Site panel sitesi mi ve kullanıcı o siteye girebilir mi. requireSite ve JSON yanıtlı route'lar aynı kuralı kullanır. */
+export const siteIzinli = (k: OturumKullanici, site: string): site is PanelSite => panelSitesiMi(site) && izinliSiteler(k).includes(site);
+
 /**
  * Her /panel/<site>/… sayfası ve her panel Server Action'ı ilk satırda çağırır.
  * Oturum yoksa /panel/giris'e yönlendirir; site panel sitesi değilse ya da kullanıcı o siteye atanmamışsa 404.
  */
 export async function requireSite(site: string): Promise<{ kullanici: OturumKullanici; site: PanelSite }> {
   const kullanici = await requireUser();
-  if (!panelSitesiMi(site) || !izinliSiteler(kullanici).includes(site)) notFound();
+  if (!siteIzinli(kullanici, site)) notFound();
   return { kullanici, site };
 }
 

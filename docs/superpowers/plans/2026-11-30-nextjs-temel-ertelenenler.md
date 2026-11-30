@@ -41,26 +41,26 @@ Plan 1'in (`2026-11-30-nextjs-temel.md`) görev incelemeleri ve son bütün ince
 ## Plan 5 (Blog, GitHub, Hostinger yayını)
 - **Yayın engeli:** `UPLOAD_DIR` dağıtım klasörünün dışında kalıcı bir yol olmalı (her yayında silinmemeli) ve yedeklemeye dahil edilmeli.
 - **Yayın engeli:** `SMTP_FROM` zorunlu (ne `SMTP_FROM` ne `SMTP_USER` varsa bildirim gönderilmez); SMTP bilgileri (`SMTP_HOST/PORT/USER/PASS`) Hostinger e-posta hesabından alınıp ortama girilmeli.
-- **Yayın engeli:** Server Action gövde sınırı medya yüklemesi için bütün uygulamada 8 MB'a çıkarıldı (giriş dahil her action'ı kapsar). Seçenek: yüklemeyi bir route handler'a taşıyıp genel sınırı 1 MB'a geri almak.
+- ~~Server Action gövde sınırı 8 MB~~ — Plan 5 Task 3'te yapıldı: yükleme `POST /api/panel/medya` route'unda (8 MB + 64 KB `Content-Length` sınırı, aşımda 413), `bodySizeLimit` kaldırıldı.
 - **Yayın engeli:** `jsonKolon` (MariaDB'nin JSON'u string döndürmesi) gerçek Hostinger MariaDB'sinde doğrulanmalı.
-- `next build` `DATABASE_URL` olmadan başarısız (`src/db/index.ts` import anında hata veriyor): bağlantıyı tembel aç ya da derleme ortamına değişkeni ver.
+- ~~`next build` `DATABASE_URL` olmadan başarısız~~ — Plan 5 Task 3'te yapıldı: havuz ilk sorguda kurulur, eksikse sorgu "DATABASE_URL tanımlı değil" nedeniyle reddedilir.
 - Üretim veritabanı `utf8mb4_turkish_ci` ile oluşturulmalı; `0000` göçü asla düzenlenmemeli, yeni göç eklenmeli.
 - Hız sınırı `x-forwarded-for` ilk girdisine bağlı: Hostinger proxy'sinin başlığı ezip ezmediği doğrulanmalı; giriş kilidine IP bazlı sınır Plan 4 son incelemede eklendi (15 dk'da 20 deneme, `lib/sinir.ts`); sayaçlar süreç başına.
-- Eski oturum ve `giris_deneme` kayıtları için temizlik işi.
+- ~~Eski oturum ve `giris_deneme` kayıtları için temizlik işi~~ — Plan 5 Task 3'te yapıldı: `POST /api/temizlik` (Bearer `TEMIZLIK_ANAHTARI`); Hostinger cron'una bağlanması Task 5'te.
 - ~~scrypt parametreleri hash'e yazılmalı~~ — Plan 4'te yapıldı (`scrypt$N$r$p$<tuz>$<özet>`, N=131072; eski biçim doğrulanmaya devam eder).
-- Tohum betiği üretimde `--force` olmadan çalışmamalı (panel düzenlemelerini siler).
+- ~~Tohum betiği üretimde `--force` olmadan çalışmamalı~~ — Plan 5 Task 3'te yapıldı (`NODE_ENV=production` iken `--force` yoksa 1 ile çıkar).
 - Dev veritabanındaki test kullanıcısı `admin@ornek.test` üretim verisine taşınmamalı.
-- `web/README.md` ve `db:migrate`/`seed` npm komutları; kökteki `package-lock.json` yüzünden `turbopack.root`/`outputFileTracingRoot`.
+- ~~`web/README.md` ve `db:migrate`/`seed` npm komutları; `turbopack.root`/`outputFileTracingRoot`~~ — Plan 5 Task 3'te yapıldı (`db:migrate`, `seed`, `admin`, `start` komutları; README; kök ayarları).
 - Sondaki noktalı alan adı, `x-forwarded-host` davranışı.
 - HTTP→HTTPS yönlendirmesi Next'te yok (eski `.htaccess`'te vardı; Gizlilik metni vaat ediyor); Hostinger'da doğrulanmalı.
-- DB kapalı ve önbellek soğukken doktor `/bakim` sayfası 500 veriyor; sade yedek metin gösterilmeli.
+- ~~DB kapalı ve önbellek soğukken doktor `/bakim` sayfası 500 veriyor~~ — Plan 5 Task 3'te yapıldı (sade "Sitemiz kısa bir bakımda" metni).
 - Form olmayan sayfalarda (tedavi detay, Hakkımda) intl-tel-input CSS'i boşuna yükleniyor.
-- Üretim başlıkları (CSP vb.) `next start` yanıtında elle kontrol edilmeli.
+- ~~Üretim başlıkları (CSP vb.) `next start` yanıtında elle kontrol edilmeli~~ — Plan 5 Task 3'te yapıldı (CSP, HSTS, X-Frame-Options görüldü); canlı alan adında Task 5'te yeniden bakılır.
 
 ### Plan 4'ten devredilen bilinçli ertelemeler
 - Blog modülü (spec menüsünde var; panel menüsüne Plan 5'te eklenir).
 - Zengin metin editörü yok: SSS cevabı ve `bio` düz metin alanında elle `<strong>`/`<em>`/`<a>` yazılır (kayıtta `sanitize-html` ile temizlenir). SSS cevabında satır sonu (`<br>`/`<p>`) izinli değil.
-- Zamanlanmış saklama işi yok: eski form talepleri yalnız yeni talep gelince ve panelde talep listesi açılınca silinir (`eskiTalepleriSil`). Hostinger cron'u ya da zamanlanmış iş eklenmeli; eski `oturum` ve `giris_deneme` kayıtları için temizlik de aynı işe.
+- ~~Zamanlanmış saklama işi yok~~ — Plan 5 Task 3'te `POST /api/temizlik` ucu eklendi (talep saklama, `oturum`, `giris_deneme`); Hostinger cron'una bağlanması Task 5 Step 6.
 - ~~Talep bildirimi istek içinde~~ — son incelemede `after()`'a taşındı, SMTP zaman aşımları 10 sn.
 - Bakım modu: kayıt aynı süreçte önbelleği boşaltır; başka süreçlerde (site başına ayrı yükleme) en geç 30 sn gecikir.
 - Tedavi JSON-LD `description` hâlâ `kisaAciklama`'dan; `seoAciklama` doluysa onu kullanmalı.

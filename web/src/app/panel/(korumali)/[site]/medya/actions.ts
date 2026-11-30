@@ -3,23 +3,13 @@
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { medya } from "@/db/schema";
-import { medyaKaydet, medyaSil, medyaUrl, type MedyaSonuc } from "@/lib/medya";
+import { medyaSil, medyaUrl } from "@/lib/medya";
 import { dbHatasi } from "@/lib/panel/dbHata";
 import { yenile } from "@/lib/panel/yenile";
 import { requireSite } from "@/lib/panel/yetki";
 
 export type MedyaOge = { id: number; url: string; ad: string; alt: string | null; genislik: number | null; yukseklik: number | null };
 type Sonuc = { ok: true } | { ok: false; hata: string };
-
-/** Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */
-export async function medyaYukle(siteAdi: string, form: FormData): Promise<MedyaSonuc> {
-  const { site } = await requireSite(siteAdi);
-  const dosya = form.get("dosya");
-  if (!(dosya instanceof File)) return { ok: false, hata: "Bir dosya seçin." };
-  const r = await medyaKaydet(site, dosya);
-  if (r.ok) yenile(site);
-  return r;
-}
 
 export async function medyaListe(siteAdi: string): Promise<MedyaOge[]> {
   const { site } = await requireSite(siteAdi);

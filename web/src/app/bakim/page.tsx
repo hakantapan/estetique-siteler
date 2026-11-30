@@ -2,19 +2,40 @@
 import type { Metadata } from "next";
 import { getDoktorSayfa } from "@/data/doktor";
 import { telHref } from "@/components/doktor/yardimci";
-import { getSiteKey } from "@/lib/site";
+import { getSiteKey, type SiteKey } from "@/lib/site";
 import "./bakim.css";
+
+/** Doktorun ayarı; DB kapalı ve önbellek soğukken null (bakım sayfası da 500 vermesin, sade metne düşsün). */
+const ayarOku = (site: Exclude<SiteKey, "scarlet">) =>
+  getDoktorSayfa(site).then(
+    (s) => s.ayar,
+    () => {
+      console.error("bakim: site ayarı okunamadı"); // hata nesnesi bilerek yazılmaz (bağlantı bilgisi sızmasın)
+      return null;
+    },
+  );
 
 // scripts/site-parts/bakim.html'in karşılığı; proxy bakımdaki sitenin isteklerini buraya 503 ile yazar.
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteKey();
-  const baslik = site === "scarlet" ? "Scarlet Klinik — Yeni sitemiz hazırlanıyor" : `${(await getDoktorSayfa(site)).ayar.ad} — Sitemiz kısa bir bakımda`;
+  const ad = site === "scarlet" ? null : (await ayarOku(site))?.ad;
+  const baslik = site === "scarlet" ? "Scarlet Klinik — Yeni sitemiz hazırlanıyor" : `${ad ? `${ad} — ` : ""}Sitemiz kısa bir bakımda`;
   return { title: baslik, robots: { index: false } };
 }
 
 export default async function Bakim() {
   const site = await getSiteKey();
-  const a = site === "scarlet" ? null : (await getDoktorSayfa(site)).ayar;
+  const a = site === "scarlet" ? null : await ayarOku(site);
+  if (site !== "scarlet" && !a) {
+    return (
+      <main>
+        <div className="wrap">
+          <h1>Sitemiz kısa bir bakımda.</h1>
+          <p>Lütfen birkaç dakika sonra yeniden deneyin.</p>
+        </div>
+      </main>
+    );
+  }
   return (
     <>
       <link rel="preconnect" href="https://fonts.googleapis.com" />

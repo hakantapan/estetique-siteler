@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import sharp from "sharp";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { medyaAltKaydet, medyaKaldir, medyaListe, medyaYukle } from "@/app/panel/(korumali)/[site]/medya/actions";
+import { medyaAltKaydet, medyaKaldir, medyaListe } from "@/app/panel/(korumali)/[site]/medya/actions";
 import { GET } from "@/app/uploads/[...yol]/route";
 import { db } from "@/db";
 import { kullanici, kullaniciSite, medya, siteAyar, tedavi, video } from "@/db/schema";
@@ -147,23 +147,19 @@ describe("GET /uploads", () => {
 });
 
 describe("medya action'ları", () => {
-  test("yetki: oturumsuz girişe yönlenir; atanmamış editör ve Scarlet 404; iz yok", async () => {
-    const f = new FormData();
-    f.set("dosya", await png(10, 10));
-    expect(await hata(() => medyaYukle("jehat", f))).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
+  test("yetki: oturumsuz girişe yönlenir; atanmamış editör 404; iz yok (yükleme ucu: uretim.test.ts)", async () => {
+    expect(await hata(() => medyaListe("jehat"))).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
     await girisYap("editor", ["betul"]);
-    expect(await hata(() => medyaYukle("jehat", f))).toBe(NOT_FOUND);
-    expect(await hata(() => medyaYukle("scarlet", f))).toBe(NOT_FOUND);
     expect(await hata(() => medyaListe("jehat"))).toBe(NOT_FOUND);
+    expect(await hata(() => medyaListe("scarlet"))).toBe(NOT_FOUND);
+    expect(await hata(() => medyaKaldir("jehat", 1))).toBe(NOT_FOUND);
     expect(await satirlar()).toEqual([]);
     expect(await dosyalar()).toEqual([]);
   });
 
-  test("yükle, listele, alt metin, sil", async () => {
+  test("listele, alt metin, sil", async () => {
     await girisYap("editor", ["jehat"]);
-    const f = new FormData();
-    f.set("dosya", await png(10, 10));
-    const r = await medyaYukle("jehat", f);
+    const r = await medyaKaydet("jehat", await png(10, 10));
     if (!r.ok) throw new Error(r.hata);
     expect(await medyaListe("jehat")).toEqual([expect.objectContaining({ id: r.medya.id, url: r.medya.url, alt: null })]);
     expect(await medyaAltKaydet("jehat", r.medya.id, "  Doktor portresi  ")).toEqual({ ok: true });
@@ -172,11 +168,6 @@ describe("medya action'ları", () => {
     expect(await medyaKaldir("jehat", r.medya.id)).toEqual({ ok: true });
     expect(await satirlar()).toEqual([]);
     expect(await dosyalar()).toEqual([]);
-  });
-
-  test("dosya alanı yoksa hata", async () => {
-    await girisYap("yonetici");
-    expect(await medyaYukle("jehat", new FormData())).toEqual({ ok: false, hata: "Bir dosya seçin." });
   });
 
   test("başka sitenin medyası silinemez, alt metni değişmez; kayıt ve dosya kalır", async () => {
