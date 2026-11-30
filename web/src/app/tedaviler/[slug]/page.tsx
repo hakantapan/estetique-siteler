@@ -12,8 +12,11 @@ import "@/styles/doktor.css";
 import "@/styles/tedavi.css";
 
 async function oku(params: PageProps<"/tedaviler/[slug]">["params"]) {
-  const site = await doktorSitesi();
-  const [s, t] = await Promise.all([getDoktorSayfa(site), getTedaviDetay(site, (await params).slug)]);
+  const [site, { slug }] = await Promise.all([doktorSitesi(), params]);
+  const s = await getDoktorSayfa(site);
+  // Rastgele slug önbellek kaydı açmasın, DB'nin harf duyarsız eşleşmesi /LIPOSUCTION'ı 200 yapmasın: yalnız listedeki tam slug'lar.
+  if (!s.kategoriler.some((k) => k.tedaviler.some((x) => x.slug === slug && x.detay))) notFound();
+  const t = await getTedaviDetay(site, slug);
   return t ? { s, t } : notFound();
 }
 

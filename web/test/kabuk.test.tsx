@@ -10,18 +10,23 @@ import { seedDetay, seedSite } from "../scripts/seed";
 // unstable_cache Next istek bağlamı ister; testte işlev olduğu gibi çalışır
 vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag: () => {} }));
 
-let s: DoktorSayfa;
+const SITELER = ["jehat", "betul"] as const;
+const S = {} as Record<(typeof SITELER)[number], DoktorSayfa>;
+let s: DoktorSayfa; // Jehat; burun-estetigi gibi Jehat'a özgü testler için
 beforeAll(async () => {
   await seedSite("jehat", "../jehat-kizilkan/index.html");
   await seedDetay("jehat", ["jehat-vucut", "jehat-yuz-rekonstruktif", "jehat-meme-medikal"].map((f) => `../scripts/hizmetler/${f}.json`));
-  s = await getDoktorSayfa("jehat");
+  await seedSite("betul", "../betul-kizilkan/index.html");
+  await seedDetay("betul", ["../scripts/hizmetler/betul-mezoterapi.json"]);
+  for (const site of SITELER) S[site] = await getDoktorSayfa(site);
+  s = S.jehat;
 });
 
 // Alt sayfalar da bu kabuğu kullanır: bağlantılar hangi sayfada olursa olsun çalışmalı
-const SAYFALAR = {
-  "kabuk (nav + footer)": () => renderToStaticMarkup(<Kabuk s={s}><Hero s={s} /></Kabuk>),
-  "ana sayfa (tüm bölümler)": () => renderToStaticMarkup(<DoktorAnaSayfa s={s} />),
-};
+const sayfalar = (site: (typeof SITELER)[number]) => ({
+  "kabuk (nav + footer)": () => renderToStaticMarkup(<Kabuk s={S[site]}><Hero s={S[site]} /></Kabuk>),
+  "ana sayfa (tüm bölümler)": () => renderToStaticMarkup(<DoktorAnaSayfa s={S[site]} />),
+});
 
 describe("bolum / POLITIKA", () => {
   test("bölüm bağlantıları mutlak; hero ana sayfanın kendisi", () => {
@@ -35,7 +40,7 @@ describe("bolum / POLITIKA", () => {
   });
 });
 
-describe.each(Object.entries(SAYFALAR))("%s", (_ad, ciz) => {
+describe.each(SITELER.flatMap((site) => Object.entries(sayfalar(site)).map(([ad, ciz]) => [site, ad, ciz] as const)))("%s: %s", (site, _ad, ciz) => {
   test("sayfa içi (#) bağlantı yok; bölüm ve politika bağlantıları mutlak", () => {
     const html = ciz();
     expect(html).not.toMatch(/<a [^>]*href="#/); // <use href="#cp1"> gibi SVG iç kimlikleri anchor değildir
@@ -46,7 +51,7 @@ describe.each(Object.entries(SAYFALAR))("%s", (_ad, ciz) => {
     expect(html).not.toMatch(/Şartlar|Sitemap/); // karşılığı olmayan ölü bağlantılar kalktı
   });
   test("footer uyarısı her sayfada", () => {
-    expect(ciz()).toContain(s.ayar.footerUyari);
+    expect(ciz()).toContain(S[site].ayar.footerUyari);
   });
 });
 

@@ -43,6 +43,22 @@ describe("getTedaviDetay", () => {
     expect(await getTedaviDetay("jehat", "yok")).toBeNull();
     expect(await getTedaviDetay("betul", "liposuction")).toBeNull();
   });
+  test("harf duyarsız eşleşen slug satırın kendi yazımıyla döner (utf8mb4_turkish_ci; canonical bozulmaz)", async () => {
+    for (const [istek, slug] of [["BOTOKS", "botoks"], ["LİPOSUCTİON", "liposuction"]]) {
+      const b = (await getTedaviDetay("jehat", istek))!;
+      expect(b.tedavi.slug).toBe(slug);
+      expect(b.kardesler.map((k) => k.slug)).not.toContain(slug); // kendisi kardeş listesinde değil
+    }
+  });
+  test("yayinda=false → null", async () => {
+    const kosul = and(eq(tedavi.site, "jehat"), eq(tedavi.slug, "liposuction"));
+    await db.update(tedavi).set({ yayinda: false }).where(kosul);
+    try {
+      expect(await getTedaviDetay("jehat", "liposuction")).toBeNull();
+    } finally {
+      await db.update(tedavi).set({ yayinda: true }).where(kosul);
+    }
+  });
   test("detayYayinda=false → null", async () => {
     const kosul = and(eq(tedavi.site, "jehat"), eq(tedavi.slug, "liposuction"));
     await db.update(tedavi).set({ detayYayinda: false }).where(kosul);

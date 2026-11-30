@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as cheerio from "cheerio";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { db } from "@/db";
 import { ozgecmis, siteAyar, sss, tedavi, tedaviKategori } from "@/db/schema";
@@ -136,6 +136,14 @@ describe("seedDetay", () => {
     await db.delete(tedavi).where(eq(tedavi.id, t.id));
   });
 
+  test("kaynak klasör yoksa (temiz checkout) public/ altındaki görsel yine kapak olur", async () => {
+    await seedSite("betul", "../betul-kizilkan/index.html"); // kapaklar sıfırlanır
+    expect((await db.select().from(tedavi).where(and(eq(tedavi.site, "betul"), isNotNull(tedavi.kapak)))).length).toBe(0);
+    const yok = path.join(gecici, "kaynak-yok"); // var olmayan klasör
+    expect(await seedDetay("betul", DOSYALAR.betul, yok)).toEqual({ detay: 15, kapak: 15 });
+    for (const x of await detaylar("betul")) expect(x.kapak).toBe(`/img/betul/tedavi/${x.slug}.webp`);
+  });
+
   test("veritabanında olmayan slug tohumu durdurur; hiçbir şey yazılmaz", async () => {
     await seedSite("jehat", "../jehat-kizilkan/index.html"); // detaylar sıfırlanır
     const dosya = jsonYaz("yok.json", [liposuction(), { ...liposuction(), slug: "veritabaninda-yok" }]);
@@ -143,12 +151,15 @@ describe("seedDetay", () => {
     expect(await detaylar("jehat")).toHaveLength(0);
   });
 
-  test("seedSite boş SSS, konu ve video listesiyle hata vermez", async () => {
+  test("seedSite boş SSS, konu, video listesi ve tedavisiz kategoriyle hata vermez", async () => {
     const $ = cheerio.load(readFileSync("../jehat-kizilkan/index.html", "utf8"));
     $("#sss .acc details, #konular .tcard, #instagram .vcard").remove();
+    $(".mm-panel .mm-col").last().find("ul a").remove(); // son kategori menüde boş
     const bos = path.join(gecici, "bos.html");
     writeFileSync(bos, $.html());
-    expect(await seedSite("jehat", bos)).toMatchObject({ sss: 0, konu: 0, video: 0 });
+    const sayim = await seedSite("jehat", bos);
+    expect(sayim).toMatchObject({ kategori: 5, sss: 0, konu: 0, video: 0 });
+    expect(sayim.tedavi).toBeLessThan(49);
   });
 });
 

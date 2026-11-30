@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeAll, describe, expect, test, vi } from "vitest";
+import { generateMetadata } from "@/app/hakkimda/page";
 import { Kabuk } from "@/components/doktor/Kabuk";
 import { Nav } from "@/components/doktor/Nav";
 import { CtaBand, PageHeader } from "@/components/hakkimda/PageHeader";
@@ -8,6 +9,7 @@ import { getHakkimda } from "@/data/doktor";
 import { seedHakkimda, seedSite } from "../scripts/seed";
 
 vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag: () => {} }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-site": "jehat" }) }));
 
 const html: Record<"jehat" | "betul", string> = { jehat: "", betul: "" };
 beforeAll(async () => {
@@ -67,5 +69,11 @@ describe("Hakkımda sayfası", () => {
       expect(h).toContain("Muayenenin yerini tutmaz. Reklam amaçlı kullanılamaz.");
     }
     expect(html.betul).toContain("Fotoğrafınızı paylaşın; Dr. Betül Kızılkan size uygun planı");
+  });
+
+  test("meta: description ve openGraph.description aynı kaynaktan", async () => {
+    const m = await generateMetadata();
+    expect(m.description).toBeTruthy();
+    expect(m.openGraph).toMatchObject({ type: "profile", title: m.title, description: m.description, url: "https://opdrjehatkizilkan.com/hakkimda" });
   });
 });

@@ -14,7 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const { baslik, aciklama } = s.hakkimda.seo;
   const title = baslik || `Hakkımda | ${s.ayar.ad}`;
   const url = `https://${siteDomain(s.site)}/hakkimda`;
-  return { title, description: aciklama || undefined, alternates: { canonical: url }, openGraph: { type: "profile", title, url }, icons: { icon: IKON } };
+  const description = aciklama || undefined;
+  return { title, description, alternates: { canonical: url }, openGraph: { type: "profile", title, description, url }, icons: { icon: IKON } };
 }
 
 export default async function Page() {

@@ -49,6 +49,14 @@ test("istemcinin x-site başlığı host'tan çözülen siteyle ezilir", async (
   expect(r.headers.get("x-middleware-request-x-site")).toBe("jehat");
 });
 
+test("bakım yazımında da yönlendirilen isteğe çözülen site yazılır, sahte x-site ezilir", async () => {
+  await bakim(true);
+  const r = await istek("/", { "x-site": "betul" });
+  expect(r.status).toBe(503);
+  expect(r.headers.get("x-middleware-rewrite")).toBe("http://jehat.localhost:3000/bakim");
+  expect(r.headers.get("x-middleware-request-x-site")).toBe("jehat");
+});
+
 test("Scarlet (site_ayar kaydı yok) bakımda", async () => {
   const r = await proxy(new NextRequest("http://scarlet.localhost:3000/", { headers: { host: "scarlet.localhost:3000" } }));
   expect(r.status).toBe(503);

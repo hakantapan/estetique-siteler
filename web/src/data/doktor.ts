@@ -150,13 +150,17 @@ async function tedaviOku(site: DoktorSite, slug: string): Promise<TedaviSayfa | 
   const kardesler = await db
     .select({ ad: t.tedavi.ad, slug: t.tedavi.slug, detay: t.tedavi.detayYayinda })
     .from(t.tedavi)
-    .where(and(eq(t.tedavi.kategoriId, x.kategoriId), eq(t.tedavi.yayinda, true), ne(t.tedavi.slug, slug)))
+    .where(and(eq(t.tedavi.kategoriId, x.kategoriId), eq(t.tedavi.yayinda, true), ne(t.tedavi.slug, x.slug)))
     .orderBy(asc(t.tedavi.sira), asc(t.tedavi.id));
-  const { ad, kapak, kisaAciklama, seoBaslik, seoAciklama, detay, kategori } = x;
-  return { tedavi: { ad, slug, kapak, kisaAciklama, seoBaslik, seoAciklama, detay: detay ?? {} }, kategori: { ad: kategori }, kardesler };
+  // slug satırdan: karşılaştırma büyük/küçük harfe duyarsız, canonical kayıttaki yazımla çıkmalı
+  const { ad, slug: kayitSlug, kapak, kisaAciklama, seoBaslik, seoAciklama, detay, kategori } = x;
+  return { tedavi: { ad, slug: kayitSlug, kapak, kisaAciklama, seoBaslik, seoAciklama, detay: detay ?? {} }, kategori: { ad: kategori }, kardesler };
 }
 
-/** Tedavi detay sayfası; tedavi yoksa, yayında değilse ya da detayı yayında değilse null. Ana sayfayla aynı etiket ve süre. */
+/**
+ * Tedavi detay sayfası; tedavi yoksa, yayında değilse ya da detayı yayında değilse null. Ana sayfayla aynı etiket ve süre.
+ * Her slug ayrı önbellek kaydı açar: rota, slug'ı getDoktorSayfa'daki listeyle doğruladıktan sonra çağırmalı.
+ */
 export async function getTedaviDetay(site: DoktorSite, slug: string): Promise<TedaviSayfa | null> {
   return unstable_cache(tedaviOku, ["tedavi-detay"], { tags: [`site:${site}`], revalidate: 60 })(site, slug);
 }

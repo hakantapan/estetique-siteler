@@ -188,9 +188,9 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
         .insert(s.tedaviKategori)
         .values({ site, ad: k.ad, aciklama: k.aciklama, renk: k.renk, cizim: k.cizim, genis: k.genis, sira: i })
         .$returningId();
-      await tx.insert(s.tedavi).values(k.tedaviler.map((t, j) => ({ site, kategoriId: id, ...t, sira: j })));
+      // values([]) hata verir; sayfada bölüm ve kategori boşsa tablo boş kalır
+      if (k.tedaviler.length) await tx.insert(s.tedavi).values(k.tedaviler.map((t, j) => ({ site, kategoriId: id, ...t, sira: j })));
     }
-    // values([]) hata verir; sayfada bölüm boşsa tablo boş kalır
     if (sssler.length) await tx.insert(s.sss).values(sssler.map((x, i) => ({ site, ...x, sira: i })));
     if (konular.length) await tx.insert(s.konu).values(konular.map((x, i) => ({ site, ...x, sira: i })));
     if (videolar.length) await tx.insert(s.video).values(videolar.map((x, i) => ({ site, ...x, sira: i })));
@@ -224,15 +224,19 @@ type HizmetJson = {
 
 /**
  * Tedavi detay içeriğini (scripts/hizmetler/*.json) slug ile eşleşen tedavilere yazar, detayı yayına alar
- * ve kaynak görseli varsa kapak olarak public/img/<site>/tedavi/'ye kopyalar. seedSite'tan sonra çağrılır
- * (seedSite tedavileri silip yeniden eklediği için detay da sıfırlanır). JSON'da olup veritabanında olmayan
- * slug hata verir; tek işlemdir, hata olursa hiçbir tedavi değişmez.
+ * ve kaynak görseli varsa kapak olarak public/img/<site>/tedavi/'ye kopyalar. Kaynak klasör yoksa (temiz
+ * checkout'ta eski sitenin img/tedavi'si izlenmiyor) public/ altında zaten duran görsel kapak olur.
+ * seedSite'tan sonra çağrılır (seedSite tedavileri silip yeniden eklediği için detay da sıfırlanır).
+ * JSON'da olup veritabanında olmayan slug hata verir; tek işlemdir, hata olursa hiçbir tedavi değişmez.
  */
-export async function seedDetay(site: DoktorSite, jsonDosyalari: string[]): Promise<{ detay: number; kapak: number }> {
+export async function seedDetay(
+  site: DoktorSite,
+  jsonDosyalari: string[],
+  kaynak = path.join(KOK, KLASOR[site], "img", "tedavi"), // testte değiştirilebilir
+): Promise<{ detay: number; kapak: number }> {
   const { db } = await import("@/db");
   const { tedavi } = await import("@/db/schema");
   const kayitlar = jsonDosyalari.flatMap((f) => JSON.parse(readFileSync(f, "utf8")) as HizmetJson[]);
-  const kaynak = path.join(KOK, KLASOR[site], "img", "tedavi");
   const hedef = path.join(__dirname, "..", "public", "img", site, "tedavi");
   let kapak = 0;
 
@@ -253,11 +257,9 @@ export async function seedDetay(site: DoktorSite, jsonDosyalari: string[]): Prom
         sss: k.sss.map(([soru, cevap]) => ({ soru, cevap })),
       };
       const dosya = `${k.slug}.webp`;
-      const gorsel = existsSync(path.join(kaynak, dosya));
-      if (gorsel) {
-        copyFileSync(path.join(kaynak, dosya), path.join(hedef, dosya));
-        kapak++;
-      }
+      if (existsSync(path.join(kaynak, dosya))) copyFileSync(path.join(kaynak, dosya), path.join(hedef, dosya));
+      const gorsel = existsSync(path.join(hedef, dosya));
+      if (gorsel) kapak++;
       await tx
         .update(tedavi)
         .set({ detay, detayYayinda: true, kisaAciklama: k.aciklama, ...(gorsel && { kapak: `/img/${site}/tedavi/${dosya}` }) })
