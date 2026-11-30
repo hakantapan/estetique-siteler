@@ -20,12 +20,20 @@ export function Hero({ s }: Props) {
             <a href={HAKKIMDA} className="btn btn--ghost">Hakkımda</a>
           </div>
         </div>
-        <figure className="hero-portrait">
-          <img src={s.ayar.portre} alt={tamAd(s)} fetchPriority="high" decoding="async" />
-          <figcaption><strong>{h.deneyim.deger}</strong><span>{h.deneyim.etiket}</span></figcaption>
-        </figure>
+        <Portre s={s} />
       </div>
     </section>
+  );
+}
+
+/** Hero portresi; görseli olmayan tedavi detay sayfası da bunu kullanır. */
+export function Portre({ s }: Props) {
+  const h = s.ayar.hero;
+  return (
+    <figure className="hero-portrait">
+      <img src={s.ayar.portre} alt={tamAd(s)} fetchPriority="high" decoding="async" />
+      <figcaption><strong>{h.deneyim.deger}</strong><span>{h.deneyim.etiket}</span></figcaption>
+    </figure>
   );
 }
 

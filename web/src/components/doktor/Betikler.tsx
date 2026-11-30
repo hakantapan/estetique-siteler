@@ -75,6 +75,21 @@ export function Betikler() {
       sokuler.push(() => io.disconnect());
     }
 
+    // Tedavi detayı "Bu sayfada": okunan bölümü işaretle
+    const toc = new Map([...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [a.hash.slice(1), a]));
+    if (toc.size && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (es) => es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          toc.forEach((a) => a.classList.remove("on"));
+          toc.get(e.target.id)?.classList.add("on");
+        }),
+        { rootMargin: "-25% 0px -65% 0px" },
+      );
+      document.querySelectorAll(".sd-sec").forEach((x) => io.observe(x));
+      sokuler.push(() => io.disconnect());
+    }
+
     // Kayan kart şeritleri: oklar ve ilerleme çizgisi
     document.querySelectorAll("[data-rail]").forEach((sec) => {
       const rail = sec.querySelector<HTMLElement>(".rail")!, bar = sec.querySelector<HTMLElement>(".rbar i")!;

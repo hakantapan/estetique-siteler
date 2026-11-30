@@ -10,6 +10,9 @@ const DOMAINS: Record<string, SiteKey> = {
   "dermatologbetulkizilkan.com": "betul",
 };
 
+/** Site anahtarının yayındaki alan adı (canonical ve JSON-LD adresleri). */
+export const siteDomain = (site: SiteKey): string => Object.keys(DOMAINS).find((d) => DOMAINS[d] === site)!;
+
 const isSiteKey = (v: string): v is SiteKey => (SITE_KEYS as readonly string[]).includes(v);
 
 /** Host başlığından (veya SITE ortam değişkeninden) site anahtarını bulur; bilinmiyorsa null. */

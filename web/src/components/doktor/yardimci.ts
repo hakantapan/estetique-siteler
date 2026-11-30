@@ -20,3 +20,7 @@ export const waHref = (wa: string) => (wa.replace(/\D/g, "") ? `https://wa.me/${
 export const iki = (n: number) => String(n).padStart(2, "0");
 const SAYI = ["Sıfır", "Bir", "İki", "Üç", "Dört", "Beş", "Altı", "Yedi", "Sekiz", "Dokuz", "On"];
 export const sayiYazi = (n: number) => SAYI[n] ?? String(n);
+
+/** Sekme simgesi (eski sayfaların <link rel="icon">). */
+export const IKON =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='6' fill='%2354575F'/%3E%3Crect x='6' y='6' width='10' height='10' rx='2' transform='rotate(45 11 11)' fill='%23A23446'/%3E%3C/svg%3E";
