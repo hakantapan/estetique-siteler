@@ -6,9 +6,14 @@ import { siteDomain } from "@/lib/site";
 
 export type TedaviProps = { s: DoktorSayfa; t: TedaviSayfa };
 
-// ponytail: panel güncelleme tarihi alanı (Plan 4) gelene kadar sabit
-export const GUNCELLEME = "30 Kasım 2026";
-const GUNCELLEME_ISO = "2026-11-30";
+const VARSAYILAN_GUNCELLEME = "2026-11-30"; // panelde tarih girilmemiş tedaviler
+const TARIH = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+/** Son güncelleme: panelde girilen `detay.guncelleme` (ISO), yoksa sabit tarih. metin: "30 Kasım 2026". */
+export function guncelleme(t: TedaviSayfa): { iso: string; metin: string } {
+  const iso = t.tedavi.detay.guncelleme || VARSAYILAN_GUNCELLEME;
+  return { iso, metin: TARIH.format(new Date(iso)) };
+}
 
 /** Site başlık dili: parantezli kısım ya da son kelime italik serif. */
 export function emBaslik(b: string) {
@@ -35,7 +40,7 @@ function JsonLd({ s, t }: TedaviProps) {
         url,
         description: t.tedavi.kisaAciklama ?? "",
         inLanguage: "tr",
-        lastReviewed: GUNCELLEME_ISO,
+        lastReviewed: guncelleme(t).iso,
         about: { "@type": "MedicalProcedure", name: baslik(t) },
         author: { "@type": "Physician", name: tamAd(s), url: kok },
       },
@@ -74,7 +79,7 @@ export function TedaviHero({ s, t }: TedaviProps) {
               <a href={bolum("iletisim")} className="btn btn--primary">{s.metin.talep} →</a>
               <a href={s.ayar.randevuUrl} target="_blank" rel="noopener" className="btn btn--ghost">Randevu al</a>
             </div>
-            <p className="sh-meta">Son güncelleme: {GUNCELLEME} · {tamAd(s)}</p>
+            <p className="sh-meta">Son güncelleme: {guncelleme(t).metin} · {tamAd(s)}</p>
           </div>
           {t.tedavi.kapak ? (
             <figure className="sh-img"><img src={t.tedavi.kapak} alt={t.tedavi.ad} fetchPriority="high" decoding="async" /><figcaption>{t.kategori.ad}</figcaption></figure>

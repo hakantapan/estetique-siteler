@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- eski sayfanın <img> işaretlemesi birebir korunur */
 import { Acilir } from "@/components/doktor/ikonlar";
 import { bolum, iki, tamAd, telHref } from "@/components/doktor/yardimci";
-import { GUNCELLEME, type TedaviProps } from "./TedaviHero";
+import { guncelleme, type TedaviProps } from "./TedaviHero";
 
 const P = ({ x }: { x?: string[] }) => x?.map((p, i) => <p key={i}>{p}</p>);
 
@@ -51,7 +51,7 @@ export function Icerik({ s, t }: TedaviProps) {
             <section key={b.id} className={"kart" in b ? "sd-sec sd-card" : "sd-sec"} id={b.id}><h2>{b.h}</h2>{b.ic}</section>
           ))}
           <p className="note">Bu sayfadaki süreler ve bilgiler genel bilgilendirme amaçlıdır; kişiden kişiye değişebilir. Size uygun tedavi muayene sonrası belirlenir.</p>
-          <div className="author"><img src={a.foto} alt="" loading="lazy" decoding="async" /><div><small>Bu içerik hakkında</small><b>{ad}</b><span>{a.unvan} · Son güncelleme: {GUNCELLEME}</span></div></div>
+          <div className="author"><img src={a.foto} alt="" loading="lazy" decoding="async" /><div><small>Bu içerik hakkında</small><b>{ad}</b><span>{a.unvan} · Son güncelleme: {guncelleme(t).metin}</span></div></div>
         </article>
       </div>
     </div>

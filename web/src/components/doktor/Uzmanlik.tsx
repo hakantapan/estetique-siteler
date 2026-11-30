@@ -21,7 +21,7 @@ export function Uzmanlik({ s }: Props) {
           const yatay = k.genis && !buyuk;
           const sinif = yatay ? "art--wide" : buyuk && k.cizim === "vucut" ? "art--vucut" : "art--sm";
           const kalan = k.tedaviler.length - k.oneCikanlar.length;
-          const birim = metin.birim.kategori?.[k.ad] ?? metin.birim.varsayilan;
+          const birim = k.birim ?? metin.birim.varsayilan;
           return (
             <article className={`svc ${RENK[k.renk]}${buyuk ? " svc--big" : ""}${yatay ? " svc--wide" : ""}`} key={k.ad}>
               <KartCizimi ad={k.cizim} no={i + 1} sinif={sinif} yakin={!buyuk} />

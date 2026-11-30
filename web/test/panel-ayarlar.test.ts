@@ -107,7 +107,7 @@ describe("ayarKaydet", () => {
     expect(await oku("jehat")).toEqual(jehat);
     expect(await oku("betul")).toEqual(betul);
     expect(jehat.metin?.slogan).toEqual(["Doğal sonucun ", "cerrahi", " mimarisi."]);
-    expect(jehat.metin?.birim.kategori).toEqual({ "Medikal Estetik": "uygulama" }); // formda yok, korunur
+    expect(jehat.metin?.birim).toEqual({ varsayilan: "tedavi" }); // kategori birimi tedavi_kategori.birim'de
   });
 
   test("geçerli kayıt site_ayar'ı günceller, siteyi tazeler; editör kendi sitesini kaydeder", async () => {

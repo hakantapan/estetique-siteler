@@ -37,6 +37,9 @@ const YENI_KVKK =
 
 const RENK = { "svc--dark": "koyu", "svc--accent": "bordo", "svc--light": "acik" } as const;
 
+// Kart sayacında varsayılandan (metin.birim.varsayilan) farklı birim kullanan kategoriler (eski sayfadaki "08 uygulama")
+const BIRIM: Partial<Record<DoktorSite, Record<string, string>>> = { jehat: { "Medikal Estetik": "uygulama" } };
+
 /** Kart çizimleri sayfaya gömülü; ilk yolun başlangıcı img/cizim/<ad>.svg ile eşlenir (Betül'ün vücut kartı aynı çizimi kırpar). */
 function cizimAdlari(): Map<string, string> {
   const dir = path.join(KOK, "img", "cizim");
@@ -81,6 +84,7 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
         renk: RENK[sinif],
         cizim: (yol && cizimler.get(yol)) ?? null,
         genis: kart.hasClass("svc--big") || kart.hasClass("svc--wide"),
+        birim: BIRIM[site]?.[ad] ?? null,
         tedaviler: $(col)
           .find("ul a")
           .toArray()
@@ -188,7 +192,7 @@ export async function seedSite(site: DoktorSite, htmlPath: string): Promise<Seed
     for (const [i, k] of kategoriler.entries()) {
       const [{ id }] = await tx
         .insert(s.tedaviKategori)
-        .values({ site, ad: k.ad, aciklama: k.aciklama, renk: k.renk, cizim: k.cizim, genis: k.genis, sira: i })
+        .values({ site, ad: k.ad, aciklama: k.aciklama, renk: k.renk, cizim: k.cizim, genis: k.genis, birim: k.birim, sira: i })
         .$returningId();
       // values([]) hata verir; sayfada bölüm ve kategori boşsa tablo boş kalır
       if (k.tedaviler.length) await tx.insert(s.tedavi).values(k.tedaviler.map((t, j) => ({ site, kategoriId: id, ...t, sira: j })));

@@ -1,9 +1,8 @@
 "use server";
 
 import { eq } from "drizzle-orm";
-import { siteMetin } from "@/data/doktor";
 import { db } from "@/db";
-import { siteAyar, type SiteAyar, type SiteMetin } from "@/db/schema";
+import { siteAyar, type SiteAyar } from "@/db/schema";
 import { epostaGecerli, guvenliUrl } from "@/lib/panel/dogrula";
 import { yenile } from "@/lib/panel/yenile";
 import { requireSite } from "@/lib/panel/yetki";
@@ -15,9 +14,9 @@ const URL_HATA = "Geçerli bir bağlantı girin (https://…).";
 
 /**
  * Form alanlarını (adlar SiteAyar yolunu izler: "sosyal.tiktok", "oneCikan.0.hedef", "metin.slogan.1") SiteAyar'a çevirir.
- * Formda olmayan alanlar (metin.birim.kategori) mevcut kayıttan korunur. Hata anahtarı alan adıdır.
+ * Hata anahtarı alan adıdır.
  */
-function ayarCoz(form: FormData, mevcut: SiteAyar, metin0: SiteMetin): { veri: SiteAyar } | { hatalar: Record<string, string> } {
+function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatalar: Record<string, string> } {
   const hatalar: Record<string, string> = {};
   const ham = (k: string) => String(form.get(k) ?? "");
   const al = (k: string) => ham(k).trim();
@@ -93,7 +92,7 @@ function ayarCoz(form: FormData, mevcut: SiteAyar, metin0: SiteMetin): { veri: S
     metin: {
       menuOne: { baslik: al("metin.menuOne.baslik"), metin: al("metin.menuOne.metin") },
       hizmetAlt: al("metin.hizmetAlt"),
-      birim: { varsayilan: al("metin.birim.varsayilan"), ...(metin0.birim.kategori && { kategori: metin0.birim.kategori }) },
+      birim: { varsayilan: al("metin.birim.varsayilan") },
       hizmetSon: { vurgu: al("metin.hizmetSon.vurgu"), metin: al("metin.hizmetSon.metin"), buton: al("metin.hizmetSon.buton") },
       plan: al("metin.plan"),
       hakkimdaIkinci: {
@@ -114,7 +113,7 @@ export async function ayarKaydet(siteAdi: string, form: FormData): Promise<AyarS
   const { site } = await requireSite(siteAdi);
   const [kayit] = await db.select().from(siteAyar).where(eq(siteAyar.site, site));
   if (!kayit) return { ok: false, hatalar: { form: "Bu site için ayar kaydı yok (scripts/seed.ts çalıştırıldı mı?)." } };
-  const r = ayarCoz(form, kayit.veri, siteMetin(kayit.veri, site));
+  const r = ayarCoz(form, kayit.veri);
   if ("hatalar" in r) return { ok: false, hatalar: r.hatalar };
   await db.update(siteAyar).set({ veri: r.veri }).where(eq(siteAyar.site, site));
   yenile(site);

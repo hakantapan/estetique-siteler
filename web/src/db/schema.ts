@@ -21,7 +21,7 @@ import type { SiteKey } from "@/lib/site";
 export type SiteMetin = {
   menuOne: { baslik: string; metin: string }; // İşlemler menüsündeki öne çıkan kutu
   hizmetAlt: string; // {k} = başlık sayısı (yazıyla), {n} = tedavi sayısı
-  birim: { varsayilan: string; kategori?: Record<string, string> }; // kart sayacı: "16 tedavi" / "08 uygulama"
+  birim: { varsayilan: string }; // kart sayacı: "16 tedavi"; kategori bazında tedavi_kategori.birim
   hizmetSon: { vurgu: string; metin: string; buton: string };
   plan: string; // "size uygun ___ planı"
   hakkimdaIkinci: { href: string; metin: string; dis?: boolean };
@@ -72,6 +72,7 @@ export type TedaviDetay = {
   surec?: { baslik: string; metin: string }[];
   iyilesme?: string[];
   sss?: { soru: string; cevap: string }[];
+  guncelleme?: string; // ISO tarih (2026-11-30); yoksa sayfada sabit tarih
 };
 
 type OzgecmisKayit = { yil: string; baslik: string; guncel: boolean };
@@ -137,6 +138,7 @@ export const tedaviKategori = mysqlTable("tedavi_kategori", {
   renk: mysqlEnum(["koyu", "bordo", "acik"]).notNull(),
   cizim: varchar({ length: 40 }), // koddaki hazır çizimin anahtarı
   genis: boolean().notNull().default(false),
+  birim: varchar({ length: 40 }), // kart sayacı birimi ("08 uygulama"); boşsa metin.birim.varsayilan
   sira: sira(),
 });
 
@@ -161,7 +163,7 @@ export const tedavi = mysqlTable(
     detay: jsonKolon<TedaviDetay>(),
     detayYayinda: boolean().notNull().default(false),
   },
-  (t) => [uniqueIndex("tedavi_site_slug").on(t.site, t.slug)],
+  (t) => [uniqueIndex("tedavi_site_slug").on(t.site, t.slug), index("tedavi_site_sira").on(t.site, t.sira)],
 );
 
 export const sss = mysqlTable("sss", {
@@ -225,18 +227,22 @@ export const blogYazi = mysqlTable(
   (t) => [uniqueIndex("blog_yazi_site_slug").on(t.site, t.slug)],
 );
 
-export const formTalep = mysqlTable("form_talep", {
-  id: id(),
-  site: site(),
-  ad: varchar({ length: 160 }).notNull(),
-  telefon: varchar({ length: 40 }).notNull(),
-  eposta: varchar({ length: 255 }),
-  islem: varchar({ length: 200 }),
-  mesaj: text(),
-  kvkkOnay: boolean().notNull(),
-  okundu: boolean().notNull().default(false),
-  olusturma: timestamp().notNull().defaultNow(),
-});
+export const formTalep = mysqlTable(
+  "form_talep",
+  {
+    id: id(),
+    site: site(),
+    ad: varchar({ length: 160 }).notNull(),
+    telefon: varchar({ length: 40 }).notNull(),
+    eposta: varchar({ length: 255 }),
+    islem: varchar({ length: 200 }),
+    mesaj: text(),
+    kvkkOnay: boolean().notNull(),
+    okundu: boolean().notNull().default(false),
+    olusturma: timestamp().notNull().defaultNow(),
+  },
+  (t) => [index("form_talep_site_olusturma").on(t.site, t.olusturma)],
+);
 
 export const medya = mysqlTable("medya", {
   id: id(),
@@ -275,13 +281,17 @@ export const kullaniciSite = mysqlTable(
   (t) => [primaryKey({ columns: [t.kullaniciId, t.site] })],
 );
 
-export const oturum = mysqlTable("oturum", {
-  id: varchar({ length: 64 }).primaryKey(), // çerez değerinin sha256 özeti (hex)
-  kullaniciId: int()
-    .notNull()
-    .references(() => kullanici.id, { onDelete: "cascade" }),
-  bitis: timestamp().notNull(),
-});
+export const oturum = mysqlTable(
+  "oturum",
+  {
+    id: varchar({ length: 64 }).primaryKey(), // çerez değerinin sha256 özeti (hex)
+    kullaniciId: int()
+      .notNull()
+      .references(() => kullanici.id, { onDelete: "cascade" }),
+    bitis: timestamp().notNull(),
+  },
+  (t) => [index("oturum_bitis").on(t.bitis)],
+);
 
 export const girisDeneme = mysqlTable(
   "giris_deneme",

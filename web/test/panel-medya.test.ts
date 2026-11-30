@@ -1,13 +1,13 @@
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import sharp from "sharp";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { medyaAltKaydet, medyaKaldir, medyaListe, medyaYukle } from "@/app/panel/(korumali)/[site]/medya/actions";
 import { GET } from "@/app/uploads/[...yol]/route";
 import { db } from "@/db";
-import { kullanici, kullaniciSite, medya, siteAyar } from "@/db/schema";
+import { kullanici, kullaniciSite, medya, siteAyar, tedavi } from "@/db/schema";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 import { medyaKaydet, medyaSil, medyaUrl } from "@/lib/medya";
@@ -202,5 +202,20 @@ describe("medya action'ları", () => {
     } finally {
       await db.update(siteAyar).set({ veri: k.veri }).where(eq(siteAyar.site, "jehat"));
     }
+  });
+
+  test("tedavi kapağında kullanılan görsel silinemez; başka sitenin aynı adresli kapağı engellemez", async () => {
+    const r = await medyaKaydet("jehat", await png(10, 10));
+    if (!r.ok) throw new Error(r.hata);
+    const kosul = and(eq(tedavi.site, "jehat"), eq(tedavi.slug, "botoks"));
+    const [{ kapak }] = await db.select({ kapak: tedavi.kapak }).from(tedavi).where(kosul);
+    await db.update(tedavi).set({ kapak: r.medya.url }).where(kosul);
+    try {
+      expect(await medyaSil("jehat", r.medya.id)).toEqual({ ok: false, hata: 'Bu görsel "Botoks (Botulinum Toksin)" tedavisinin kapağında kullanılıyor; önce orada değiştirin.' });
+      expect(await satirlar()).toHaveLength(1);
+    } finally {
+      await db.update(tedavi).set({ kapak }).where(kosul);
+    }
+    expect(await medyaSil("jehat", r.medya.id)).toEqual({ ok: true });
   });
 });

@@ -15,6 +15,13 @@
       "when": 1795993689826,
       "tag": "0001_one_cikar_sira",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1796022965640,
+      "tag": "0002_panel",
+      "breakpoints": true
     }
   ]
 }

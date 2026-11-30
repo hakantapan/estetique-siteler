@@ -4,7 +4,7 @@ import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import sharp, { type Metadata, type OutputInfo } from "sharp";
 import { db } from "@/db";
-import { medya, siteAyar } from "@/db/schema";
+import { medya, siteAyar, tedavi } from "@/db/schema";
 import type { PanelSite } from "@/lib/panel/yetki";
 
 export const MEDYA_MAKS_BAYT = 8 * 1024 * 1024;
@@ -86,16 +86,18 @@ export async function medyaKaydet(site: PanelSite, dosya: File): Promise<MedyaSo
   }
 }
 
-/** Sitenin medyasını siler (başka sitenin kaydına dokunmaz). Site ayarlarında portre/foto olarak kullanılan görsel silinmez. */
+/** Sitenin medyasını siler (başka sitenin kaydına dokunmaz). Site ayarlarında portre/foto ya da tedavi kapağı olarak kullanılan görsel silinmez. */
 export async function medyaSil(site: PanelSite, id: number): Promise<{ ok: true } | { ok: false; hata: string }> {
   const [k] = await db.select().from(medya).where(and(eq(medya.id, id), eq(medya.site, site)));
   if (!k) return { ok: false, hata: "Görsel bulunamadı." };
   const url = medyaUrl(k.dosya);
   const [ayar] = await db.select({ veri: siteAyar.veri }).from(siteAyar).where(eq(siteAyar.site, site));
-  // ponytail: yalnız site ayarları denetlenir; tedavi kapakları vb. medya kullanmaya başlayınca buraya eklenmeli
+  // ponytail: site ayarları ve tedavi kapakları denetlenir; video kapağı vb. medya kullanmaya başlayınca buraya eklenmeli
   if (ayar && (ayar.veri.portre === url || ayar.veri.foto === url)) {
     return { ok: false, hata: "Bu görsel site ayarlarında kullanılıyor; önce orada değiştirin." };
   }
+  const [kapak] = await db.select({ ad: tedavi.ad }).from(tedavi).where(and(eq(tedavi.site, site), eq(tedavi.kapak, url))).limit(1);
+  if (kapak) return { ok: false, hata: `Bu görsel "${kapak.ad}" tedavisinin kapağında kullanılıyor; önce orada değiştirin.` };
   await db.delete(medya).where(and(eq(medya.id, id), eq(medya.site, site)));
   const tam = medyaDosyaYolu(k.dosya.split("/"));
   if (tam) await rm(tam, { force: true });
