@@ -75,6 +75,7 @@ export type TedaviDetay = {
   guncelleme?: string; // ISO tarih (2026-11-30); yoksa sayfada sabit tarih
 };
 
+// `yil` panelde "Yıl / not" etiketiyle girilir: "2018–2019", "Bugün", "Uzmanlık · 2023" gibi serbest metin
 type OzgecmisKayit = { yil: string; baslik: string; guncel: boolean };
 
 export type OzgecmisVeri = {
