@@ -11,7 +11,13 @@ const onbellek = new Map<SiteKey, { deger: boolean; zaman: number }>();
 export async function bakimdaMi(site: SiteKey): Promise<boolean> {
   const k = onbellek.get(site);
   if (k && Date.now() - k.zaman < SURE_MS) return k.deger;
-  const [r] = await db.select({ veri: siteAyar.veri }).from(siteAyar).where(eq(siteAyar.site, site));
+  let r;
+  try {
+    [r] = await db.select({ veri: siteAyar.veri }).from(siteAyar).where(eq(siteAyar.site, site));
+  } catch {
+    console.error("bakimdaMi: site_ayar okunamadı"); // hata nesnesi bilerek yazılmaz (bağlantı bilgisi sızmasın)
+    return k?.deger ?? true; // süresi geçmiş olsa da son bilinen değer, yoksa bakım; hata önbelleğe alınmaz
+  }
   const deger = r ? r.veri.bakim : true;
   onbellek.set(site, { deger, zaman: Date.now() });
   return deger;
