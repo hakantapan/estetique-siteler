@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { and, eq } from "drizzle-orm";
-import sharp, { type OutputInfo } from "sharp";
+import sharp, { type Metadata, type OutputInfo } from "sharp";
 import { db } from "@/db";
 import { medya, siteAyar } from "@/db/schema";
 import type { PanelSite } from "@/lib/panel/yetki";
@@ -10,6 +10,7 @@ import type { PanelSite } from "@/lib/panel/yetki";
 export const MEDYA_MAKS_BAYT = 8 * 1024 * 1024;
 const IZINLI = new Set(["jpeg", "png", "webp"]); // sharp meta verisindeki biçim adları
 const UZUN_KENAR = 2000;
+const MAKS_PIKSEL = 50_000_000; // sıkıştırma bombası: tek renkli 16383² PNG < 8 MB ama açılınca ~800 MB bellek
 
 export type MedyaSonuc = { ok: true; medya: { id: number; url: string } } | { ok: false; hata: string };
 
@@ -39,17 +40,18 @@ export async function medyaKaydet(site: PanelSite, dosya: File): Promise<MedyaSo
   if (dosya.size > MEDYA_MAKS_BAYT) return { ok: false, hata: "Dosya en fazla 8 MB olabilir." };
   const girdi = Buffer.from(await dosya.arrayBuffer());
 
-  let bicim: string | undefined;
+  let meta: Metadata;
   try {
-    bicim = (await sharp(girdi).metadata()).format;
+    meta = await sharp(girdi).metadata(); // yalnız başlık okunur (sınır burada verilirse aşım "görsel değil" diye düşer); piksel sınırı aşağıda
   } catch {
     return { ok: false, hata: "Dosya bir görsel değil." };
   }
-  if (!bicim || !IZINLI.has(bicim)) return { ok: false, hata: "Yalnız JPG, PNG ya da WebP yüklenebilir." };
+  if (!meta.format || !IZINLI.has(meta.format)) return { ok: false, hata: "Yalnız JPG, PNG ya da WebP yüklenebilir." };
+  if (!meta.width || !meta.height || meta.width * meta.height > MAKS_PIKSEL) return { ok: false, hata: "Görsel çok büyük (en fazla 50 megapiksel)." };
 
   let cikti: { data: Buffer; info: OutputInfo };
   try {
-    cikti = await sharp(girdi)
+    cikti = await sharp(girdi, { limitInputPixels: MAKS_PIKSEL })
       .rotate()
       .resize({ width: UZUN_KENAR, height: UZUN_KENAR, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 82 })

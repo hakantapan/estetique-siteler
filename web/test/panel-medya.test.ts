@@ -95,6 +95,14 @@ describe("medyaKaydet", () => {
     expect(await dosyalar()).toEqual([]);
   });
 
+  test("sıkıştırma bombası: küçük baytlı 8000×7000 (56 MP) PNG reddedilir; iz yok", async () => {
+    const dosya = await png(8000, 7000);
+    expect(dosya.size).toBeLessThan(1024 * 1024);
+    expect(await medyaKaydet("jehat", dosya)).toEqual({ ok: false, hata: "Görsel çok büyük (en fazla 50 megapiksel)." });
+    expect(await satirlar()).toEqual([]);
+    expect(await dosyalar()).toEqual([]);
+  });
+
   test("GIF (sharp okur ama izinli değil) reddedilir", async () => {
     const gif = await sharp({ create: { width: 4, height: 4, channels: 3, background: "#000" } }).gif().toBuffer();
     expect(await medyaKaydet("jehat", new File([gif], "a.webp", { type: "image/webp" }))).toEqual({ ok: false, hata: "Yalnız JPG, PNG ya da WebP yüklenebilir." });
