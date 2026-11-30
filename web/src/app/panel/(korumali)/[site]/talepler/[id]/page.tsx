@@ -14,6 +14,7 @@ export default async function TalepDetay({ params }: PageProps<"/panel/[site]/ta
   const id = /^\d+$/.test(p.id) ? Number(p.id) : 0;
   const [t] = await db.select().from(formTalep).where(and(eq(formTalep.id, id), eq(formTalep.site, site)));
   if (!t) notFound();
+  // açılınca okundu (GET yan etkisi; bağlantılar prefetch={false}, önyükleme okundu saymasın)
   if (!t.okundu) await db.update(formTalep).set({ okundu: true }).where(eq(formTalep.id, t.id));
   const yol = `/panel/${site}/talepler`;
   const satirlar: [string, React.ReactNode][] = [

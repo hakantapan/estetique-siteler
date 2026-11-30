@@ -30,7 +30,7 @@ export default async function Talepler({ params, searchParams }: PageProps<"/pan
           {liste.map((t) => (
             <li key={t.id}>
               <span className="panel-satir-ic">
-                {t.okundu ? <Link href={`${yol}/${t.id}`}>{t.ad}</Link> : <b><Link href={`${yol}/${t.id}`}>{t.ad}</Link> (yeni)</b>}
+                {t.okundu ? <Link href={`${yol}/${t.id}`} prefetch={false}>{t.ad}</Link> : <b><Link href={`${yol}/${t.id}`} prefetch={false}>{t.ad}</Link> (yeni)</b>}
                 <span>{t.telefon}</span>
                 {t.islem && <span>{t.islem}</span>}
                 <time dateTime={t.olusturma.toISOString()}>{tarih(t.olusturma)}</time>

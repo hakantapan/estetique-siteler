@@ -27,7 +27,7 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
         <ul className="panel-liste">
           {sonTalepler.map((r) => (
             <li key={r.id}>
-              <Link href={`/panel/${site}/talepler/${r.id}`}>{r.ad}</Link> <time dateTime={r.olusturma.toISOString()}>{tarih(r.olusturma)}</time>
+              <Link href={`/panel/${site}/talepler/${r.id}`} prefetch={false}>{r.ad}</Link> <time dateTime={r.olusturma.toISOString()}>{tarih(r.olusturma)}</time>
             </li>
           ))}
         </ul>
