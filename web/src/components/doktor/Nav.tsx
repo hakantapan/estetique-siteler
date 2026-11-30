@@ -1,18 +1,18 @@
 import { Asagi, Kapat, Menu, Ok } from "./ikonlar";
-import { HAKKIMDA, tedaviHref, type Props } from "./yardimci";
+import { HAKKIMDA, bolum, tedaviHref, type Props } from "./yardimci";
 
 export function Nav({ s }: Props) {
   return (
     <div className="nav">
       <div className="nav-inner">
-        <a className="logo" href="#hero"><span className="mark"></span>{s.ayar.ad}</a>
+        <a className="logo" href={bolum("hero")}><span className="mark"></span>{s.ayar.ad}</a>
         <div className="menu">
           <details className="mm">
             <summary>İşlemler <Asagi /></summary>
             <div className="mm-panel" style={{ "--n": s.kategoriler.length } as React.CSSProperties}>
               {s.kategoriler.map((k) => (
                 <div className="mm-col" key={k.ad}>
-                  <a className="mm-h" href="#hizmetler">{k.ad}<Ok /></a>
+                  <a className="mm-h" href={bolum("hizmetler")}>{k.ad}<Ok /></a>
                   <ul>
                     {k.tedaviler.map((t) => (
                       <li key={t.slug}><a href={tedaviHref(t.slug)}>{t.ad}</a></li>
@@ -20,12 +20,12 @@ export function Nav({ s }: Props) {
                   </ul>
                 </div>
               ))}
-              <a className="mm-feat" href="#iletisim"><small>Öne çıkan</small><b>{s.metin.menuOne.baslik}</b><span>{s.metin.menuOne.metin}</span><i><Ok /></i></a>
+              <a className="mm-feat" href={bolum("iletisim")}><small>Öne çıkan</small><b>{s.metin.menuOne.baslik}</b><span>{s.metin.menuOne.metin}</span><i><Ok /></i></a>
             </div>
           </details>
           <a href={HAKKIMDA}>Hakkımda</a>
-          <a href="#sss">SSS</a>
-          <a href="#iletisim">İletişim</a>
+          <a href={bolum("sss")}>SSS</a>
+          <a href={bolum("iletisim")}>İletişim</a>
         </div>
         <div className="nav-right">
           <a href={s.ayar.randevuUrl} target="_blank" rel="noopener" className="nav-cta">Randevu Al</a>
@@ -42,7 +42,7 @@ export function Nav({ s }: Props) {
 export function MobilMenu({ s }: Props) {
   return (
     <div className="mobile-menu" id="mobileMenu">
-      <a className="mobile-menu__brand" href="#hero" data-mobil-menu><span className="mark"></span>{s.ayar.ad}</a>
+      <a className="mobile-menu__brand" href={bolum("hero")} data-mobil-menu><span className="mark"></span>{s.ayar.ad}</a>
       <button className="mobile-menu__close" aria-label="Kapat" data-mobil-menu>
         <Kapat />
       </button>
@@ -57,8 +57,8 @@ export function MobilMenu({ s }: Props) {
           ])}
         </details>
         <a href={HAKKIMDA} data-mobil-menu>Hakkımda</a>
-        <a href="#sss" data-mobil-menu>SSS</a>
-        <a href="#iletisim" data-mobil-menu>İletişim</a>
+        <a href={bolum("sss")} data-mobil-menu>SSS</a>
+        <a href={bolum("iletisim")} data-mobil-menu>İletişim</a>
       </nav>
       <a href={s.ayar.randevuUrl} target="_blank" rel="noopener" className="mobile-menu__cta" data-mobil-menu>Randevu Al →</a>
     </div>

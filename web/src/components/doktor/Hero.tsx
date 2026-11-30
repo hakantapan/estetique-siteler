@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- eski sayfanın <img> işaretlemesi birebir korunur */
 import { Nav } from "./Nav";
-import { HAKKIMDA, tamAd, type Props } from "./yardimci";
+import { HAKKIMDA, bolum, mutlak, tamAd, type Props } from "./yardimci";
 
 export function Hero({ s }: Props) {
   const h = s.ayar.hero;
@@ -16,7 +16,7 @@ export function Hero({ s }: Props) {
           <h1>{h.baslik} <em>{h.vurgu}</em></h1>
           <p className="sub">{h.alt}</p>
           <div className="ctas">
-            <a href="#iletisim" className="btn btn--primary">Ücretsiz konsültasyon →</a>
+            <a href={bolum("iletisim")} className="btn btn--primary">Ücretsiz konsültasyon →</a>
             <a href={HAKKIMDA} className="btn btn--ghost">Hakkımda</a>
           </div>
         </div>
@@ -34,7 +34,7 @@ export function OneCikan({ s }: Props) {
     <section className="feat" aria-label="Öne çıkan tedaviler">
       <ul>
         {s.ayar.oneCikan.map((o) => (
-          <li key={o.no}><a href={o.hedef}><i>{o.no}</i><b>{o.baslik}</b><span>{o.alt}</span></a></li>
+          <li key={o.no}><a href={mutlak(o.hedef)}><i>{o.no}</i><b>{o.baslik}</b><span>{o.alt}</span></a></li>
         ))}
       </ul>
     </section>

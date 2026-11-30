@@ -1,5 +1,9 @@
-import { expect, test } from "vitest";
-import { resolveSite } from "@/lib/site";
+import { expect, test, vi } from "vitest";
+import { getSiteKey, resolveSite } from "@/lib/site";
+
+// getSiteKey x-site'ı next/headers'tan okur; testte proxy'nin yazdığı başlık taklit edilir
+const baslik = vi.hoisted(() => ({ site: null as string | null }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(baslik.site === null ? {} : { "x-site": baslik.site }) }));
 
 test("alan adından siteyi çözer", () => {
   expect(resolveSite("opdrjehatkizilkan.com")).toBe("jehat");
@@ -25,4 +29,13 @@ test("prototype anahtarları site sayılmaz", () => {
 test("SITE ortam değişkeni hostu geçersiz kılar; geçersiz değer null", () => {
   expect(resolveSite("example.com", "betul")).toBe("betul");
   expect(resolveSite("x", "yanlis")).toBeNull();
+});
+
+test("getSiteKey x-site başlığını okur; başlıksız ya da geçersizse 404 fırlatır", async () => {
+  baslik.site = "betul";
+  expect(await getSiteKey()).toBe("betul");
+  for (const x of [null, "evil", "constructor"]) {
+    baslik.site = x;
+    await expect(getSiteKey()).rejects.toMatchObject({ digest: "NEXT_HTTP_ERROR_FALLBACK;404" });
+  }
 });

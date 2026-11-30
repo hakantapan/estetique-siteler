@@ -1,6 +1,6 @@
 import { KartCizimi } from "./cizimler";
 import { Ok } from "./ikonlar";
-import { iki, sayiYazi, tedaviHref, type Props } from "./yardimci";
+import { bolum, iki, sayiYazi, tedaviHref, type Props } from "./yardimci";
 
 const RENK = { koyu: "svc--dark", bordo: "svc--accent", acik: "svc--light" } as const;
 
@@ -33,14 +33,14 @@ export function Uzmanlik({ s }: Props) {
                   <li key={t.slug}><a href={tedaviHref(t.slug)}><span>{t.ad}</span><Ok /></a></li>
                 ))}
                 {kalan > 0 && (
-                  <li className="more"><a href="#hizmetler" data-open-mm=""><span>+{kalan} işlem daha · tümünü gör</span><Ok /></a></li>
+                  <li className="more"><a href={bolum("hizmetler")} data-open-mm=""><span>+{kalan} işlem daha · tümünü gör</span><Ok /></a></li>
                 )}
               </ul>
             </article>
           );
         })}
       </div>
-      <div className="svc-foot"><p><strong>{metin.hizmetSon.vurgu}</strong> {metin.hizmetSon.metin}</p><a href="#iletisim" className="more-btn">{metin.hizmetSon.buton}</a></div>
+      <div className="svc-foot"><p><strong>{metin.hizmetSon.vurgu}</strong> {metin.hizmetSon.metin}</p><a href={bolum("iletisim")} className="more-btn">{metin.hizmetSon.buton}</a></div>
     </section>
   );
 }

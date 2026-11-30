@@ -24,7 +24,7 @@ const METIN: Record<DoktorSite, SiteMetin> = {
     birim: { varsayilan: "tedavi", kategori: { "Medikal Estetik": "uygulama" } },
     hizmetSon: { vurgu: "İlk konsültasyon ücretsiz.", metin: "Dr. Jehat Kızılkan fotoğraf ve analizle size uygun planı önerir.", buton: "Konsültasyon talep et →" },
     plan: "operasyon",
-    hakkimdaIkinci: { href: "#iletisim", metin: "Konsültasyon al" },
+    hakkimdaIkinci: { href: "/#iletisim", metin: "Konsültasyon al" },
     slogan: ["Doğal sonucun ", "cerrahi", " mimarisi."],
     footerEk: "Yüz, meme ve vücut estetiği.",
   },

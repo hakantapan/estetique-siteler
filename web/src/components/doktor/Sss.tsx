@@ -1,5 +1,5 @@
 import { Acilir, Telefon, WhatsApp } from "./ikonlar";
-import { telHref, waHref, type Props } from "./yardimci";
+import { bolum, telHref, waHref, type Props } from "./yardimci";
 
 export function Sss({ s }: Props) {
   const wa = waHref(s.ayar.whatsapp);
@@ -35,7 +35,7 @@ export function Cta({ s }: Props) {
         <h2>Doğal sonuca bir<br /><em>konsültasyon</em> kadar yakın.</h2>
         <p className="cta-lead">Fotoğrafınızı paylaşın; {a.ad} size uygun planı ve fiyat aralığını WhatsApp ya da telefonla iletsin — <strong>abartısız ve dürüst</strong> bir değerlendirmeyle.</p>
         <div className="cta-buttons">
-          <a href="#iletisim" className="cta-btn primary">Ücretsiz konsültasyon →</a>
+          <a href={bolum("iletisim")} className="cta-btn primary">Ücretsiz konsültasyon →</a>
           {wa && <a href={wa} className="cta-btn wa"><WhatsApp />WhatsApp</a>}
           <a href={telHref(a.telefon)} className="cta-btn ghost"><Telefon />{a.telefon}</a>
         </div>

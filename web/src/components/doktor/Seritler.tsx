@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- eski sayfanın <img> işaretlemesi birebir korunur */
 import { Instagram as InstagramIkon, Ok, Onceki, Sonraki, Tirnak } from "./ikonlar";
-import type { Props } from "./yardimci";
+import { bolum, type Props } from "./yardimci";
 
 // Kayan kart şeritleri; oklar ve ilerleme çizgisi Betikler'de ([data-rail]).
 function Oklar() {
@@ -42,11 +42,11 @@ export function Konular({ s }: Props) {
       <div className="rsec-in">
         <div className="rhead">
           <div><h2>Sık sorulan konular</h2><p>Muayenede en çok sorulan sorulardan bazıları.</p></div>
-          <a className="rlink" href="#sss">Tüm sorular<span className="go"><Ok /></span></a>
+          <a className="rlink" href={bolum("sss")}>Tüm sorular<span className="go"><Ok /></span></a>
         </div>
         <div className="rail">
           {s.konular.map((k) => (
-            <a className="tcard" href="#iletisim" key={k.soru}><Tirnak /><h3>{k.soru}</h3><p>{k.cevap}</p><span className="tfoot">Bilgi alın<i><Ok /></i></span></a>
+            <a className="tcard" href={bolum("iletisim")} key={k.soru}><Tirnak /><h3>{k.soru}</h3><p>{k.cevap}</p><span className="tfoot">Bilgi alın<i><Ok /></i></span></a>
           ))}
         </div>
         <Oklar />
