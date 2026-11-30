@@ -1,4 +1,5 @@
-import { sql } from "drizzle-orm";
+import { createHash } from "node:crypto";
+import { eq, sql } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { beforeEach, expect, test, vi } from "vitest";
 import { db } from "@/db";
@@ -7,12 +8,27 @@ import { login } from "@/lib/auth/login";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession, getSessionUser, requireUser } from "@/lib/auth/session";
 import { proxy } from "@/proxy";
+import { cikisYap } from "@/app/panel/giris/actions";
+import GirisSayfasi from "@/app/panel/giris/page";
 
 // getSessionUser çerezi next/headers'tan okur; testte sahte çerez deposu
-const cerez = vi.hoisted(() => ({ deger: undefined as string | undefined }));
+const cerez = vi.hoisted(() => ({ deger: undefined as string | undefined, silindi: false }));
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ get: () => (cerez.deger ? { value: cerez.deger } : undefined) }),
+  cookies: async () => ({
+    get: () => (cerez.deger ? { value: cerez.deger } : undefined),
+    delete: () => {
+      cerez.silindi = true;
+    },
+  }),
 }));
+const yonlendirme = async (f: () => Promise<unknown>) => {
+  try {
+    await f();
+  } catch (e) {
+    return (e as { digest?: string }).digest; // NEXT_REDIRECT;replace;/panel/giris;307;
+  }
+  return "yönlendirmedi";
+};
 
 let kullaniciId: number;
 
@@ -22,6 +38,7 @@ beforeEach(async () => {
   kullaniciId = r.id;
   await db.insert(kullaniciSite).values({ kullaniciId, site: "jehat" });
   cerez.deger = undefined;
+  cerez.silindi = false;
 });
 
 test("parola özeti doğrulanır, düz metni içermez", async () => {
@@ -92,4 +109,35 @@ test("proxy: çerezsiz /panel girişe yönlenir; giriş sayfası ve çerezli ist
   expect((await istek("/panel/giris")).headers.get("location")).toBeNull();
   expect((await istek("/panel", true)).headers.get("location")).toBeNull();
   expect((await istek("/panelx")).headers.get("location")).toBeNull();
+});
+
+test("oturum DB'de sha256(çerez) olarak saklanır; düz kimlikli eski oturum geçersiz", async () => {
+  const id = await createSession(kullaniciId);
+  const [o] = await db.select({ id: oturum.id }).from(oturum);
+  expect(o.id).not.toBe(id);
+  expect(o.id).toBe(createHash("sha256").update(id).digest("hex"));
+  expect(o.id).toHaveLength(64);
+
+  const duz = "a".repeat(64);
+  await db.insert(oturum).values({ id: duz, kullaniciId, bitis: new Date(Date.now() + 60_000) });
+  cerez.deger = duz;
+  expect(await getSessionUser()).toBeNull();
+});
+
+test("giriş yapmış kullanıcı /panel/giris'ten /panel'e yönlenir; oturumsuz sayfa açılır", async () => {
+  expect(await yonlendirme(() => GirisSayfasi())).toBe("yönlendirmedi");
+  cerez.deger = await createSession(kullaniciId);
+  expect(await yonlendirme(() => GirisSayfasi())).toMatch(/^NEXT_REDIRECT;.*;\/panel;/);
+});
+
+test("çıkış: oturumu siler; geçersiz oturumla da çerezi siler ve girişe yönlenir", async () => {
+  cerez.deger = await createSession(kullaniciId);
+  expect(await yonlendirme(() => cikisYap())).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
+  expect(cerez.silindi).toBe(true);
+  expect(await db.select().from(oturum).where(eq(oturum.kullaniciId, kullaniciId))).toEqual([]);
+
+  cerez.silindi = false;
+  cerez.deger = "gecersiz";
+  expect(await yonlendirme(() => cikisYap())).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
+  expect(cerez.silindi).toBe(true);
 });

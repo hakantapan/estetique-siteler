@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { login } from "@/lib/auth/login";
-import { destroySession, OTURUM_CEREZ, OTURUM_SURE_SN, requireUser } from "@/lib/auth/session";
+import { destroySession, OTURUM_CEREZ, OTURUM_SURE_SN } from "@/lib/auth/session";
 
 const HATA = {
   gecersiz: "E-posta ya da parola hatalı.",
@@ -23,8 +23,8 @@ export async function girisYap(_onceki: { hata: string }, form: FormData): Promi
   redirect("/panel");
 }
 
+// Bilerek oturum denetimi yok: süresi geçmiş/geçersiz oturumda da çerez silinsin
 export async function cikisYap() {
-  await requireUser(); // panel action kuralı: ilk iş oturum denetimi
   await destroySession();
   redirect("/panel/giris");
 }

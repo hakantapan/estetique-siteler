@@ -7,8 +7,9 @@ import { createSession } from "./session";
 const KILIT_DENEME = 5;
 const KILIT_DK = 15;
 
-// olmayan kullanıcıda da scrypt çalışsın; yanıt süresi hesabın varlığını ele vermesin
-let sahteOzet: Promise<string> | undefined;
+// olmayan kullanıcıda da scrypt çalışsın; yanıt süresi hesabın varlığını ele vermesin.
+// Modül yüklenirken üretilir: ilk istekte üretmek o isteği uzatır, zamanlama farkı doğardı.
+const sahteOzet = hashPassword("sahte");
 
 export async function login(
   eposta: string,
@@ -27,7 +28,7 @@ export async function login(
     .select({ id: kullanici.id, parolaHash: kullanici.parolaHash })
     .from(kullanici)
     .where(eq(kullanici.eposta, eposta));
-  const dogru = await verifyPassword(parola, k?.parolaHash ?? (await (sahteOzet ??= hashPassword("sahte"))));
+  const dogru = await verifyPassword(parola, k?.parolaHash ?? (await sahteOzet));
   if (!k || !dogru) {
     await db.insert(girisDeneme).values({ eposta });
     return { ok: false, hata: "gecersiz" };

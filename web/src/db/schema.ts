@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  customType,
   index,
   int,
-  json,
   mediumtext,
   mysqlEnum,
   mysqlTable,
@@ -92,6 +92,17 @@ export type HakkimdaSayfa = {
 
 // --- ortak sütunlar ---
 
+/**
+ * JSON kolonu; DDL drizzle'ın json() kolonuyla aynı. MySQL nesne döner, MariaDB'de JSON = LONGTEXT olduğundan string:
+ * string gelirse ayrıştırılır, nesne olduğu gibi kalır.
+ */
+export const jsonKolon = <T>() =>
+  customType<{ data: T; driverData: string }>({
+    dataType: () => "json",
+    toDriver: (v) => JSON.stringify(v),
+    fromDriver: (v) => (typeof v === "string" ? JSON.parse(v) : v),
+  })();
+
 const id = () => int().primaryKey().autoincrement();
 const site = () => varchar({ length: 16 }).$type<SiteKey>().notNull();
 const sira = () => int().notNull().default(0);
@@ -100,7 +111,7 @@ const sira = () => int().notNull().default(0);
 
 export const siteAyar = mysqlTable("site_ayar", {
   site: varchar({ length: 16 }).$type<SiteKey>().primaryKey(),
-  veri: json().$type<SiteAyar>().notNull(),
+  veri: jsonKolon<SiteAyar>().notNull(),
 });
 
 export const tedaviKategori = mysqlTable("tedavi_kategori", {
@@ -132,7 +143,7 @@ export const tedavi = mysqlTable(
     seoBaslik: varchar({ length: 200 }),
     seoAciklama: varchar({ length: 400 }),
     yayinda: boolean().notNull().default(true),
-    detay: json().$type<TedaviDetay>(),
+    detay: jsonKolon<TedaviDetay>(),
     detayYayinda: boolean().notNull().default(false),
   },
   (t) => [uniqueIndex("tedavi_site_slug").on(t.site, t.slug)],
@@ -165,7 +176,7 @@ export const video = mysqlTable("video", {
 
 export const ozgecmis = mysqlTable("ozgecmis", {
   site: varchar({ length: 16 }).$type<SiteKey>().primaryKey(),
-  veri: json().$type<OzgecmisVeri>().notNull(),
+  veri: jsonKolon<OzgecmisVeri>().notNull(),
 });
 
 export const blogKategori = mysqlTable(
@@ -250,7 +261,7 @@ export const kullaniciSite = mysqlTable(
 );
 
 export const oturum = mysqlTable("oturum", {
-  id: varchar({ length: 64 }).primaryKey(), // rastgele; çerez değeri
+  id: varchar({ length: 64 }).primaryKey(), // çerez değerinin sha256 özeti (hex)
   kullaniciId: int()
     .notNull()
     .references(() => kullanici.id, { onDelete: "cascade" }),
