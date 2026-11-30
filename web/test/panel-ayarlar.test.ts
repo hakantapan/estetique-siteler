@@ -9,6 +9,7 @@ import { getDoktorSayfa, siteMetin } from "@/data/doktor";
 import { db } from "@/db";
 import { kullanici, kullaniciSite, siteAyar, type SiteAyar } from "@/db/schema";
 import { hashPassword } from "@/lib/auth/password";
+import { bakimdaMi } from "@/lib/bakim";
 import { createSession } from "@/lib/auth/session";
 import { guvenliUrl } from "@/lib/panel/dogrula";
 import { seedSite } from "../scripts/seed";
@@ -234,6 +235,37 @@ describe("ayarKaydet", () => {
     f.delete("bakim");
     expect(await ayarKaydet("jehat", f)).toEqual({ ok: true });
     expect((await oku("jehat")).bakim).toBe(false);
+  });
+
+  test("ad, telefon, e-posta zorunlu; e-posta ve (doluysa) KVKK e-postası geçerli olmalı; kayıt değişmez", async () => {
+    await girisYap("yonetici");
+    const f = await formVerisi("jehat");
+    f.set("ad", " ");
+    f.set("telefon", "");
+    f.set("eposta", "");
+    f.set("kvkk.eposta", "kvkk@");
+    expect(await ayarKaydet("jehat", f)).toEqual({
+      ok: false,
+      hatalar: { ad: "Bu alan boş bırakılamaz.", telefon: "Bu alan boş bırakılamaz.", eposta: "Bu alan boş bırakılamaz.", "kvkk.eposta": "Geçerli bir e-posta girin." },
+    });
+    f.set("ad", "X");
+    f.set("telefon", "1");
+    f.set("eposta", "a@b");
+    f.set("kvkk.eposta", "");
+    expect(await ayarKaydet("jehat", f)).toEqual({ ok: false, hatalar: { eposta: "Geçerli bir e-posta girin." } });
+    expect(await oku("jehat")).toEqual(jehat);
+  });
+
+  test("bakım anahtarı kayıttan hemen sonra bu süreçte geçerli (önbellek boşalır)", async () => {
+    await girisYap("yonetici");
+    expect(await bakimdaMi("jehat")).toBe(false); // önbelleğe girer
+    const f = await formVerisi("jehat");
+    f.set("bakim", "on");
+    expect(await ayarKaydet("jehat", f)).toEqual({ ok: true });
+    expect(await bakimdaMi("jehat")).toBe(true);
+    f.delete("bakim");
+    expect(await ayarKaydet("jehat", f)).toEqual({ ok: true });
+    expect(await bakimdaMi("jehat")).toBe(false);
   });
 
   test("site, istemci alanından değil parametreden alınır: betul çağrısı jehat kaydını değiştirmez", async () => {

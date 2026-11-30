@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { MedyaSec } from "@/components/panel/MedyaSec";
 import type { KayitSonuc } from "../tedaviler/actions";
 import { videoKaydet } from "./actions";
@@ -11,7 +12,7 @@ type Props = { site: string; id: number | null; kayit: { url: string; baslik: st
 export function VideoFormu({ site, id, kayit: k }: Props) {
   const router = useRouter();
   const [durum, kaydet, bekliyor] = useActionState<KayitSonuc | null, FormData>(async (_, f) => {
-    const r = await videoKaydet(site, id, f);
+    const r = await videoKaydet(site, id, f).catch(kayitHatasi);
     if (r.ok && !id) router.replace(`/panel/${site}/instagram?duzenle=${r.id}`); // yeni kayıt: sonraki kayıtlar güncellesin
     else if (r.ok) router.refresh(); // listedeki başlık tazelensin
     return r;

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import type { KullaniciSonuc } from "./actions";
 
 const SITE_ADI = { jehat: "Jehat Kızılkan", betul: "Betül Kızılkan" } as const; // SiteSecici ile aynı
@@ -23,7 +24,7 @@ type Props = {
 export function KullaniciFormu({ gonder, eposta, parola, rolSite, dugme, tamam, temizle }: Props) {
   const router = useRouter();
   const [durum, kaydet, bekliyor] = useActionState<KullaniciSonuc | null, { f: FormData; form: HTMLFormElement }>(async (_, { f, form }) => {
-    const r = await gonder(f);
+    const r = await gonder(f).catch(kayitHatasi);
     if (r.ok) {
       if (temizle) form.reset();
       router.refresh();

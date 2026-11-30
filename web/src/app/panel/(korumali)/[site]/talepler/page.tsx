@@ -10,7 +10,7 @@ import { talepOkundu, talepSil } from "./actions";
 
 export default async function Talepler({ params, searchParams }: PageProps<"/panel/[site]/talepler">) {
   const { site } = await requireSite((await params).site);
-  await eskiTalepleriSil(site);
+  await eskiTalepleriSil(site).catch(() => console.error("eski talepler silinemedi")); // liste yine açılsın
   const okunmamis = (await searchParams).filtre === "okunmamis";
   // ponytail: sayfalama yok; saklama süresi listeyi sınırlar, yüzlerce talepte sayfalama eklenir
   const liste = await db.select().from(formTalep)

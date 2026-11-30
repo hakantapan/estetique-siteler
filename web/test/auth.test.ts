@@ -5,7 +5,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { db } from "@/db";
 import { girisDeneme, kullanici, kullaniciSite, oturum } from "@/db/schema";
 import { login } from "@/lib/auth/login";
-import { hashPassword, verifyPassword } from "@/lib/auth/password";
+import { hashPassword, sirayla, verifyPassword } from "@/lib/auth/password";
 import { createSession, getSessionUser, requireUser } from "@/lib/auth/session";
 import { proxy } from "@/proxy";
 import { cikisYap } from "@/app/panel/giris/actions";
@@ -59,20 +59,49 @@ test("eski biçimli scrypt$<tuz>$<özet> (Node varsayılanları N=16384, r=8, p=
 });
 
 test("giriş: e-posta kırpılır/küçültülür, 5 hatada kilit, olmayan kullanıcı aynı yanıt", async () => {
-  expect((await login("a@b.com", "yanlis")).ok).toBe(false);
-  expect((await login("A@B.com ", "Gizli-123")).ok).toBe(true);
-  for (let i = 0; i < 5; i++) await login("a@b.com", "yanlis");
-  expect(await login("a@b.com", "Gizli-123")).toEqual({ ok: false, hata: "kilitli" });
-  expect(await login("yok@b.com", "x")).toEqual({ ok: false, hata: "gecersiz" });
+  expect((await login("a@b.com", "yanlis", "10.1.0.1")).ok).toBe(false);
+  expect((await login("A@B.com ", "Gizli-123", "10.1.0.1")).ok).toBe(true);
+  for (let i = 0; i < 5; i++) await login("a@b.com", "yanlis", "10.1.0.1");
+  expect(await login("a@b.com", "Gizli-123", "10.1.0.1")).toEqual({ ok: false, hata: "kilitli" });
+  expect(await login("yok@b.com", "x", "10.1.0.1")).toEqual({ ok: false, hata: "gecersiz" });
 });
 
 test("başarılı giriş o e-postanın denemelerini siler; olmayan kullanıcı da deneme kaydı bırakır", async () => {
-  await login("a@b.com", "yanlis");
-  await login("yok@b.com", "x");
-  const r = await login("a@b.com", "Gizli-123");
+  await login("a@b.com", "yanlis", "10.1.0.1");
+  await login("yok@b.com", "x", "10.1.0.1");
+  const r = await login("a@b.com", "Gizli-123", "10.1.0.1");
   expect(r.ok).toBe(true);
   const kalan = await db.select({ eposta: girisDeneme.eposta }).from(girisDeneme);
   expect(kalan).toEqual([{ eposta: "yok@b.com" }]);
+});
+
+test("giriş: IP başına 15 dakikada 20 deneme; 21.si scrypt ve DB'ye gitmeden kilitli (rastgele e-postalar da sayılır)", async () => {
+  for (let i = 0; i < 20; i++) expect(await login(`rastgele${i}@b.com`, "x", "10.2.0.1")).toEqual({ ok: false, hata: "gecersiz" });
+  const once = Date.now();
+  expect(await login("a@b.com", "Gizli-123", "10.2.0.1")).toEqual({ ok: false, hata: "kilitli" });
+  expect(Date.now() - once).toBeLessThan(100);
+  expect(await db.select().from(girisDeneme)).toHaveLength(20);
+  expect((await login("a@b.com", "Gizli-123", "10.2.0.2")).ok).toBe(true); // başka IP etkilenmez
+}, 60_000);
+
+test("scrypt aynı anda en fazla 2 iş; kuyruktakiler sırayla çalışır, hata yeri boşaltır", async () => {
+  let calisan = 0, enCok = 0;
+  const bitir: (() => void)[] = [];
+  const is = (hata = false) => () =>
+    new Promise<number>((ok, red) => {
+      enCok = Math.max(enCok, ++calisan);
+      bitir.push(() => (calisan--, hata ? red(new Error("x")) : ok(1)));
+    });
+  const sozler = [sirayla(is(true)), ...Array.from({ length: 5 }, () => sirayla(is()))];
+  const ilk = sozler[0].catch(() => "hata");
+  for (let i = 0; i < 6; i++) {
+    await vi.waitFor(() => expect(bitir.length).toBeGreaterThan(0));
+    expect(calisan).toBeLessThanOrEqual(2);
+    bitir.shift()!();
+  }
+  expect(await ilk).toBe("hata");
+  expect(await Promise.all(sozler.slice(1))).toEqual([1, 1, 1, 1, 1]);
+  expect(enCok).toBe(2);
 });
 
 test("oturum çerezden kullanıcıyı verir; süresi geçmiş veya bilinmeyen oturum null", async () => {

@@ -4,6 +4,7 @@ import path from "node:path";
 import { and, eq } from "drizzle-orm";
 import sharp, { type Metadata, type OutputInfo } from "sharp";
 import { db } from "@/db";
+import { dbHatasi } from "@/lib/panel/dbHata";
 import { medya, siteAyar, tedavi, video } from "@/db/schema";
 import type { PanelSite } from "@/lib/panel/yetki";
 
@@ -82,7 +83,7 @@ export async function medyaKaydet(site: PanelSite, dosya: File): Promise<MedyaSo
   } catch (e) {
     // yazma ya da kayıt yarıda kaldıysa dosya da kalmasın (EEXIST: dosya başkasının, dokunma)
     if ((e as NodeJS.ErrnoException).code !== "EEXIST") await rm(tam, { force: true });
-    throw e;
+    return dbHatasi(e, "medyaKaydet"); // DB hatası params'ta dosya adını taşır; yalnız kod günlüğe
   }
 }
 

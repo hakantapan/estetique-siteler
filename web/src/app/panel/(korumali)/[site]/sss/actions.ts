@@ -5,7 +5,8 @@ import { db } from "@/db";
 import { konu, sss } from "@/db/schema";
 import { temizSssHtml } from "@/lib/panel/temizle";
 import { yenile } from "@/lib/panel/yenile";
-import { requireSite } from "@/lib/panel/yetki";
+import { dbYaz } from "@/lib/panel/dbHata";
+import { requireSite, type PanelSite } from "@/lib/panel/yetki";
 import type { IslemSonuc, KayitSonuc } from "../tedaviler/actions";
 
 const BOS = "Bu alan boş bırakılamaz.";
@@ -23,6 +24,10 @@ const idGecerli = (id: unknown): id is number => Number.isSafeInteger(id) && (id
 /** Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir; id başka sitenin kaydıysa "bulunamadı". */
 async function kaydet(tablo: keyof typeof TABLO, siteAdi: string, id: number | null, form: FormData): Promise<KayitSonuc> {
   const { site } = await requireSite(siteAdi);
+  return dbYaz(`${tablo}Kaydet`, () => yaz(tablo, site, id, form));
+}
+
+async function yaz(tablo: keyof typeof TABLO, site: PanelSite, id: number | null, form: FormData): Promise<KayitSonuc> {
   const { t, yok, temizle } = TABLO[tablo];
   if (id !== null && (!idGecerli(id) || !(await db.select({ id: t.id }).from(t).where(and(eq(t.id, id), eq(t.site, site)))).length)) {
     return { ok: false, hatalar: { form: yok } };

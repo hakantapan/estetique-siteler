@@ -5,7 +5,8 @@ import { db } from "@/db";
 import { video } from "@/db/schema";
 import { guvenliUrl } from "@/lib/panel/dogrula";
 import { yenile } from "@/lib/panel/yenile";
-import { requireSite } from "@/lib/panel/yetki";
+import { dbYaz } from "@/lib/panel/dbHata";
+import { requireSite, type PanelSite } from "@/lib/panel/yetki";
 import type { IslemSonuc, KayitSonuc } from "../tedaviler/actions";
 
 const BOS = "Bu alan boş bırakılamaz.";
@@ -25,6 +26,10 @@ function instagramMi(v: string): boolean {
 /** Video formu: Instagram bağlantısı, başlık, kapak (id null → yeni). Site bağlı parametreden alınır ve yetkisi denetlenir. */
 export async function videoKaydet(siteAdi: string, id: number | null, form: FormData): Promise<KayitSonuc> {
   const { site } = await requireSite(siteAdi);
+  return dbYaz("videoKaydet", () => videoYaz(site, id, form));
+}
+
+async function videoYaz(site: PanelSite, id: number | null, form: FormData): Promise<KayitSonuc> {
   if (id !== null && (!idGecerli(id) || !(await db.select({ id: video.id }).from(video).where(and(eq(video.id, id), eq(video.site, site)))).length)) {
     return { ok: false, hatalar: { form: "Video bulunamadı." } };
   }

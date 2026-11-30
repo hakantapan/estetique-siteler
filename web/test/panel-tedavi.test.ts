@@ -149,6 +149,19 @@ describe("tedavi kaydı", () => {
     await seed(); // liposuction detayı geri
   });
 
+  test("sütuna sığmayan metin (ER_DATA_TOO_LONG) form hatası olur, fırlatmaz; günlüğe metin yazılmaz", async () => {
+    await girisYap("yonetici");
+    const konsol = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const r = await tedaviKaydet("jehat", null, form({ ad: "Deneme Tedavi", kategoriId: String(vucut), kisaAciklama: "ş".repeat(40_000) }));
+      expect(r).toEqual({ ok: false, hatalar: { form: "Metin çok uzun." } });
+      expect(konsol).not.toHaveBeenCalled();
+    } finally {
+      konsol.mockRestore();
+    }
+    expect(await tedaviBul("jehat", "deneme-tedavi")).toBeUndefined();
+  });
+
   test("detay yayında ama başlık ya da paragraf yoksa hata; kayıt değişmez", async () => {
     await girisYap("yonetici");
     const temel = { ad: "Deneme 2", kategoriId: String(vucut), detayYayinda: "on" };
@@ -357,4 +370,18 @@ describe("0002 göçü", () => {
     const dosyalar = ["drizzle/0000_baslangic.sql", "drizzle/0001_one_cikar_sira.sql", "drizzle/meta/0000_snapshot.json", "drizzle/meta/0001_snapshot.json"];
     expect(execFileSync("git", ["status", "--porcelain", "--", ...dosyalar], { encoding: "utf8" })).toBe("");
   });
+});
+
+test("0003 göçü: birimsiz kalmış Jehat 'Medikal Estetik' kategorisine 'uygulama' yazar; dolu birime dokunmaz", async () => {
+  const { readFileSync } = await import("node:fs");
+  const sorgu = readFileSync(new URL("../drizzle/0003_medikal_birim.sql", import.meta.url), "utf8");
+  const birim = async () => (await db.select({ b: tedaviKategori.birim }).from(tedaviKategori).where(eq(tedaviKategori.id, medikal)))[0].b;
+  const medikal = await kategoriId("jehat", "Medikal Estetik");
+  await db.update(tedaviKategori).set({ birim: null }).where(eq(tedaviKategori.id, medikal));
+  await db.execute(sql.raw(sorgu));
+  expect(await birim()).toBe("uygulama");
+  await db.update(tedaviKategori).set({ birim: "seans" }).where(eq(tedaviKategori.id, medikal));
+  await db.execute(sql.raw(sorgu));
+  expect(await birim()).toBe("seans");
+  await db.update(tedaviKategori).set({ birim: "uygulama" }).where(eq(tedaviKategori.id, medikal));
 });

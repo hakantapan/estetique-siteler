@@ -6,7 +6,8 @@ import { ozgecmis, type OzgecmisVeri } from "@/db/schema";
 import { guvenliUrl, satirNolari } from "@/lib/panel/dogrula";
 import { temizBio } from "@/lib/panel/temizle";
 import { yenile } from "@/lib/panel/yenile";
-import { requireSite } from "@/lib/panel/yetki";
+import { dbYaz } from "@/lib/panel/dbHata";
+import { requireSite, type PanelSite } from "@/lib/panel/yetki";
 
 export type HakkimdaSonuc = { ok: true } | { ok: false; hatalar: Record<string, string> };
 
@@ -127,6 +128,10 @@ function hakkimdaCoz(form: FormData, mevcut: OzgecmisVeri): { veri: OzgecmisVeri
 /** Hakkımda formunu kaydeder (ana sayfa bölümü + /hakkimda sayfası). Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */
 export async function hakkimdaKaydet(siteAdi: string, form: FormData): Promise<HakkimdaSonuc> {
   const { site } = await requireSite(siteAdi);
+  return dbYaz("hakkimdaKaydet", () => hakkimdaYaz(site, form));
+}
+
+async function hakkimdaYaz(site: PanelSite, form: FormData): Promise<HakkimdaSonuc> {
   const [kayit] = await db.select().from(ozgecmis).where(eq(ozgecmis.site, site));
   if (!kayit) return { ok: false, hatalar: { form: "Bu site için özgeçmiş kaydı yok (scripts/seed.ts çalıştırıldı mı?)." } };
   const r = hakkimdaCoz(form, kayit.veri);

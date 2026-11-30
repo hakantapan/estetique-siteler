@@ -4,6 +4,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { kullanici, kullaniciSite, oturum } from "@/db/schema";
 import { hashPassword } from "@/lib/auth/password";
+import { dbHatasi, dbYaz } from "@/lib/panel/dbHata";
 import { epostaGecerli } from "@/lib/panel/dogrula";
 import { PANEL_SITELERI, requireYonetici, type PanelSite } from "@/lib/panel/yetki";
 
@@ -54,17 +55,17 @@ export async function kullaniciEkle(form: FormData): Promise<KullaniciSonuc> {
   if (Object.keys(hatalar).length) return { ok: false, hatalar };
 
   const parolaHash = await hashPassword(parola);
-  const eklendi = await db
-    .transaction(async (tx) => {
-      const [r] = await tx.insert(kullanici).values({ eposta, parolaHash, rol }).$returningId();
-      await siteleriYaz(tx, r.id, siteler);
-      return true;
-    })
-    .catch((e: { cause?: { code?: string }; code?: string }) => {
-      if ((e.cause?.code ?? e.code) === "ER_DUP_ENTRY") return false; // benzersiz e-posta indeksi (eşzamanlı eklemede de)
-      throw e;
-    });
-  return eklendi ? { ok: true } : { ok: false, hatalar: { eposta: "Bu e-posta zaten kayıtlı." } };
+  // benzersiz e-posta indeksi (eşzamanlı eklemede de); diğer hatalar e-posta ve özet sızdırmadan günlüğe
+  return dbYaz(
+    "kullaniciEkle",
+    () =>
+      db.transaction(async (tx) => {
+        const [r] = await tx.insert(kullanici).values({ eposta, parolaHash, rol }).$returningId();
+        await siteleriYaz(tx, r.id, siteler);
+        return { ok: true as const };
+      }),
+    { eposta: "Bu e-posta zaten kayıtlı." },
+  );
 }
 
 export async function kullaniciGuncelle(id: number, form: FormData): Promise<KullaniciSonuc> {
@@ -73,14 +74,16 @@ export async function kullaniciGuncelle(id: number, form: FormData): Promise<Kul
   const { rol, siteler } = rolSiteCoz(form, hatalar);
   if (Object.keys(hatalar).length) return { ok: false, hatalar };
 
-  const hata = await db.transaction(async (tx) => {
-    const [k] = await tx.select({ rol: kullanici.rol }).from(kullanici).where(eq(kullanici.id, id)).for("update");
-    if (!k) return BULUNAMADI;
-    if (k.rol === "yonetici" && rol === "editor" && !(await baskaYoneticiVar(tx, id))) return SON_YONETICI;
-    await tx.update(kullanici).set({ rol }).where(eq(kullanici.id, id));
-    await siteleriYaz(tx, id, siteler);
-    return null;
-  });
+  const hata = await db
+    .transaction(async (tx) => {
+      const [k] = await tx.select({ rol: kullanici.rol }).from(kullanici).where(eq(kullanici.id, id)).for("update");
+      if (!k) return BULUNAMADI;
+      if (k.rol === "yonetici" && rol === "editor" && !(await baskaYoneticiVar(tx, id))) return SON_YONETICI;
+      await tx.update(kullanici).set({ rol }).where(eq(kullanici.id, id));
+      await siteleriYaz(tx, id, siteler);
+      return null;
+    })
+    .catch((e) => dbHatasi(e, "kullaniciGuncelle"));
   return hata ? { ok: false, hatalar: { form: hata } } : { ok: true };
 }
 
@@ -92,12 +95,14 @@ export async function parolaSifirla(id: number, form: FormData): Promise<Kullani
   if (Object.keys(hatalar).length) return { ok: false, hatalar };
 
   const parolaHash = await hashPassword(parola);
-  const bulundu = await db.transaction(async (tx) => {
-    const [r] = await tx.update(kullanici).set({ parolaHash }).where(eq(kullanici.id, id));
-    if (!r.affectedRows) return false;
-    await tx.delete(oturum).where(eq(oturum.kullaniciId, id));
-    return true;
-  });
+  const bulundu = await db
+    .transaction(async (tx) => {
+      const [r] = await tx.update(kullanici).set({ parolaHash }).where(eq(kullanici.id, id));
+      if (!r.affectedRows) return false;
+      await tx.delete(oturum).where(eq(oturum.kullaniciId, id));
+      return true;
+    })
+    .catch((e) => dbHatasi(e, "parolaSifirla")); // params parola özetini taşır
   return bulundu ? { ok: true } : { ok: false, hatalar: { form: BULUNAMADI } };
 }
 

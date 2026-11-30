@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState, type ReactNode } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import type { KayitSonuc } from "../tedaviler/actions";
 import { konuKaydet, sssKaydet } from "./actions";
 
@@ -12,7 +13,7 @@ export function SoruFormu({ site, tablo, id, kayit: k }: Props) {
   const router = useRouter();
   const yol = `/panel/${site}/sss?sekme=${tablo}`;
   const [durum, kaydet, bekliyor] = useActionState<KayitSonuc | null, FormData>(async (_, f) => {
-    const r = await (tablo === "sss" ? sssKaydet : konuKaydet)(site, id, f);
+    const r = await (tablo === "sss" ? sssKaydet : konuKaydet)(site, id, f).catch(kayitHatasi);
     if (r.ok && !id) router.replace(`${yol}&duzenle=${r.id}`); // yeni kayıt: sonraki kayıtlar güncellesin
     else if (r.ok) router.refresh(); // listedeki soru metni tazelensin
     return r;

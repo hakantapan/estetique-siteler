@@ -20,7 +20,7 @@ export default async function TalepDetay({ params }: PageProps<"/panel/[site]/ta
   const satirlar: [string, React.ReactNode][] = [
     ["Tarih", <time key="t" dateTime={t.olusturma.toISOString()}>{tarih(t.olusturma)}</time>],
     ["Telefon", <a key="t" href={`tel:${t.telefon.replace(/[^\d+]/g, "")}`}>{t.telefon}</a>],
-    ["E-posta", t.eposta ? <a key="e" href={`mailto:${t.eposta}`}>{t.eposta}</a> : "—"],
+    ["E-posta", t.eposta ? <a key="e" href={`mailto:${encodeURIComponent(t.eposta)}`}>{t.eposta}</a> : "—"],
     ["İşlem", t.islem || "—"],
     ["Mesaj", t.mesaj ? <span key="m" style={{ whiteSpace: "pre-wrap" }}>{t.mesaj}</span> : "—"],
     ["KVKK onayı", t.kvkkOnay ? "Var" : "Yok"],

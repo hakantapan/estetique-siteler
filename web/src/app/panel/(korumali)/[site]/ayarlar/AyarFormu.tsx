@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, startTransition, useActionState, useRef, useState, type ReactNode } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { MedyaSec } from "@/components/panel/MedyaSec";
 import type { SiteAyar, SiteMetin } from "@/db/schema";
 import { ayarKaydet, type AyarSonuc } from "./actions";
@@ -11,7 +12,7 @@ type Secenek = { uzun?: boolean; yardim?: string; tip?: string; liste?: string; 
 export function AyarFormu({ site, ayar: a, metin: m, tedaviler }: Props) {
   // useActionState <form action> ile kullanılırsa React gönderimden sonra alanları ilk değerlerine döndürür (hatalı formda yazılanlar kaybolur);
   // bu yüzden onSubmit + startTransition: alanlar olduğu gibi kalır
-  const [durum, kaydet, bekliyor] = useActionState<AyarSonuc | null, FormData>((_, f) => ayarKaydet(site, f), null);
+  const [durum, kaydet, bekliyor] = useActionState<AyarSonuc | null, FormData>((_, f) => ayarKaydet(site, f).catch(kayitHatasi), null);
   const [degisti, setDegisti] = useState(false);
   const sonId = useRef(a.footerHizmetler.length);
   const [satirlar, setSatirlar] = useState(() => a.footerHizmetler.map((h, id) => ({ ...h, id })));

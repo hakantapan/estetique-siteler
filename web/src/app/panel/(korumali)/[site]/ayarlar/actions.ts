@@ -3,14 +3,17 @@
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { siteAyar, type SiteAyar } from "@/db/schema";
+import { bakimOnbellekTemizle } from "@/lib/bakim";
+import { dbYaz } from "@/lib/panel/dbHata";
 import { epostaGecerli, guvenliUrl } from "@/lib/panel/dogrula";
 import { yenile } from "@/lib/panel/yenile";
-import { requireSite } from "@/lib/panel/yetki";
+import { requireSite, type PanelSite } from "@/lib/panel/yetki";
 
 export type AyarSonuc = { ok: true } | { ok: false; hatalar: Record<string, string> };
 
 const BOS = "Bu alan boş bırakılamaz.";
 const URL_HATA = "Geçerli bir bağlantı girin (https://…).";
+const EPOSTA_HATA = "Geçerli bir e-posta girin.";
 
 /**
  * Form alanlarını (adlar SiteAyar yolunu izler: "sosyal.tiktok", "oneCikan.0.hedef", "metin.slogan.1") SiteAyar'a çevirir.
@@ -33,8 +36,17 @@ function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatal
       .map(Number)
       .sort((a, b) => a - b);
 
-  const footerUyari = al("footerUyari");
-  if (!footerUyari) hatalar.footerUyari = BOS;
+  const zorunlu = (k: string) => {
+    const v = al(k);
+    if (!v) hatalar[k] = BOS;
+    return v;
+  };
+  const eposta = (k: string, gerekli: boolean) => {
+    const v = gerekli ? zorunlu(k) : al(k);
+    if (v && !epostaGecerli(v)) hatalar[k] = EPOSTA_HATA;
+    return v;
+  };
+  const footerUyari = zorunlu("footerUyari");
 
   const gorulen = new Set<string>();
   const footerHizmetler = satirNo("footerHizmetler").map((n) => {
@@ -63,11 +75,11 @@ function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatal
 
   const veri: SiteAyar = {
     ...mevcut,
-    ad: al("ad"),
+    ad: zorunlu("ad"),
     unvan: al("unvan"),
-    telefon: al("telefon"),
+    telefon: zorunlu("telefon"),
     whatsapp: al("whatsapp"),
-    eposta: al("eposta"),
+    eposta: eposta("eposta", true),
     adres: al("adres"),
     kurum: al("kurum"),
     randevuUrl: url("randevuUrl"),
@@ -84,7 +96,7 @@ function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatal
     foto: url("foto"),
     footerHizmetler,
     footerUyari,
-    kvkk: { sorumlu: al("kvkk.sorumlu"), adres: al("kvkk.adres"), eposta: al("kvkk.eposta") },
+    kvkk: { sorumlu: al("kvkk.sorumlu"), adres: al("kvkk.adres"), eposta: eposta("kvkk.eposta", false) },
     seo: { baslik: al("seo.baslik"), aciklama: al("seo.aciklama") },
     bakim: onay("bakim"),
     bildirimEpostalari,
@@ -111,11 +123,16 @@ function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatal
 /** Site ayarları formunu kaydeder. Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */
 export async function ayarKaydet(siteAdi: string, form: FormData): Promise<AyarSonuc> {
   const { site } = await requireSite(siteAdi);
+  return dbYaz("ayarKaydet", () => ayarYaz(site, form));
+}
+
+async function ayarYaz(site: PanelSite, form: FormData): Promise<AyarSonuc> {
   const [kayit] = await db.select().from(siteAyar).where(eq(siteAyar.site, site));
   if (!kayit) return { ok: false, hatalar: { form: "Bu site için ayar kaydı yok (scripts/seed.ts çalıştırıldı mı?)." } };
   const r = ayarCoz(form, kayit.veri);
   if ("hatalar" in r) return { ok: false, hatalar: r.hatalar };
   await db.update(siteAyar).set({ veri: r.veri }).where(eq(siteAyar.site, site));
+  bakimOnbellekTemizle(); // ponytail: yalnız bu süreç; başka süreçte bakım anahtarı en geç 30 sn sonra geçerli olur
   yenile(site);
   return { ok: true };
 }

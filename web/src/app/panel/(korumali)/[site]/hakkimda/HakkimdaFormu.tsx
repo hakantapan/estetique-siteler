@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useState, type ReactNode } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { ListeAlani } from "@/components/panel/ListeAlani";
 import type { OzgecmisVeri } from "@/db/schema";
 import { hakkimdaKaydet, type HakkimdaSonuc } from "./actions";
@@ -12,7 +13,7 @@ type Secenek = { uzun?: boolean; yardim?: ReactNode; satir?: number };
 /** Tek form, iki bölüm: ana sayfadaki "Hakkımda" bölümü (özgeçmişin kendisi) ve /hakkimda sayfası (özgeçmiş.sayfa). Alan adları OzgecmisVeri yolunu izler; sayfa alanları "sayfa." önekli. */
 export function HakkimdaFormu({ site, veri: v }: Props) {
   // AyarFormu'daki gibi onSubmit + startTransition: hatalı gönderimde yazılanlar kaybolmaz
-  const [durum, kaydet, bekliyor] = useActionState<HakkimdaSonuc | null, FormData>((_, f) => hakkimdaKaydet(site, f), null);
+  const [durum, kaydet, bekliyor] = useActionState<HakkimdaSonuc | null, FormData>((_, f) => hakkimdaKaydet(site, f).catch(kayitHatasi), null);
   const [degisti, setDegisti] = useState(false);
   const hatalar = durum && !durum.ok ? durum.hatalar : {};
   const degis = () => setDegisti(true);

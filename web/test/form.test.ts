@@ -9,6 +9,8 @@ import { validateTalep } from "@/lib/form";
 // getSiteKey x-site'ı next/headers'tan okur; testte proxy'nin yazdığı başlık taklit edilir
 const baslik = vi.hoisted(() => ({ site: "jehat" }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-site": baslik.site }) }));
+// after(): istek kapsamı yok; geri çağrı hemen çalışır (bildirim/saklama panel-talep testlerinde)
+vi.mock("next/server", async (o) => ({ ...(await o<typeof import("next/server")>()), after: (f: () => Promise<unknown>) => void f() }));
 
 const iyi = { ad: "Ayşe Yılmaz", telefon: "0532 123 45 67", islem: "Rinoplasti", mesaj: "Bilgi", kvkk: true, riza: true, web: "" };
 

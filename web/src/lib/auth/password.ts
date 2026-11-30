@@ -1,7 +1,28 @@
 import { randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from "node:crypto";
 
+const ESZAMANLI = 2;
+let calisan = 0;
+const kuyruk: (() => void)[] = [];
+
+/**
+ * En fazla 2 iş aynı anda; diğerleri sırayla bekler. Her scrypt ~128 MB bellek ve bir libuv iş parçacığı tutar:
+ * giriş seli belleği tüketmesin, iş parçacığı havuzunu (dosya/DNS işleri de kullanır) kilitlemesin.
+ * ponytail: süreç içi sınır; birden çok süreçte toplam 2 × süreç sayısı
+ */
+export async function sirayla<T>(is: () => Promise<T>): Promise<T> {
+  if (calisan < ESZAMANLI) calisan++;
+  else await new Promise<void>((r) => kuyruk.push(r)); // yer, biten işten doğrudan devralınır
+  try {
+    return await is();
+  } finally {
+    const sonraki = kuyruk.shift();
+    if (sonraki) sonraki();
+    else calisan--;
+  }
+}
+
 const scryptAsync = (p: string, salt: Buffer, len: number, o: ScryptOptions) =>
-  new Promise<Buffer>((ok, red) => scrypt(p, salt, len, o, (e, k) => (e ? red(e) : ok(k))));
+  sirayla(() => new Promise<Buffer>((ok, red) => scrypt(p, salt, len, o, (e, k) => (e ? red(e) : ok(k)))));
 const UZUNLUK = 64;
 const N = 131072, R = 8, P = 1;
 // scrypt belleği 128·N·r ≈ 128 MB; Node'un varsayılan 32 MB sınırı yetmez

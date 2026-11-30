@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { ListeAlani } from "@/components/panel/ListeAlani";
 import { MedyaSec } from "@/components/panel/MedyaSec";
 import type { TedaviDetay } from "@/db/schema";
@@ -29,7 +30,7 @@ export function TedaviFormu({ site, id, kayit: k, kategoriler }: Props) {
   const router = useRouter();
   // AyarFormu'daki gibi onSubmit + startTransition: hatalı gönderimde yazılanlar kaybolmaz
   const [durum, kaydet, bekliyor] = useActionState<KayitSonuc | null, FormData>(async (_, f) => {
-    const r = await tedaviKaydet(site, id, f);
+    const r = await tedaviKaydet(site, id, f).catch(kayitHatasi);
     if (r.ok && !id) router.replace(`/panel/${site}/tedaviler/${r.id}`); // yeni kayıt: sonraki kayıtlar güncellesin
     return r;
   }, null);

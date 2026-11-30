@@ -4,6 +4,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { medya } from "@/db/schema";
 import { medyaKaydet, medyaSil, medyaUrl, type MedyaSonuc } from "@/lib/medya";
+import { dbHatasi } from "@/lib/panel/dbHata";
 import { yenile } from "@/lib/panel/yenile";
 import { requireSite } from "@/lib/panel/yetki";
 
@@ -29,7 +30,11 @@ export async function medyaListe(siteAdi: string): Promise<MedyaOge[]> {
 export async function medyaAltKaydet(siteAdi: string, id: number, alt: string): Promise<Sonuc> {
   const { site } = await requireSite(siteAdi);
   const deger = String(alt).trim().slice(0, 300);
-  const [r] = await db.update(medya).set({ alt: deger || null }).where(and(eq(medya.id, Number(id)), eq(medya.site, site)));
+  const [r] = await db
+    .update(medya)
+    .set({ alt: deger || null })
+    .where(and(eq(medya.id, Number(id)), eq(medya.site, site)))
+    .catch((e) => dbHatasi(e, "medyaAltKaydet"));
   if (!r.affectedRows) return { ok: false, hata: "Görsel bulunamadı." };
   yenile(site);
   return { ok: true };

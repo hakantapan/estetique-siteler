@@ -47,7 +47,10 @@ export function MedyaSec({ site, name, deger, hatali, onDegis }: Props) {
       {url ? <img src={url} alt="Seçili görselin önizlemesi" className="panel-onizleme" /> : <p className="panel-onizleme">Görsel seçilmedi.</p>}
       <input id={name} name={name} value={url} onChange={(e) => setUrl(e.target.value)} aria-invalid={hatali} aria-describedby={`${name}-ek`} />
       <div className="panel-medya-dugmeler">
-        <button type="button" disabled={bekliyor} onClick={() => (liste ? setListe(null) : basla(async () => setListe(await medyaListe(site))))}>
+        <button type="button" disabled={bekliyor} onClick={() => (liste ? setListe(null) : basla(async () => {
+                    setHata("");
+                    await medyaListe(site).then(setListe, () => setHata("Görseller alınamadı; bağlantınızı kontrol edip yeniden deneyin."));
+                  }))}>
           {liste ? "Seçimi kapat" : "Medyadan seç"}
         </button>
         <button type="button" disabled={bekliyor} onClick={() => dosyaRef.current?.click()}>Yükle</button>

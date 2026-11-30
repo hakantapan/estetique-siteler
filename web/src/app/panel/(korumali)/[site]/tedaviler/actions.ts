@@ -5,7 +5,8 @@ import { db } from "@/db";
 import { tedavi, tedaviKategori, type TedaviDetay } from "@/db/schema";
 import { guvenliUrl, satirNolari } from "@/lib/panel/dogrula";
 import { yenile } from "@/lib/panel/yenile";
-import { requireSite } from "@/lib/panel/yetki";
+import { dbYaz } from "@/lib/panel/dbHata";
+import { requireSite, type PanelSite } from "@/lib/panel/yetki";
 import { slugify } from "@/lib/slug";
 
 export type KayitSonuc = { ok: true; id: number } | { ok: false; hatalar: Record<string, string> };
@@ -61,6 +62,11 @@ function detayCoz({ al, hatalar }: ReturnType<typeof okuyucu>, form: FormData): 
 /** Tedavi formunu kaydeder (id null → yeni). Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */
 export async function tedaviKaydet(siteAdi: string, id: number | null, form: FormData): Promise<KayitSonuc> {
   const { site } = await requireSite(siteAdi);
+  // eşzamanlı iki kayıt aynı adresi seçerse benzersiz indeks yakalar
+  return dbYaz("tedaviKaydet", () => tedaviYaz(site, id, form), { slug: "Bu adres bu sitede zaten kullanılıyor." });
+}
+
+async function tedaviYaz(site: PanelSite, id: number | null, form: FormData): Promise<KayitSonuc> {
   if (id !== null && !idGecerli(id)) return { ok: false, hatalar: { form: "Tedavi bulunamadı." } };
   if (id !== null && !(await db.select({ id: tedavi.id }).from(tedavi).where(and(eq(tedavi.id, id), eq(tedavi.site, site)))).length) {
     return { ok: false, hatalar: { form: "Tedavi bulunamadı." } };
@@ -130,6 +136,10 @@ export async function tedaviSil(siteAdi: string, id: number): Promise<IslemSonuc
 /** Kategori formu: ad, açıklama, renk, geniş kart, sayaç birimi. Çizim (cizim) panelden değişmez; korunur. */
 export async function kategoriKaydet(siteAdi: string, id: number | null, form: FormData): Promise<KayitSonuc> {
   const { site } = await requireSite(siteAdi);
+  return dbYaz("kategoriKaydet", () => kategoriYaz(site, id, form));
+}
+
+async function kategoriYaz(site: PanelSite, id: number | null, form: FormData): Promise<KayitSonuc> {
   if (id !== null && (!idGecerli(id) || !(await db.select({ id: tedaviKategori.id }).from(tedaviKategori).where(and(eq(tedaviKategori.id, id), eq(tedaviKategori.site, site)))).length)) {
     return { ok: false, hatalar: { form: "Kategori bulunamadı." } };
   }

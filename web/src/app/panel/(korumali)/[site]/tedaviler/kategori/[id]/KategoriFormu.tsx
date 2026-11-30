@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState } from "react";
+import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { kategoriKaydet, type KayitSonuc } from "../../actions";
 
 type Kayit = { ad: string; aciklama: string | null; renk: "koyu" | "bordo" | "acik"; genis: boolean; birim: string | null };
@@ -10,7 +11,7 @@ const RENKLER = [["koyu", "Koyu"], ["bordo", "Bordo"], ["acik", "Açık"]] as co
 export function KategoriFormu({ site, id, kayit: k, varsayilanBirim }: { site: string; id: number | null; kayit: Kayit; varsayilanBirim: string }) {
   const router = useRouter();
   const [durum, kaydet, bekliyor] = useActionState<KayitSonuc | null, FormData>(async (_, f) => {
-    const r = await kategoriKaydet(site, id, f);
+    const r = await kategoriKaydet(site, id, f).catch(kayitHatasi);
     if (r.ok && !id) router.replace(`/panel/${site}/tedaviler/kategori/${r.id}`);
     return r;
   }, null);

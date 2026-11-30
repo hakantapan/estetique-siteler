@@ -1,9 +1,11 @@
+import { inspect } from "node:util";
 import { eq, sql } from "drizzle-orm";
 import { beforeEach, expect, test, vi } from "vitest";
 import { db } from "@/db";
 import { kullanici, kullaniciSite, oturum } from "@/db/schema";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession, getSessionUser } from "@/lib/auth/session";
+import { dbYaz } from "@/lib/panel/dbHata";
 import { kullaniciEkle, kullaniciGuncelle, kullaniciSil, parolaSifirla } from "@/app/panel/(korumali)/kullanicilar/actions";
 import KullanicilarSayfasi from "@/app/panel/(korumali)/kullanicilar/page";
 import KullaniciSayfasi from "@/app/panel/(korumali)/kullanicilar/[id]/page";
@@ -137,4 +139,23 @@ test("liste ve düzenleme sayfası yöneticiye açılır; olmayan id 404", async
   expect(await hata(() => KullaniciSayfasi({ params: Promise.resolve({ id: String(y) }) } as never))).toBe("geçti");
   expect(await hata(() => KullaniciSayfasi({ params: Promise.resolve({ id: "9999" }) } as never))).toBe(NOT_FOUND);
   expect(await hata(() => KullaniciSayfasi({ params: Promise.resolve({ id: "abc" }) } as never))).toBe(NOT_FOUND);
+});
+
+test("bilinmeyen DB hatası: günlüğe yalnız sabit metin + kod; fırlatılan hata parametre (e-posta, özet) taşımaz", async () => {
+  const gizli = "gizli-kisi@ornek.com";
+  const konsol = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    const e = await dbYaz("kullaniciEkle", () => db.execute(sql`select * from olmayan_tablo where eposta = ${gizli}`)).catch((x: unknown) => x);
+    expect(e).toBeInstanceOf(Error);
+    expect(inspect(e, { depth: 10 })).not.toContain(gizli);
+    expect(konsol.mock.calls).toEqual([["kullaniciEkle: veritabanı hatası", "ER_NO_SUCH_TABLE"]]);
+  } finally {
+    konsol.mockRestore();
+  }
+  // bilinen kod: yinelenen e-posta alan hatası olur
+  await kullaniciAc("var@b.com", "editor");
+  expect(await dbYaz("x", () => db.insert(kullanici).values({ eposta: "var@b.com", parolaHash: "x", rol: "editor" }), { eposta: "Bu e-posta zaten kayıtlı." })).toEqual({
+    ok: false,
+    hatalar: { eposta: "Bu e-posta zaten kayıtlı." },
+  });
 });

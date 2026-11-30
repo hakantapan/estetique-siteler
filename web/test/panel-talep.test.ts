@@ -22,6 +22,9 @@ vi.mock("next/headers", () => ({
 vi.mock("next/cache", () => ({ unstable_cache: (f: unknown) => f, revalidateTag: vi.fn(), refresh: vi.fn() }));
 vi.mock("next/navigation", async (o) => ({ ...(await o<typeof import("next/navigation")>()), useRouter: () => ({ refresh() {}, push() {}, replace() {} }) }));
 const { refresh } = await import("next/cache");
+// after(): geri çağrı hemen başlar, sözü saklanır; testler yanıttan sonra bekler
+const sonra = vi.hoisted(() => [] as Promise<unknown>[]);
+vi.mock("next/server", async (o) => ({ ...(await o<typeof import("next/server")>()), after: (f: () => Promise<unknown>) => void sonra.push(f()) }));
 const posta = vi.hoisted(() => ({ gonder: vi.fn(), ayar: [] as unknown[] }));
 vi.mock("nodemailer", () => ({
   default: { createTransport: (a: unknown) => (posta.ayar.push(a), { sendMail: posta.gonder }) },
@@ -198,9 +201,36 @@ describe("CSV", () => {
 describe("bildirim", () => {
   const iyi = { ad: "Gizli Hasta", telefon: "0532 123 45 67", eposta: "gizli@ornek.com", islem: "Rinoplasti", mesaj: "Mahrem mesaj", kvkk: true, riza: true, web: "" };
   let n = 0;
-  const gonder = () =>
+  const istek = () =>
     POST(new Request("http://jehat.localhost/api/talep", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `10.9.0.${++n}` }, body: JSON.stringify(iyi) }));
-  afterEach(() => vi.restoreAllMocks());
+  const gonder = async () => {
+    const r = await istek();
+    await Promise.all(sonra.splice(0));
+    return r;
+  };
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    sonra.length = 0;
+  });
+
+  test("bildirim yanıttan sonra (after) gönderilir: SMTP askıda kalsa da 201 hemen döner; zaman aşımları 10 sn", async () => {
+    vi.stubEnv("SMTP_HOST", "smtp.ornek.com");
+    vi.stubEnv("SMTP_FROM", "panel@ornek.com");
+    posta.gonder.mockReturnValue(new Promise(() => {})); // hiç bitmeyen SMTP
+    expect((await istek()).status).toBe(201);
+    expect(sonra).toHaveLength(1);
+    await vi.waitFor(() => expect(posta.gonder).toHaveBeenCalledTimes(1));
+    expect(posta.ayar[0]).toMatchObject({ connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 10_000 });
+  });
+
+  test("SMTP_FROM ve SMTP_USER yokken gönderim denenmez", async () => {
+    vi.stubEnv("SMTP_HOST", "smtp.ornek.com");
+    vi.stubEnv("SMTP_FROM", "");
+    vi.stubEnv("SMTP_USER", "");
+    expect((await gonder()).status).toBe(201);
+    expect(posta.gonder).not.toHaveBeenCalled();
+  });
 
   test("SMTP_HOST yokken 201 ve gönderim denenmez", async () => {
     vi.stubEnv("SMTP_HOST", "");
@@ -231,6 +261,7 @@ describe("bildirim", () => {
 
   test("taşıyıcı hata fırlatırsa yine 201; console.error yalnız sabit metinle", async () => {
     vi.stubEnv("SMTP_HOST", "smtp.ornek.com");
+    vi.stubEnv("SMTP_FROM", "panel@ornek.com");
     posta.gonder.mockRejectedValue(Object.assign(new Error(`Mesaj reddedildi: ${iyi.ad} ${iyi.eposta}`), { code: "EENVELOPE" }));
     const konsol = vi.spyOn(console, "error").mockImplementation(() => {});
     expect((await gonder()).status).toBe(201);

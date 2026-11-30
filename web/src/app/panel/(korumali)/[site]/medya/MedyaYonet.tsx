@@ -47,6 +47,7 @@ function MedyaKart({ site, m }: { site: string; m: MedyaOge }) {
   const [alt, setAlt] = useState(m.alt ?? "");
   const [mesaj, setMesaj] = useState("");
   const [bekliyor, basla] = useTransition();
+  const hataSonuc = (hata: string) => () => ({ ok: false as const, hata: `${hata}; bağlantınızı kontrol edip yeniden deneyin.` });
   const sonuc = (r: { ok: true } | { ok: false; hata: string }, tamam: string) => {
     setMesaj(r.ok ? tamam : r.hata);
     if (r.ok) router.refresh();
@@ -69,14 +70,14 @@ function MedyaKart({ site, m }: { site: string; m: MedyaOge }) {
         <input value={alt} maxLength={300} onChange={(e) => setAlt(e.target.value)} />
       </label>
       <div className="panel-medya-dugmeler">
-        <button type="button" disabled={bekliyor} onClick={() => basla(async () => sonuc(await medyaAltKaydet(site, m.id, alt), "Alt metin kaydedildi."))}>
+        <button type="button" disabled={bekliyor} onClick={() => basla(async () => sonuc(await medyaAltKaydet(site, m.id, alt).catch(hataSonuc("Kaydedilemedi")), "Alt metin kaydedildi."))}>
           Alt metni kaydet
         </button>
         <button
           type="button"
           disabled={bekliyor}
           onClick={() => {
-            if (confirm(`"${m.ad}" silinsin mi? Bu işlem geri alınamaz.`)) basla(async () => sonuc(await medyaKaldir(site, m.id), "Silindi."));
+            if (confirm(`"${m.ad}" silinsin mi? Bu işlem geri alınamaz.`)) basla(async () => sonuc(await medyaKaldir(site, m.id).catch(hataSonuc("Silinemedi")), "Silindi."));
           }}
         >
           Sil
