@@ -15,8 +15,15 @@ const MAKS_PIKSEL = 50_000_000; // sıkıştırma bombası: tek renkli 16383² P
 
 export type MedyaSonuc = { ok: true; medya: { id: number; url: string } } | { ok: false; hata: string };
 
-/** Ortam çağrı anında okunur (testler geçici klasör verir). Derleme klasörü dışında olmalı. */
-export const yuklemeKoku = () => path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR || "uploads");
+/**
+ * Ortam çağrı anında okunur (testler geçici klasör verir). Derleme klasörü dışında olmalı.
+ * Üretimde göreli UPLOAD_DIR (ör. hPanel'in açmadığı `~/…`) uygulama klasörüne çözülür ve yayında silinir: sabit metinli hata.
+ */
+export const yuklemeKoku = () => {
+  const dizin = process.env.UPLOAD_DIR;
+  if (process.env.NODE_ENV === "production" && dizin && !path.isAbsolute(dizin)) throw new Error("UPLOAD_DIR mutlak yol olmalı");
+  return path.resolve(/*turbopackIgnore: true*/ dizin || "uploads");
+};
 
 export const medyaUrl = (dosya: string): string => `${(process.env.MEDIA_BASE_URL || "/uploads").replace(/\/+$/, "")}/${dosya}`;
 

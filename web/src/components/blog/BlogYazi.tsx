@@ -8,16 +8,17 @@ import { blogTarih } from "./BlogListe";
 export const blogUrl = (s: DoktorSayfa, slug: string) => `https://${siteDomain(s.site)}${BLOG}/${slug}`;
 
 function JsonLd({ s, y }: { s: DoktorSayfa; y: BlogDetay }) {
+  const kok = `https://${siteDomain(s.site)}`;
   const ld = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: y.baslik,
     description: y.seoAciklama ?? y.ozet ?? undefined,
-    image: y.kapak ? new URL(y.kapak, `https://${siteDomain(s.site)}`).href : undefined,
+    image: y.kapak && URL.canParse(y.kapak, kok) ? new URL(y.kapak, kok).href : undefined, // eski kayıttaki bozuk adres sayfayı düşürmesin
     datePublished: y.yayinTarihi.toISOString(),
     inLanguage: "tr",
     mainEntityOfPage: blogUrl(s, y.slug),
-    author: { "@type": "Physician", name: tamAd(s), url: `https://${siteDomain(s.site)}/` },
+    author: { "@type": "Physician", name: tamAd(s), url: `${kok}/` },
   };
   // "<" kaçırılır: başlıktaki "</script>" betiği erken kapatamaz
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />;
@@ -44,7 +45,7 @@ export function BlogYazi({ s, y }: { s: DoktorSayfa; y: BlogDetay }) {
             </div>
           </header>
           <div className="bl-yazi">
-            {y.kapak && <img className="bl-kapak" src={y.kapak} alt={y.baslik} fetchPriority="high" decoding="async" />}
+            {y.kapak && <img className="bl-kapak" src={y.kapak} alt="" fetchPriority="high" decoding="async" />}
             <div className="bl-govde" dangerouslySetInnerHTML={{ __html: y.govde }} />
             <a className="bl-geri" href={BLOG}>← Tüm yazılar</a>
           </div>

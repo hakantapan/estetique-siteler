@@ -145,6 +145,17 @@ describe("/blog/[slug]", () => {
     });
   });
 
+  test("kapak görseli süs (alt boş); kayıttaki bozuk kapak (http://) sayfayı düşürmez, JSON-LD'de image olmaz", async () => {
+    await yaz({ slug: "ornek", kapak: "/uploads/k.webp" });
+    const iyi = await render(YaziPage(params("ornek")));
+    expect(iyi).toContain('class="bl-kapak" src="/uploads/k.webp" alt=""');
+    expect(JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(iyi)![1]).image).toBe("https://opdrjehatkizilkan.com/uploads/k.webp");
+
+    await yaz({ slug: "bozuk", kapak: "http://" });
+    const h = await render(YaziPage(params("bozuk")));
+    expect(JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)![1])).not.toHaveProperty("image");
+  });
+
   test("yazar doluysa başlık altında görünür", async () => {
     await yaz({ slug: "ornek", yazar: "Dr. Ayşe Yazar" });
     expect(await render(YaziPage(params("ornek")))).toContain("Dr. Ayşe Yazar");

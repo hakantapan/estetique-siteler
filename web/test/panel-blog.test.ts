@@ -144,6 +144,14 @@ describe("blogKaydet doğrulama", () => {
     expect(await yazilar()).toHaveLength(1);
   });
 
+  test("kapak: guvenliUrl'den geçen ama URL olmayan değerler reddedilir (JSON-LD'yi düşürür)", async () => {
+    for (const kapak of ["http://", "https://[", "https://"]) {
+      expect(await blogKaydet("jehat", null, form({ ...temel, kapak }))).toEqual({ ok: false, hatalar: { kapak: "Geçerli bir adres girin." } });
+    }
+    expect(await blogKaydet("jehat", null, form({ ...temel, kapak: "https://cdn.example/k.webp" }))).toMatchObject({ ok: true });
+    expect(await blogKaydet("jehat", null, form({ ...temel, slug: "b", kapak: "/uploads/jehat/k.webp" }))).toMatchObject({ ok: true });
+  });
+
   test("kapak adresi, slug biçimi, durum ve tarih", async () => {
     expect(await blogKaydet("jehat", null, form({ ...temel, kapak: "javascript:x", slug: "Ab c", durum: "x", yayinTarihi: "2026-02-30T10:00" }))).toEqual({
       ok: false,
@@ -304,6 +312,27 @@ describe("blogSil", () => {
     expect(await blogSil("jehat", id)).toEqual({ ok: true });
     expect(await yazilar()).toEqual([]);
     expect(revalidateTag).toHaveBeenCalledWith("site:jehat", { expire: 0 });
+  });
+});
+
+describe("silmede veritabanı hatası", () => {
+  test("blogSil / blogKategoriSil: günlüğe yalnız sabit metin + kod, ham hata (veri) yazılmaz", async () => {
+    await girisYap("yonetici");
+    const gunluk = vi.spyOn(console, "error").mockImplementation(() => {});
+    const sil = vi.spyOn(db, "delete").mockImplementation(() => {
+      throw Object.assign(new Error("Failed query: params: gizli@b.com"), { cause: { code: "ER_LOCK_DEADLOCK" } });
+    });
+    try {
+      expect(await hata(() => blogSil("jehat", 1))).toBe("Error: blogSil: veritabanı hatası");
+      expect(await hata(() => blogKategoriSil("jehat", 1))).toBe("Error: blogKategoriSil: veritabanı hatası");
+      expect(gunluk.mock.calls).toEqual([
+        ["blogSil: veritabanı hatası", "ER_LOCK_DEADLOCK"],
+        ["blogKategoriSil: veritabanı hatası", "ER_LOCK_DEADLOCK"],
+      ]);
+    } finally {
+      sil.mockRestore();
+      gunluk.mockRestore();
+    }
   });
 });
 

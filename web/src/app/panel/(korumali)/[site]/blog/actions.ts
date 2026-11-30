@@ -64,7 +64,7 @@ async function blogYaz(site: PanelSite, id: number | null, form: FormData): Prom
   else if (govde.length > GOVDE_MAKS) hatalar.govde = `En fazla ${GOVDE_MAKS.toLocaleString("tr-TR")} karakter.`;
 
   const kapak = al("kapak", 500);
-  if (!guvenliUrl(kapak)) hatalar.kapak = "Geçerli bir adres girin.";
+  if (!guvenliUrl(kapak) || !URL.canParse(kapak, "https://x.invalid")) hatalar.kapak = "Geçerli bir adres girin."; // "http://" gibi değerler guvenliUrl'den geçer ama JSON-LD'de URL oluşturamaz
   const kategori = al("kategoriId");
   const kategoriId = /^\d{1,9}$/.test(kategori) ? Number(kategori) : null;
   if (kategori && (!kategoriId || !(await db.select({ id: blogKategori.id }).from(blogKategori).where(and(eq(blogKategori.id, kategoriId), eq(blogKategori.site, site)))).length)) {
@@ -102,10 +102,13 @@ async function blogYaz(site: PanelSite, id: number | null, form: FormData): Prom
 export async function blogSil(siteAdi: string, id: number): Promise<IslemSonuc> {
   const { site } = await requireSite(siteAdi);
   if (!idGecerli(id)) return { ok: false, hata: "Yazı bulunamadı." };
-  const [r] = await db.delete(blogYazi).where(and(eq(blogYazi.id, id), eq(blogYazi.site, site)));
-  if (!r.affectedRows) return { ok: false, hata: "Yazı bulunamadı." };
-  yenile(site);
-  return { ok: true };
+  const r = await dbYaz("blogSil", async (): Promise<IslemSonuc> => {
+    const [d] = await db.delete(blogYazi).where(and(eq(blogYazi.id, id), eq(blogYazi.site, site)));
+    return d.affectedRows ? { ok: true } : { ok: false, hata: "Yazı bulunamadı." };
+  });
+  if ("hatalar" in r) return { ok: false, hata: Object.values(r.hatalar)[0] };
+  if (r.ok) yenile(site);
+  return r;
 }
 
 /** Kategori ekler; adres (slug) addan üretilir. Aynı ad ya da aynı adres bu sitede zaten varsa hata. */
@@ -131,8 +134,11 @@ export async function blogKategoriKaydet(siteAdi: string, ad: string): Promise<I
 export async function blogKategoriSil(siteAdi: string, id: number): Promise<IslemSonuc> {
   const { site } = await requireSite(siteAdi);
   if (!idGecerli(id)) return { ok: false, hata: "Kategori bulunamadı." };
-  const [r] = await db.delete(blogKategori).where(and(eq(blogKategori.id, id), eq(blogKategori.site, site)));
-  if (!r.affectedRows) return { ok: false, hata: "Kategori bulunamadı." };
-  yenile(site);
-  return { ok: true };
+  const r = await dbYaz("blogKategoriSil", async (): Promise<IslemSonuc> => {
+    const [d] = await db.delete(blogKategori).where(and(eq(blogKategori.id, id), eq(blogKategori.site, site)));
+    return d.affectedRows ? { ok: true } : { ok: false, hata: "Kategori bulunamadı." };
+  });
+  if ("hatalar" in r) return { ok: false, hata: Object.values(r.hatalar)[0] };
+  if (r.ok) yenile(site);
+  return r;
 }

@@ -55,7 +55,7 @@ Testler tabloları boşaltır; bu yüzden `DATABASE_URL_TEST` veritabanı adı `
 | `DATABASE_URL` | `mysql://kullanici:parola@sunucu:3306/veritabani`; çalışma anında şart |
 | `DATABASE_URL_TEST` | Yalnız testler (`_test` ile biten veritabanı) |
 | `SITE` | Boş bırakılırsa site `Host`'tan çözülür; dolu ise o uygulama yalnız o siteyi sunar (`jehat`, `betul`) |
-| `UPLOAD_DIR` | Panel görsel yüklemelerinin klasörü. Üretimde uygulama klasörünün **dışında** kalıcı bir yol olmalı |
+| `UPLOAD_DIR` | Panel görsel yüklemelerinin klasörü. Üretimde uygulama klasörünün **dışında** kalıcı, **mutlak** bir yol olmalı |
 | `MEDIA_BASE_URL` | Görsel adresi öneki (varsayılan `/uploads`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Talep bildirimi e-postası; `SMTP_HOST` ve gönderen (`SMTP_FROM` ya da `SMTP_USER`) boşsa bildirim gönderilmez |
 | `TEMIZLIK_ANAHTARI` | `/api/temizlik` ucunun Bearer anahtarı (32+ rastgele karakter); boşsa uç her isteği reddeder |
@@ -63,8 +63,8 @@ Testler tabloları boşaltır; bu yüzden `DATABASE_URL_TEST` veritabanı adı `
 ## Hostinger'a yayın
 
 1. **Veritabanı:** hPanel'de MySQL veritabanı ve kullanıcı oluşturun; karşılaştırmayı `utf8mb4_turkish_ci` yapın (`ALTER DATABASE <ad> COLLATE utf8mb4_turkish_ci`). Sunucu MariaDB ise JSON kolonları metin döner; kod bunu karşılar (`jsonKolon`), ilk kurulumda bir kez doğrulayın.
-2. **Node.js uygulaması:** GitHub deposundan bağlayın; kök klasör `web`, Node 22, derleme `npm ci && npm run build`, başlatma `npm start`.
-3. **Ortam değişkenleri:** yukarıdaki tablodaki anahtarları Node.js uygulamasının ortamına girin. `UPLOAD_DIR` uygulama klasörünün dışında (ör. `~/domains/uploads`) olmalı ve yedeklenmeli; aksi hâlde her yayında yüklenen görseller silinir.
+2. **Node.js uygulaması:** GitHub deposundan bağlayın; kök klasör `web`, Node 22, derleme `npm ci --include=dev && npm run build` (üretim ortamı devDependencies'i atlayabilir; `tsx`, `cheerio`, `typescript` gerekir), başlatma `npm start`.
+3. **Ortam değişkenleri:** yukarıdaki tablodaki anahtarları Node.js uygulamasının ortamına girin. `UPLOAD_DIR` **mutlak yol** (ör. `/home/uXXXXXXX/domains/uploads`; `~` hPanel'de açılmaz) ve uygulama klasörünün dışında olmalı, ayrıca yedeklenmeli; aksi hâlde her yayında yüklenen görseller silinir. Üretimde göreli yol verilirse uygulama "UPLOAD_DIR mutlak yol olmalı" hatası verir.
 4. **İlk kurulum** (SSH, `web/` içinde; ortam değişkenleri kabukta tanımlı olmalı ya da `web/.env` oluşturulmalı):
    ```bash
    npm run db:migrate

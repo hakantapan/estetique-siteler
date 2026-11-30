@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   if (!kullanici) return hata("Oturumunuz sona ermiş; sayfayı yenileyip yeniden giriş yapın.", 401);
   const site = new URL(req.url).searchParams.get("site") ?? "";
   if (!siteIzinli(kullanici, site)) return hata("Site bulunamadı.", 404);
-  // ponytail: Content-Length'siz (chunked) gövde okunur; medyaKaydet boyutu yine denetler
+  // ponytail: Content-Length yoksa/chunked ise bu denetim atlanır ve req.formData() gövdeyi bütünüyle belleğe alır; sınırı yalnız proxy gövde tamponu koyar (proxy matcher bu yolu kapsar). medyaKaydet boyutu sonradan yine denetler
   if (Number(req.headers.get("content-length")) > GOVDE_SINIR) return hata("Dosya çok büyük (en fazla 8 MB).", 413);
 
   let dosya: unknown;

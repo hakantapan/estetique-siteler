@@ -10,7 +10,7 @@ import { db } from "@/db";
 import { kullanici, kullaniciSite, medya, siteAyar, tedavi, video } from "@/db/schema";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
-import { medyaKaydet, medyaSil, medyaUrl } from "@/lib/medya";
+import { medyaKaydet, medyaSil, medyaUrl, yuklemeKoku } from "@/lib/medya";
 import { seedSite } from "../scripts/seed";
 
 const ortam = vi.hoisted(() => ({ cerez: undefined as string | undefined }));
@@ -107,6 +107,23 @@ describe("medyaKaydet", () => {
     const gif = await sharp({ create: { width: 4, height: 4, channels: 3, background: "#000" } }).gif().toBuffer();
     expect(await medyaKaydet("jehat", new File([gif], "a.webp", { type: "image/webp" }))).toEqual({ ok: false, hata: "Yalnız JPG, PNG ya da WebP yüklenebilir." });
     expect(await dosyalar()).toEqual([]);
+  });
+
+  test("üretimde göreli UPLOAD_DIR (~/… dahil) reddedilir; mutlak yol ve geliştirmede göreli yol geçer", () => {
+    try {
+      vi.stubEnv("NODE_ENV", "production");
+      for (const d of ["~/domains/uploads", "./uploads", "uploads"]) {
+        vi.stubEnv("UPLOAD_DIR", d);
+        expect(() => yuklemeKoku()).toThrow("UPLOAD_DIR mutlak yol olmalı");
+      }
+      vi.stubEnv("UPLOAD_DIR", "/home/u1/domains/uploads");
+      expect(yuklemeKoku()).toBe("/home/u1/domains/uploads");
+      vi.stubEnv("NODE_ENV", "development");
+      vi.stubEnv("UPLOAD_DIR", "./uploads");
+      expect(yuklemeKoku()).toMatch(/\/uploads$/);
+    } finally {
+      vi.unstubAllEnvs(); // başarısız assert sonraki testlere NODE_ENV/UPLOAD_DIR sızdırmasın
+    }
   });
 
   test("medyaUrl MEDIA_BASE_URL'i kullanır", () => {
