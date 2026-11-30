@@ -108,3 +108,9 @@
 .panel-kabuk:has(.panel-onizleme-serit) > .panel-icerik { padding: 0; }
 .panel-onizleme-serit { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; margin: 0; padding: 8px 16px; background: #7a1f2b; color: #fff; font: 14px/1.4 system-ui, sans-serif; text-align: center; }
 .panel-onizleme-serit a { color: #fff; }
+.panel-talepler li { padding: 6px 0; border-bottom: 1px solid var(--p-cizgi); }
+.panel-talepler form button, .panel-araclar form button { font: inherit; padding: 4px 10px; border: 1px solid var(--p-cizgi); border-radius: 6px; background: var(--p-yuzey); cursor: pointer; }
+.panel-detay { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
+.panel-detay div { display: contents; }
+.panel-detay dt { font-weight: 600; }
+.panel-detay dd { margin: 0; overflow-wrap: anywhere; }

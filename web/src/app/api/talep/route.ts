@@ -1,6 +1,9 @@
 import { db } from "@/db";
 import { formTalep } from "@/db/schema";
+import { talepBildir } from "@/lib/eposta";
 import { validateTalep } from "@/lib/form";
+import { PANEL_SITELERI, type PanelSite } from "@/lib/panel/yetki";
+import { eskiTalepleriSil } from "@/lib/talep-saklama";
 import { getSiteKey } from "@/lib/site";
 
 const GOVDE_SINIR = 10 * 1024; // bayt
@@ -48,8 +51,9 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, hata: "Çok fazla talep gönderdiniz. Biraz sonra tekrar deneyin." }, { status: 429 });
   }
 
+  let id: number;
   try {
-    await db.insert(formTalep).values({ site, ...r.veri });
+    [{ insertId: id }] = await db.insert(formTalep).values({ site, ...r.veri });
   } catch (e) {
     // DrizzleQueryError mesajı ve params'ı bağlı değerlerin (ad, telefon, e-posta, mesaj) hepsini taşır; hata nesnesi asla günlüğe yazılmaz; fırlatılan değer null da olabilir
     console.error("form_talep yazılamadı:", (e as { cause?: { code?: string } } | null)?.cause?.code);
@@ -57,6 +61,13 @@ export async function POST(req: Request) {
       { ok: false, hata: "Talebiniz kaydedilemedi. Lütfen biraz sonra tekrar deneyin ya da bizi telefonla arayın." },
       { status: 500 },
     );
+  }
+  // Scarlet panelde yok (R1): saklama ve bildirim yalnız panel sitelerinde
+  if ((PANEL_SITELERI as readonly string[]).includes(site)) {
+    const panelSite = site as PanelSite;
+    // ponytail: istek içinde beklenir (SMTP yavaşsa yanıt gecikir); gerekirse next/server after() ile yanıttan sonraya alınır
+    await eskiTalepleriSil(panelSite).catch(() => console.error("eski talepler silinemedi")); // talep kaydedildi; hata yanıtı bozmaz
+    await talepBildir(panelSite, { id, ...r.veri, olusturma: new Date() });
   }
   return Response.json({ ok: true }, { status: 201 });
 }

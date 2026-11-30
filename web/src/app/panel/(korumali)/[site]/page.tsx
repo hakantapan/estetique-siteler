@@ -3,9 +3,8 @@ import Link from "next/link";
 import { db } from "@/db";
 import { formTalep, tedavi } from "@/db/schema";
 import { requireSite } from "@/lib/panel/yetki";
+import { tarih } from "@/lib/panel/tarih";
 import { siteDomain } from "@/lib/site";
-
-const tarih = (d: Date) => d.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", dateStyle: "medium", timeStyle: "short" });
 
 export default async function Pano({ params }: PageProps<"/panel/[site]">) {
   const { site } = await requireSite((await params).site);
