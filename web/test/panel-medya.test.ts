@@ -1,13 +1,13 @@
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import sharp from "sharp";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { medyaAltKaydet, medyaKaldir, medyaListe, medyaYukle } from "@/app/panel/(korumali)/[site]/medya/actions";
 import { GET } from "@/app/uploads/[...yol]/route";
 import { db } from "@/db";
-import { kullanici, kullaniciSite, medya, siteAyar, tedavi } from "@/db/schema";
+import { kullanici, kullaniciSite, medya, siteAyar, tedavi, video } from "@/db/schema";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 import { medyaKaydet, medyaSil, medyaUrl } from "@/lib/medya";
@@ -217,5 +217,20 @@ describe("medya action'ları", () => {
       await db.update(tedavi).set({ kapak }).where(kosul);
     }
     expect(await medyaSil("jehat", r.medya.id)).toEqual({ ok: true });
+  });
+
+  test("video kapağında kullanılan görsel silinemez; başka sitenin aynı adresli kapağı engellemez", async () => {
+    const r = await medyaKaydet("jehat", await png(10, 10));
+    if (!r.ok) throw new Error(r.hata);
+    const [v] = await db.insert(video).values({ site: "jehat", url: "https://www.instagram.com/p/MedyaDeneme/", baslik: "Medya denemesi", kapak: r.medya.url, sira: 99 }).$returningId();
+    const [b] = await db.insert(video).values({ site: "betul", url: "https://www.instagram.com/p/MedyaDeneme/", baslik: "Medya denemesi", kapak: r.medya.url, sira: 99 }).$returningId();
+    try {
+      expect(await medyaSil("jehat", r.medya.id)).toEqual({ ok: false, hata: 'Bu görsel "Medya denemesi" videosunun kapağında kullanılıyor; önce orada değiştirin.' });
+      expect(await satirlar()).toHaveLength(1);
+      await db.delete(video).where(eq(video.id, v.id));
+      expect(await medyaSil("jehat", r.medya.id)).toEqual({ ok: true }); // betul'un kapağı jehat'in görselini tutmaz
+    } finally {
+      await db.delete(video).where(inArray(video.id, [v.id, b.id]));
+    }
   });
 });
