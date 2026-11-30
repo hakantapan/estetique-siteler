@@ -82,6 +82,16 @@ describe("getBlogYazi / getBlogTaslak", () => {
   });
 });
 
+describe("kategori başka siteye aitse", () => {
+  test("kategori adı gösterilmez (kategori eşleşmesi site ile de yapılır)", async () => {
+    const [{ id: betulKat }] = await db.insert(blogKategori).values({ site: "betul", ad: "Betül kategorisi", slug: "betul" }).$returningId();
+    const [{ insertId }] = await yaz({ slug: "yabanci", kategoriId: betulKat });
+    expect((await getBlogListe("jehat"))[0]).toMatchObject({ slug: "yabanci", kategori: null });
+    expect(await getBlogYazi("jehat", "yabanci")).toMatchObject({ kategori: null });
+    expect(await getBlogTaslak("jehat", insertId)).toMatchObject({ kategori: null });
+  });
+});
+
 describe("/blog", () => {
   test("yayında yazı yokken 404 (taslak ve gelecek tarihli sayılmaz)", async () => {
     await expect(ListePage()).rejects.toMatchObject(bulunamadi);

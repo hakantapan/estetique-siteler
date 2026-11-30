@@ -1,11 +1,11 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { and, eq } from "drizzle-orm";
+import { and, eq, or, sql } from "drizzle-orm";
 import sharp, { type Metadata, type OutputInfo } from "sharp";
 import { db } from "@/db";
 import { dbHatasi } from "@/lib/panel/dbHata";
-import { medya, siteAyar, tedavi, video } from "@/db/schema";
+import { blogYazi, medya, siteAyar, tedavi, video } from "@/db/schema";
 import type { PanelSite } from "@/lib/panel/yetki";
 
 export const MEDYA_MAKS_BAYT = 8 * 1024 * 1024;
@@ -87,13 +87,13 @@ export async function medyaKaydet(site: PanelSite, dosya: File): Promise<MedyaSo
   }
 }
 
-/** Sitenin medyasını siler (başka sitenin kaydına dokunmaz). Site ayarlarında portre/foto, tedavi kapağı ya da video kapağı olarak kullanılan görsel silinmez. */
+/** Sitenin medyasını siler (başka sitenin kaydına dokunmaz). Site ayarlarında portre/foto, tedavi kapağı, video kapağı ya da blog yazısının kapağı/gövdesinde kullanılan görsel silinmez. */
 export async function medyaSil(site: PanelSite, id: number): Promise<{ ok: true } | { ok: false; hata: string }> {
   const [k] = await db.select().from(medya).where(and(eq(medya.id, id), eq(medya.site, site)));
   if (!k) return { ok: false, hata: "Görsel bulunamadı." };
   const url = medyaUrl(k.dosya);
   const [ayar] = await db.select({ veri: siteAyar.veri }).from(siteAyar).where(eq(siteAyar.site, site));
-  // ponytail: site ayarları, tedavi ve video kapakları denetlenir; başka bir kayıt medya kullanmaya başlayınca buraya eklenmeli
+  // ponytail: site ayarları, tedavi/video kapakları ve blog yazıları (kapak + gövdedeki adres) denetlenir; başka bir kayıt medya kullanmaya başlayınca buraya eklenmeli
   if (ayar && (ayar.veri.portre === url || ayar.veri.foto === url)) {
     return { ok: false, hata: "Bu görsel site ayarlarında kullanılıyor; önce orada değiştirin." };
   }
@@ -101,6 +101,13 @@ export async function medyaSil(site: PanelSite, id: number): Promise<{ ok: true 
   if (kapak) return { ok: false, hata: `Bu görsel "${kapak.ad}" tedavisinin kapağında kullanılıyor; önce orada değiştirin.` };
   const [videoKapak] = await db.select({ baslik: video.baslik }).from(video).where(and(eq(video.site, site), eq(video.kapak, url))).limit(1);
   if (videoKapak) return { ok: false, hata: `Bu görsel "${videoKapak.baslik}" videosunun kapağında kullanılıyor; önce orada değiştirin.` };
+  // gövdede adres düz metin aranır (locate: LIKE'taki "_" ve "%" kaçırma derdi yok)
+  const [yazi] = await db
+    .select({ baslik: blogYazi.baslik, kapak: blogYazi.kapak })
+    .from(blogYazi)
+    .where(and(eq(blogYazi.site, site), or(eq(blogYazi.kapak, url), sql`locate(${url}, ${blogYazi.govde}) > 0`)))
+    .limit(1);
+  if (yazi) return { ok: false, hata: `Bu görsel "${yazi.baslik}" yazısının ${yazi.kapak === url ? "kapağında" : "gövdesinde"} kullanılıyor; önce orada değiştirin.` };
   await db.delete(medya).where(and(eq(medya.id, id), eq(medya.site, site)));
   const tam = medyaDosyaYolu(k.dosya.split("/"));
   if (tam) await rm(tam, { force: true });

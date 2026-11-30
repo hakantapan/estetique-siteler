@@ -23,7 +23,7 @@ export function yukle(site: string, dosya: File, setHata: (h: string) => void, b
   });
 }
 
-type Props = { site: string; name: string; deger: string; hatali?: boolean; onDegis?: () => void };
+type Props = { site: string; name: string; deger: string; hatali?: boolean; onDegis?: (url: string) => void };
 
 /**
  * Bir form içinde görsel alanı: önizleme + site medyasından seçim + yükleme. Seçilen görselin adresini `name` alanına yazar
@@ -39,7 +39,7 @@ export function MedyaSec({ site, name, deger, hatali, onDegis }: Props) {
   const sec = (u: string) => {
     setUrl(u);
     setListe(null);
-    onDegis?.();
+    onDegis?.(u); // seçilen adres (Editor görseli imlece ekler); form yalnız "değişti" der
   };
 
   return (

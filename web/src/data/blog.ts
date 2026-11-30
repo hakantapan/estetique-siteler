@@ -25,11 +25,14 @@ const kartAlanlari = {
 // Taslakta tarih boş olabilir (önizleme); o zaman bugün.
 const tarih = <T extends { yayinTarihi: Date | string | null }>(x: T) => ({ ...x, yayinTarihi: new Date(x.yayinTarihi ?? Date.now()) });
 
+// başka sitenin kategorisi (panel bunu kaydetmez, ama veri yine de sızmasın) eşleşmez
+const kategoriEslesme = (site: DoktorSite) => and(eq(blogKategori.id, blogYazi.kategoriId), eq(blogKategori.site, site));
+
 const listeOku = (site: DoktorSite) =>
   db
     .select(kartAlanlari)
     .from(blogYazi)
-    .leftJoin(blogKategori, eq(blogKategori.id, blogYazi.kategoriId))
+    .leftJoin(blogKategori, kategoriEslesme(site))
     .where(blogYayinda(site))
     .orderBy(desc(blogYazi.yayinTarihi), desc(blogYazi.id));
 
@@ -41,13 +44,13 @@ export async function getBlogListe(site: DoktorSite): Promise<BlogKart[]> {
 
 const detayAlanlari = { ...kartAlanlari, id: blogYazi.id, govde: blogYazi.govde, yazar: blogYazi.yazar, seoBaslik: blogYazi.seoBaslik, seoAciklama: blogYazi.seoAciklama };
 
-async function yaziSorgu(kosul: SQL | undefined) {
-  const [x] = await db.select(detayAlanlari).from(blogYazi).leftJoin(blogKategori, eq(blogKategori.id, blogYazi.kategoriId)).where(kosul);
+async function yaziSorgu(site: DoktorSite, kosul: SQL | undefined) {
+  const [x] = await db.select(detayAlanlari).from(blogYazi).leftJoin(blogKategori, kategoriEslesme(site)).where(kosul);
   return x ?? null;
 }
 
 async function yaziOku(site: DoktorSite, slug: string) {
-  const x = await yaziSorgu(and(blogYayinda(site), eq(blogYazi.slug, slug)));
+  const x = await yaziSorgu(site, and(blogYayinda(site), eq(blogYazi.slug, slug)));
   // veritabanı karşılaştırması harf duyarsız: yalnız kayıttaki tam yazım eşleşir (tedavi rotasındaki gibi)
   return x?.slug === slug ? x : null;
 }
@@ -63,6 +66,6 @@ export async function getBlogYazi(site: DoktorSite, slug: string): Promise<BlogD
 
 /** Panel önizlemesi: durumdan bağımsız, kaydedilmiş hâl; önbelleksiz. Yetki çağıranın işidir. */
 export async function getBlogTaslak(site: DoktorSite, id: number): Promise<BlogDetay | null> {
-  const x = await yaziSorgu(and(eq(blogYazi.site, site), eq(blogYazi.id, id)));
+  const x = await yaziSorgu(site, and(eq(blogYazi.site, site), eq(blogYazi.id, id)));
   return x && tarih(x);
 }

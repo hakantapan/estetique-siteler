@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 
 type Rol = "yonetici" | "editor";
 
-// Blog Plan 5'te eklenir
 const MODULLER = [
   ["Pano", ""],
   ["Tedaviler", "/tedaviler"],
+  ["Blog", "/blog"],
   ["SSS ve Konular", "/sss"],
   ["Instagram", "/instagram"],
   ["Hakkımda", "/hakkimda"],
