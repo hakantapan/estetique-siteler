@@ -1,8 +1,8 @@
 import { Asagi, Kapat, Menu, Ok } from "./ikonlar";
-import { HAKKIMDA, bolum, tedaviHref, type Props } from "./yardimci";
+import { BLOG, HAKKIMDA, bolum, tedaviHref, type Props } from "./yardimci";
 
 /** `aktif`: eski Hakkımda sayfasındaki gibi menüde o bağlantı seçili görünür. */
-export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" }) {
+export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" | "blog" }) {
   return (
     <div className="nav">
       <div className="nav-inner">
@@ -25,6 +25,7 @@ export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" }) {
             </div>
           </details>
           <a href={HAKKIMDA} className={aktif === "hakkimda" ? "is-current" : undefined}>Hakkımda</a>
+          {s.blogVar && <a href={BLOG} className={aktif === "blog" ? "is-current" : undefined}>Blog</a>}
           <a href={bolum("sss")}>SSS</a>
           <a href={bolum("iletisim")}>İletişim</a>
         </div>
@@ -58,6 +59,7 @@ export function MobilMenu({ s }: Props) {
           ])}
         </details>
         <a href={HAKKIMDA} data-mobil-menu>Hakkımda</a>
+        {s.blogVar && <a href={BLOG} data-mobil-menu>Blog</a>}
         <a href={bolum("sss")} data-mobil-menu>SSS</a>
         <a href={bolum("iletisim")} data-mobil-menu>İletişim</a>
       </nav>

@@ -3,6 +3,7 @@ import type { DoktorSayfa } from "@/data/doktor";
 export type Props = { s: DoktorSayfa };
 
 export const HAKKIMDA = "/hakkimda";
+export const BLOG = "/blog";
 /** Bölüm bağlantısı her zaman mutlak: ana sayfada aynı belgede kaydırır, alt sayfada ana sayfaya götürür. */
 export const bolum = (id: "hizmetler" | "iletisim" | "sss" | "hero") => (id === "hero" ? "/" : `/#${id}`);
 /** Veritabanından gelen "#iletisim" gibi göreli hedefler alt sayfalarda da çalışsın. */

@@ -1,10 +1,11 @@
-import { and, asc, eq, ne, type SQL } from "drizzle-orm";
+import { and, asc, count, eq, ne, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import type { HakkimdaSayfa, SiteAyar, SiteMetin, TedaviDetay } from "@/db/schema";
 import { getSiteKey } from "@/lib/site";
+import { blogYayinda } from "./blog";
 
 export type DoktorSite = "jehat" | "betul";
 
@@ -49,7 +50,7 @@ async function oku(site: DoktorSite) {
   const ayar = await db.query.siteAyar.findFirst({ where: eq(t.siteAyar.site, site) });
   const ozgecmis = await db.query.ozgecmis.findFirst({ where: eq(t.ozgecmis.site, site) });
   if (!ayar || !ozgecmis) throw new Error(`${site}: site_ayar/ozgecmis kaydı yok (scripts/seed.ts çalıştırıldı mı?)`);
-  const [kategoriler, tedaviler, sss, konular, videolar] = await Promise.all([
+  const [kategoriler, tedaviler, sss, konular, videolar, [blog]] = await Promise.all([
     db.select().from(t.tedaviKategori).where(eq(t.tedaviKategori.site, site)).orderBy(asc(t.tedaviKategori.sira), asc(t.tedaviKategori.id)),
     db
       .select({
@@ -70,6 +71,7 @@ async function oku(site: DoktorSite) {
       .from(t.video)
       .where(eq(t.video.site, site))
       .orderBy(asc(t.video.sira), asc(t.video.id)),
+    db.select({ n: count() }).from(t.blogYazi).where(blogYayinda(site)),
   ]);
   return {
     site,
@@ -92,6 +94,7 @@ async function oku(site: DoktorSite) {
     sss,
     konular,
     videolar,
+    blogVar: blog.n > 0, // menüde Blog bağlantısı yalnız yayında yazı varken
   };
 }
 

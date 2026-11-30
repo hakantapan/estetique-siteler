@@ -8,11 +8,18 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p ${PORT:-3000}",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "seed": "tsx scripts/seed.ts",
+    "admin": "tsx scripts/create-admin.ts"
   },
   "dependencies": {
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
     "drizzle-orm": "^0.45.4",
     "mysql2": "^3.24.6",
     "next": "16.4.6",

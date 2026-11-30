@@ -114,3 +114,29 @@
 .panel-detay div { display: contents; }
 .panel-detay dt { font-weight: 600; }
 .panel-detay dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Blog: yazı listesi, kategoriler, gövde editörü (Editor.tsx) */
+.panel-tablo { width: 100%; border-collapse: collapse; }
+.panel-tablo th, .panel-tablo td { padding: 8px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--p-cizgi); }
+.panel-tablo th { font-size: .85rem; color: var(--p-soluk); }
+.panel-kategori-liste { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.panel-kategori-liste li { display: inline-flex; gap: 8px; align-items: center; padding: 2px 4px 2px 12px; border: 1px solid var(--p-cizgi); border-radius: 999px; background: var(--p-zemin); }
+.panel-kategori-ekle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.panel-kategori-ekle input { font: inherit; padding: 6px 8px; border: 1px solid var(--p-cizgi); border-radius: 6px; }
+.panel-kategori-ekle button { font: inherit; padding: 6px 12px; border: 1px solid var(--p-cizgi); border-radius: 6px; background: var(--p-yuzey); cursor: pointer; }
+.panel-kategori-ekle button:disabled { opacity: .6; cursor: default; }
+.panel-kategori-ekle .panel-hata { min-height: 0; margin: 0; }
+.panel-alan .panel-etiket { font-weight: 600; font-size: .9rem; }
+.panel-editor { border: 1px solid var(--p-cizgi); border-radius: 6px; background: var(--p-yuzey); }
+.panel-editor-cubuk { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-bottom: 1px solid var(--p-cizgi); background: var(--p-zemin); }
+.panel-editor-cubuk button { font: inherit; font-size: .85rem; padding: 4px 10px; border: 1px solid var(--p-cizgi); border-radius: 6px; background: var(--p-yuzey); cursor: pointer; }
+.panel-editor-cubuk button[aria-pressed="true"] { background: var(--p-vurgu); border-color: var(--p-vurgu); color: #fff; }
+.panel-editor-gorsel { padding: 12px; border-bottom: 1px solid var(--p-cizgi); }
+.panel-editor-icerik .ProseMirror { min-height: 320px; padding: 12px 16px; outline: none; overflow-wrap: break-word; }
+.panel-editor-icerik .ProseMirror:focus-visible { outline: 2px solid var(--p-vurgu); outline-offset: -2px; }
+.panel-editor-icerik .ProseMirror > * + * { margin-top: .8em; }
+.panel-editor-icerik .ProseMirror h2 { font-size: 1.4rem; }
+.panel-editor-icerik .ProseMirror h3 { font-size: 1.15rem; }
+.panel-editor-icerik .ProseMirror blockquote { margin-left: 0; padding-left: 16px; border-left: 3px solid var(--p-cizgi); color: var(--p-soluk); }
+.panel-editor-icerik .ProseMirror img { max-width: 100%; height: auto; }
+.panel-editor-icerik .ProseMirror img.ProseMirror-selectednode { outline: 3px solid var(--p-vurgu); }

@@ -77,11 +77,11 @@ test("/panel izinli siteye yönlenir; isteğin alan adı tercih edilir, Scarlet 
 test("menü sırası; Kullanıcılar yalnız yöneticide", () => {
   const ad = (rol: "yonetici" | "editor") => menuOgeleri("betul", rol).map((m) => m.ad);
   expect(ad("yonetici")).toEqual([
-    "Pano", "Tedaviler", "SSS ve Konular", "Instagram", "Hakkımda", "Form talepleri", "Medya", "Site ayarları", "Kullanıcılar",
+    "Pano", "Tedaviler", "Blog", "SSS ve Konular", "Instagram", "Hakkımda", "Form talepleri", "Medya", "Site ayarları", "Kullanıcılar",
   ]);
   expect(ad("editor")).not.toContain("Kullanıcılar");
   expect(menuOgeleri("betul", "editor").map((m) => m.href)).toEqual([
-    "/panel/betul", "/panel/betul/tedaviler", "/panel/betul/sss", "/panel/betul/instagram", "/panel/betul/hakkimda",
+    "/panel/betul", "/panel/betul/tedaviler", "/panel/betul/blog", "/panel/betul/sss", "/panel/betul/instagram", "/panel/betul/hakkimda",
     "/panel/betul/talepler", "/panel/betul/medya", "/panel/betul/ayarlar",
   ]);
 });

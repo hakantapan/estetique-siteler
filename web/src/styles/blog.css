@@ -1,0 +1,45 @@
+  /* Blog sayfaları (/blog, /blog/[slug]): doktor.css'in renk değişkenleri ve hero arka planıyla birlikte yalnız bu sayfalarda yüklenir. */
+  .menu a.is-current{background:rgba(162,52,70,.08);color:var(--primary)} /* hakkimda.css'tekiyle aynı; doktor.css'te yok */
+  .bl-head{padding:132px 32px 48px}
+  .bl-head .glow{height:340px} /* kısa bantta doktor.css'in 620px'lik ışığı alt kenarda kesilip çizgi bırakır */
+  .bl-in{position:relative;z-index:2;max-width:1180px;margin:0 auto}
+  .bl-in--yazi{max-width:760px}
+  .bl-in--yazi h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;overflow-wrap:break-word}
+  .bl-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
+  .bl-in--yazi .bl-meta{margin-top:22px}
+  .bl-meta>*+*::before{content:'·';margin-right:10px}
+
+  .bl-liste{max-width:1180px;margin:0 auto;padding:16px 32px 96px}
+  .bl-grid{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .bl-kart{display:flex;flex-direction:column;height:100%;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-md);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .bl-kart:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .bl-kart img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#E8E4DE}
+  .bl-kart-ic{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px}
+  .bl-kart .bl-meta span{color:var(--primary)}
+  .bl-kart h2{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word;transition:color .2s}
+  .bl-kart:hover h2{color:var(--primary)}
+  .bl-ozet{font-size:15px;line-height:1.65;color:var(--muted)}
+
+  .bl-yazi{max-width:824px;margin:0 auto;padding:8px 32px 96px} /* 760 + yan boşluklar: başlıkla aynı sütun */
+  .bl-kapak{display:block;width:100%;max-height:460px;object-fit:cover;margin-bottom:40px;border-radius:24px;background:#E8E4DE;box-shadow:var(--shadow-lg)}
+  .bl-govde{font-size:17px;line-height:1.8;color:rgba(34,35,41,.85);overflow-wrap:break-word}
+  .bl-govde>*+*{margin-top:1.1em}
+  .bl-govde h2{margin-top:2em;font-size:clamp(1.55rem,2.6vw,2rem);line-height:1.15;font-weight:600;letter-spacing:-.03em;color:var(--fg)}
+  .bl-govde h3{margin-top:1.7em;font-size:1.25rem;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:var(--fg)}
+  .bl-govde ul,.bl-govde ol{padding-left:1.4em}
+  .bl-govde li+li{margin-top:.4em}
+  .bl-govde a{color:var(--primary);text-underline-offset:3px}
+  .bl-govde blockquote{padding:4px 0 4px 20px;border-left:2px solid var(--pink);color:var(--muted)}
+  .bl-govde img{display:block;max-width:100%;height:auto;border-radius:16px}
+  .bl-geri{display:inline-block;margin-top:56px;font-size:14px;font-weight:600;color:var(--primary);text-decoration:none}
+  .bl-geri:hover{text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:1000px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){
+    .bl-head{padding:112px 20px 40px}
+    .bl-liste{padding:8px 16px 72px}
+    .bl-grid{grid-template-columns:1fr}
+    .bl-yazi{padding:0 20px 72px}
+    .bl-kapak{margin-bottom:28px;border-radius:18px}
+    .bl-govde{font-size:16.5px}
+  }

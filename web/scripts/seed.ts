@@ -1,4 +1,4 @@
-// Kullanım (web/ içinden): npx tsx scripts/seed.ts
+// Kullanım (web/ içinden): npm run seed   (üretimde: NODE_ENV=production iken yalnız `npm run seed -- --force`)
 // Jehat ve Betül'ün eski statik ana sayfalarını okuyup içeriği veritabanına yazar.
 // Ardından scripts/hizmetler/*.json'daki tedavi detaylarını ve görsellerini ekler (seedDetay),
 // son olarak kökteki doktor-<doktor>-kizilkan.html Hakkımda sayfasını özgeçmişe yazar (seedHakkimda).
@@ -343,7 +343,11 @@ export async function seedHakkimda(site: DoktorSite, htmlPath: string): Promise<
 
 // paket CJS; tsx üst düzey await desteklemez
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
-  process.loadEnvFile(); // web/.env; @/db içe aktarılmadan önce
+  if (existsSync(".env")) process.loadEnvFile(); // web/.env (yoksa ortamdaki değişkenler); @/db içe aktarılmadan önce
+  if (process.env.NODE_ENV === "production" && !process.argv.includes("--force")) {
+    console.error("Üretimde tohum betiği panelden yapılan bütün içerik değişikliklerini siler; yine de çalıştırmak için --force verin (npm run seed -- --force).");
+    process.exit(1);
+  }
   (async () => {
     const hizmetler = path.join(KOK, "scripts", "hizmetler");
     for (const site of ["jehat", "betul"] as const) {

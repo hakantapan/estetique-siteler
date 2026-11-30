@@ -83,6 +83,9 @@ test.each([
   ["/", false],
   ["/tedaviler/x", false],
   ["/api/talep", false],
+  ["/api/temizlik", true],
+  ["/api/panel/medya", true],
+  ["/api/panelx", false],
 ])("bakimMuaf(%s) = %s", (yol, beklenen) => {
   expect(bakimMuaf(yol)).toBe(beklenen);
 });
