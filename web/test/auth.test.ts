@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, scryptSync } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { beforeEach, expect, test, vi } from "vitest";
@@ -46,8 +46,16 @@ test("parola özeti doğrulanır, düz metni içermez", async () => {
   expect(await verifyPassword("Gizli-123", h)).toBe(true);
   expect(await verifyPassword("gizli-123", h)).toBe(false);
   expect(h).not.toContain("Gizli-123");
-  expect(h).toMatch(/^scrypt\$[0-9a-f]+\$[0-9a-f]+$/);
+  expect(h).toMatch(/^scrypt\$131072\$8\$1\$[0-9a-f]{32}\$[0-9a-f]{128}$/);
   expect(await verifyPassword("x", "bozuk")).toBe(false);
+  expect(await verifyPassword("x", "scrypt$abc$8$1$00$00")).toBe(false);
+});
+
+test("eski biçimli scrypt$<tuz>$<özet> (Node varsayılanları N=16384, r=8, p=1) doğrulanır", async () => {
+  const tuz = Buffer.from("00112233445566778899aabbccddeeff", "hex");
+  const eski = `scrypt$${tuz.toString("hex")}$${scryptSync("Gizli-123", tuz, 64).toString("hex")}`;
+  expect(await verifyPassword("Gizli-123", eski)).toBe(true);
+  expect(await verifyPassword("gizli-123", eski)).toBe(false);
 });
 
 test("giriş: e-posta kırpılır/küçültülür, 5 hatada kilit, olmayan kullanıcı aynı yanıt", async () => {
