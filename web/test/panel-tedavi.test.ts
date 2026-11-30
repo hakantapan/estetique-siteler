@@ -331,6 +331,12 @@ describe("önizleme", () => {
       const html = renderToStaticMarkup(await Onizleme(params(lipo.id)));
       expect(html).toContain("Son güncelleme: 5 Ocak 2027");
       expect(html).toContain('"lastReviewed":"2027-01-05"');
+      for (const bozuk of ["bad", "30.11.2026"]) {
+        await db.update(tedavi).set({ detay: { ...lipo.detay, guncelleme: bozuk } }).where(eq(tedavi.id, lipo.id));
+        const h = renderToStaticMarkup(await Onizleme(params(lipo.id))); // 500 değil, sabit tarih
+        expect(h).toContain("Son güncelleme: 30 Kasım 2026");
+        expect(h).toContain('"lastReviewed":"2026-11-30"');
+      }
     } finally {
       await db.update(tedavi).set({ detay: lipo.detay }).where(eq(tedavi.id, lipo.id));
     }

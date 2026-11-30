@@ -9,9 +9,10 @@ export type TedaviProps = { s: DoktorSayfa; t: TedaviSayfa };
 const VARSAYILAN_GUNCELLEME = "2026-11-30"; // panelde tarih girilmemiş tedaviler
 const TARIH = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-/** Son güncelleme: panelde girilen `detay.guncelleme` (ISO), yoksa sabit tarih. metin: "30 Kasım 2026". */
+/** Son güncelleme: `detay.guncelleme` (ISO); yoksa ya da bozuksa (panel dışı yazılmış kayıt) sabit tarih. metin: "30 Kasım 2026". */
 export function guncelleme(t: TedaviSayfa): { iso: string; metin: string } {
-  const iso = t.tedavi.detay.guncelleme || VARSAYILAN_GUNCELLEME;
+  const g = t.tedavi.detay.guncelleme ?? "";
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(g) && !isNaN(+new Date(g)) ? g : VARSAYILAN_GUNCELLEME;
   return { iso, metin: TARIH.format(new Date(iso)) };
 }
 
