@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { tedavi } from "@/db/schema";
+import { blogYayinda } from "@/data/blog";
+import { blogYazi, tedavi } from "@/db/schema";
 import { getSiteKey, siteDomain, type SiteKey } from "@/lib/site";
 
-/** Yayındaki sayfalar: ana sayfa, /hakkimda ve detayı yayında olan tedaviler. Politika sayfaları noindex olduğundan yok. */
+/** Yayındaki sayfalar: ana sayfa, /hakkimda, detayı yayında olan tedaviler ve (yazı varsa) /blog ile yazıları. Politika sayfaları noindex olduğundan yok. */
 export async function sitemapGirdileri(site: SiteKey): Promise<MetadataRoute.Sitemap> {
   if (site === "scarlet") return []; // henüz sayfası yok (bakımda)
   const kok = `https://${siteDomain(site)}`;
@@ -13,7 +14,14 @@ export async function sitemapGirdileri(site: SiteKey): Promise<MetadataRoute.Sit
     .from(tedavi)
     .where(and(eq(tedavi.site, site), eq(tedavi.yayinda, true), eq(tedavi.detayYayinda, true)))
     .orderBy(asc(tedavi.sira), asc(tedavi.id));
-  return [`${kok}/`, `${kok}/hakkimda`, ...slugs.map((t) => `${kok}/tedaviler/${t.slug}`)].map((url) => ({ url }));
+  const yazilar = await db.select({ slug: blogYazi.slug }).from(blogYazi).where(blogYayinda(site)).orderBy(desc(blogYazi.yayinTarihi), desc(blogYazi.id));
+  return [
+    `${kok}/`,
+    `${kok}/hakkimda`,
+    ...(yazilar.length ? [`${kok}/blog`] : []),
+    ...slugs.map((t) => `${kok}/tedaviler/${t.slug}`),
+    ...yazilar.map((y) => `${kok}/blog/${y.slug}`),
+  ].map((url) => ({ url }));
 }
 
 // getSiteKey() istek başlığını okuduğundan çıktı önbelleğe alınmaz; her alan adı kendi sitemap'ini alır.
