@@ -8,6 +8,7 @@ import { doktorSitesi, getHakkimda } from "@/data/doktor";
 import { siteDomain } from "@/lib/site";
 // eski sayfa kendi <style> bloğunu kullanıyordu; doktor.css burada yüklenmez
 import "@/styles/hakkimda.css";
+import "@/styles/menu.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getHakkimda(await doktorSitesi());

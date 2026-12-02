@@ -8,6 +8,7 @@ import { getDoktorSayfa } from "@/data/doktor";
 import { requireSite } from "@/lib/panel/yetki";
 import "@/styles/doktor.css";
 import "@/styles/blog.css";
+import "@/styles/menu.css";
 
 // panel düzeni zaten noindex; önizleme yayında olmayan içerik gösterdiği için burada da açıkça
 export const metadata: Metadata = { title: "Önizleme", robots: { index: false, follow: false } };

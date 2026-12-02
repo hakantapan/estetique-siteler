@@ -10,6 +10,7 @@ import { TedaviHero, sayfaBasligi, sayfaUrl } from "@/components/tedavi/TedaviHe
 import { doktorSitesi, getDoktorSayfa, getTedaviDetay } from "@/data/doktor";
 import "@/styles/doktor.css";
 import "@/styles/tedavi.css";
+import "@/styles/menu.css";
 
 async function oku(params: PageProps<"/tedaviler/[slug]">["params"]) {
   const [site, { slug }] = await Promise.all([doktorSitesi(), params]);

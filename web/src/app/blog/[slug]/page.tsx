@@ -8,6 +8,7 @@ import { getBlogListe, getBlogYazi } from "@/data/blog";
 import { doktorSitesi, getDoktorSayfa } from "@/data/doktor";
 import "@/styles/doktor.css";
 import "@/styles/blog.css";
+import "@/styles/menu.css";
 
 async function oku(params: PageProps<"/blog/[slug]">["params"]) {
   const [site, { slug }] = await Promise.all([doktorSitesi(), params]);

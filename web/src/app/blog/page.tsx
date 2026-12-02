@@ -9,6 +9,7 @@ import { doktorSitesi, getDoktorSayfa } from "@/data/doktor";
 import { siteDomain } from "@/lib/site";
 import "@/styles/doktor.css";
 import "@/styles/blog.css";
+import "@/styles/menu.css";
 
 async function oku() {
   const site = await doktorSitesi();

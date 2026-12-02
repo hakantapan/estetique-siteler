@@ -10,7 +10,8 @@ export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" | "blog" }) {
         <div className="menu">
           <details className="mm">
             <summary>İşlemler <Asagi /></summary>
-            <div className="mm-panel" style={{ "--n": s.kategoriler.length } as React.CSSProperties}>
+            <div className="mm-panel">
+              <div className="mm-cols">
               {s.kategoriler.map((k) => (
                 <div className="mm-col" key={k.ad}>
                   <a className="mm-h" href={bolum("hizmetler")}>{k.ad}<Ok /></a>
@@ -21,6 +22,7 @@ export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" | "blog" }) {
                   </ul>
                 </div>
               ))}
+              </div>
               <a className="mm-feat" href={bolum("iletisim")}><small>Öne çıkan</small><b>{s.metin.menuOne.baslik}</b><span>{s.metin.menuOne.metin}</span><i><Ok /></i></a>
             </div>
           </details>

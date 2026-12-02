@@ -178,8 +178,6 @@
   @media (max-width:560px){.footer-top{grid-template-columns:1fr;gap:32px}.fbrand{grid-column:auto}}
 
   /* mobile menu */
-  .mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;flex-direction:column;padding:80px 28px 32px}
-  .mobile-menu.open{display:flex}
   .mobile-menu__brand{position:absolute;top:24px;left:28px;font-weight:600;font-size:15px;color:var(--fg);display:flex;align-items:center;gap:8px;text-decoration:none}
   .mobile-menu__brand .mark{width:22px;height:22px;background:var(--fg);border-radius:6px;display:grid;place-items:center}
   .mobile-menu__brand .mark::before{content:'';width:9px;height:9px;background:var(--primary);border-radius:2px;transform:rotate(45deg)}
@@ -221,8 +219,6 @@
   .mm summary:hover,.mm[open] summary{background:rgba(34,35,41,.06)}
   .mm summary svg{width:14px;height:14px;transition:transform .2s}
   .mm[open] summary svg{transform:rotate(180deg)}
-  .mm-panel{position:absolute;left:0;right:0;top:calc(100% + 10px);background:var(--bg-bright);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-xl);padding:26px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) 220px;gap:26px;z-index:120;animation:mmIn .18s ease-out}
-  @keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .mm-col a{text-decoration:none}
   .mm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--fg);padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--border)}
   .mm-h svg{width:13px;height:13px;color:var(--primary)}

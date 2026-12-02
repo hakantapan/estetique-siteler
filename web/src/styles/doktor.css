@@ -27,8 +27,6 @@
   .nav{position:fixed;top:0;left:0;right:0;padding:18px 28px;z-index:100}
   .menu-toggle{display:none;background:transparent;border:1px solid var(--border);border-radius:9px;cursor:pointer;padding:8px;color:var(--fg);align-items:center;justify-content:center;width:36px;height:36px}
   .menu-toggle svg{display:block;width:18px;height:18px}
-  .mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;flex-direction:column;padding:84px 28px 32px}
-  .mobile-menu.open{display:flex}
   .mobile-menu__close{position:absolute;top:18px;right:28px;background:transparent;border:1px solid var(--border);border-radius:9px;color:var(--fg);cursor:pointer;padding:8px;width:36px;height:36px;display:grid;place-items:center}
   .mobile-menu__close svg{width:18px;height:18px}
   .mobile-menu__brand{position:absolute;top:24px;left:28px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--fg);display:flex;align-items:center;gap:8px}
@@ -367,8 +365,6 @@
   .mm summary:hover,.mm[open] summary{background:rgba(34,35,41,.06)}
   .mm summary svg{width:14px;height:14px;transition:transform .2s}
   .mm[open] summary svg{transform:rotate(180deg)}
-  .mm-panel{position:absolute;left:0;right:0;top:calc(100% + 10px);background:var(--bg-bright);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-xl);padding:26px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr)) 220px;gap:26px;z-index:120;animation:mmIn .18s ease-out}
-  @keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .mm-col a{text-decoration:none}
   .mm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--fg);padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--border)}
   .mm-h svg{width:13px;height:13px;color:var(--primary)}
