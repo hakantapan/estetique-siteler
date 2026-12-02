@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import { prepareDestination } from "next/dist/shared/lib/router/utils/prepare-destination";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import nextConfig from "../next.config";
+import nextConfig from "../next.config.mjs";
 
 afterEach(() => vi.unstubAllEnvs());
 
