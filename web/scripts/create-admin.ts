@@ -1,11 +1,11 @@
 // Kullanım (web/ içinden): npm run admin -- <eposta>
-// Parolayı ekrana yansıtmadan sorar; e-posta varsa parolasını günceller. Rol: yonetici, üç site.
+// Parolayı ekrana yansıtmadan sorar (YONETICI_PAROLA ortamda varsa onu kullanır: SSH olmayan Hostinger derlemesi); e-posta varsa parolasını günceller. Rol: yonetici, üç site.
 import { existsSync } from "node:fs";
 import { createInterface } from "node:readline";
 
 if (existsSync(".env")) process.loadEnvFile(); // web/.env (yoksa ortamdaki değişkenler); @/db içe aktarılmadan önce
 
-const eposta = process.argv[2]?.trim().toLowerCase(); // utf8mb4_turkish_ci 'I' ile 'i'yi ayırır
+const eposta = (process.argv[2] ?? process.env.YONETICI_EPOSTA)?.trim().toLowerCase(); // utf8mb4_turkish_ci 'I' ile 'i'yi ayırır
 if (!eposta || !eposta.includes("@")) {
   console.error("Kullanım: npm run admin -- <eposta>");
   process.exit(1);
@@ -23,12 +23,13 @@ const parolaSor = async (soru: string) => {
 
 // paket CJS; tsx üst düzey await desteklemez
 async function main() {
-  const parola = await parolaSor("Parola: ");
+  const ortam = process.env.YONETICI_PAROLA;
+  const parola = ortam ?? (await parolaSor("Parola: "));
   if (parola.length < 10) {
     console.error("Parola en az 10 karakter olmalı.");
     process.exit(1);
   }
-  if ((await parolaSor("Parola (tekrar): ")) !== parola) {
+  if (!ortam && (await parolaSor("Parola (tekrar): ")) !== parola) {
     console.error("Parolalar eşleşmiyor.");
     process.exit(1);
   }

@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "build:ilk": "npm run db:migrate && npm run seed -- --force && npm run build",
+    "build:yonetici": "npm run admin && npm run build",
     "start": "next start -p ${PORT:-3000}",
     "lint": "eslint",
     "test": "vitest run",
