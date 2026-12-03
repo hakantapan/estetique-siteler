@@ -5,6 +5,7 @@ import { blogYazi, formTalep, tedavi, tedaviKategori } from "@/db/schema";
 import { Ikon } from "@/components/panel/Ikon";
 import { requireSite } from "@/lib/panel/yetki";
 import { tarih } from "@/lib/panel/tarih";
+import { basHarf, kisaZaman } from "./talepler/zaman";
 import { siteDomain } from "@/lib/site";
 
 const AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
@@ -30,7 +31,7 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
       .where(and(eq(formTalep.site, site), gte(formTalep.olusturma, altiAyOnce))).groupBy(ay),
     db.select({ ad: tedaviKategori.ad, n: count() }).from(tedavi).innerJoin(tedaviKategori, eq(tedavi.kategoriId, tedaviKategori.id))
       .where(eq(tedavi.site, site)).groupBy(tedaviKategori.id, tedaviKategori.ad).orderBy(desc(count())),
-    db.select({ id: formTalep.id, ad: formTalep.ad, islem: formTalep.islem, okundu: formTalep.okundu, olusturma: formTalep.olusturma })
+    db.select({ id: formTalep.id, ad: formTalep.ad, islem: formTalep.islem, mesaj: formTalep.mesaj, okundu: formTalep.okundu, olusturma: formTalep.olusturma })
       .from(formTalep).where(eq(formTalep.site, site)).orderBy(desc(formTalep.olusturma), desc(formTalep.id)).limit(5),
   ]);
 
@@ -71,6 +72,13 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
     { ad: "Yayındaki tedavi", deger: n(t.yayinda), alt: `${tedaviToplam} tedavi toplam`, href: `${yol}/tedaviler` },
     { ad: "Yayındaki blog yazısı", deger: n(b.yayinda), alt: `${n(b.toplam)} yazı toplam`, href: `${yol}/blog` },
   ];
+  const akisBos = aylar.every((a) => !a.gelen);
+  const kisayollar = [
+    { ad: "Yeni tedavi", alt: "Tedavi ve detay sayfası", ikon: "tedavi", href: `${yol}/tedaviler/yeni` },
+    { ad: "Yeni blog yazısı", alt: "Taslak ya da yayın", ikon: "blog", href: `${yol}/blog/yeni` },
+    { ad: "Görsel yükle", alt: "Medya kütüphanesi", ikon: "medya", href: `${yol}/medya` },
+    { ad: "Site ayarları", alt: "İletişim, metinler, SEO", ikon: "ayar", href: `${yol}/ayarlar` },
+  ] as const;
   const hedefler = [
     { ad: "Tedaviler yayında", a: n(t.yayinda), b: tedaviToplam },
     { ad: "Tedavi detay sayfaları", a: n(t.detay), b: tedaviToplam },
@@ -80,11 +88,14 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
 
   return (
     <div className="pano">
-      <div className="pano-ust-satir">
-        <span className="pano-hap">
-          <Ikon ad="takvim" boyut={14} />
-          {simdi.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })}
-        </span>
+      <div className="panel-baslik pano-baslik">
+        <div>
+          <h1>Pano</h1>
+          <p className="pano-tarih">
+            <Ikon ad="takvim" boyut={13} />
+            {simdi.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+          </p>
+        </div>
         <div className="pano-eylemler">
           <a className="pano-hap" href={siteAdresi} target="_blank" rel="noopener">
             <Ikon ad="dunya" boyut={14} /> Siteyi görüntüle
@@ -95,7 +106,6 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
         </div>
       </div>
 
-      <h1 className="gizli">Pano</h1>
       <section className="pano-kartlar" aria-label="Özet">
         {kartlar.map((k) => (
           <div key={k.ad} className="pano-kart">
@@ -124,6 +134,13 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
             </div>
             <span className="pano-hap pano-hap--kucuk">Son 6 ay</span>
           </div>
+          {akisBos ? (
+            <div className="pano-akis-bos">
+              <Ikon ad="talep" boyut={22} />
+              <strong>Son 6 ayda talep gelmedi</strong>
+              <span>Sitedeki formdan talep geldikçe aylık grafik burada çizilir.</span>
+            </div>
+          ) : (
           <div className="pano-grafik">
             <div className="pano-eksen">
               {[4, 3, 2, 1, 0].map((i) => <span key={i}>{(olcek / 4) * i}</span>)}
@@ -140,6 +157,7 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
               ))}
             </div>
           </div>
+          )}
         </section>
 
         <section className="pano-blok">
@@ -177,26 +195,48 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
             <Link href={`${yol}/talepler`} className="pano-hap pano-hap--kucuk">Tümünü gör</Link>
           </div>
           {sonTalepler.length ? (
-            <div className="pano-tablo-kap">
-              <table className="pano-tablo">
-                <thead>
-                  <tr><th>TARİH</th><th>AD</th><th>İŞLEM</th><th>DURUM</th></tr>
-                </thead>
-                <tbody>
-                  {sonTalepler.map((r) => (
-                    <tr key={r.id}>
-                      <td><time dateTime={r.olusturma.toISOString()}>{tarih(r.olusturma)}</time></td>
-                      <td className="pano-guclu"><Link href={`${yol}/talepler/${r.id}`} prefetch={false}>{r.ad}</Link></td>
-                      <td>{r.islem ?? "—"}</td>
-                      <td>{r.okundu ? <span className="panel-rozet">Okundu</span> : <span className="panel-rozet panel-rozet--yeni">Yeni</span>}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ul className="tlp-liste">
+              {sonTalepler.map((r) => (
+                <li key={r.id} className={`tlp-satir pano-talep${r.okundu ? "" : " tlp-satir--yeni"}`}>
+                  <span className="tlp-avatar" aria-hidden>{basHarf(r.ad)}</span>
+                  <Link className="tlp-icerik" href={`${yol}/talepler/${r.id}`} prefetch={false}>
+                    <span className="tlp-ust">
+                      <strong>{r.ad}</strong>
+                      {!r.okundu && <span className="tdv-etiket tdv-etiket--yeni">Yeni</span>}
+                      {r.islem && <span className="tlp-islem">{r.islem}</span>}
+                    </span>
+                    <span className="tlp-mesaj">{r.mesaj?.trim() || "Mesaj yazılmamış."}</span>
+                  </Link>
+                  <span className="tlp-yan">
+                    <time dateTime={r.olusturma.toISOString()} title={tarih(r.olusturma)}>{kisaZaman(r.olusturma, simdi)}</time>
+                  </span>
+                </li>
+              ))}
+            </ul>
           ) : (
-            <p className="pano-bos">Henüz talep yok.</p>
+            <div className="pano-akis-bos">
+              <Ikon ad="talep" boyut={22} />
+              <strong>Henüz talep yok</strong>
+              <span>Sitedeki randevu formu doldurulunca en son 5 talep burada listelenir.</span>
+            </div>
           )}
+        </section>
+
+        <div className="pano-sag">
+        <section className="pano-blok">
+          <div className="pano-blok-ust">
+            <h2>Hızlı işlemler</h2>
+          </div>
+          <ul className="pano-kisayollar">
+            {kisayollar.map((k) => (
+              <li key={k.ad}>
+                <Link href={k.href}>
+                  <span className="pano-kisayol-ikon"><Ikon ad={k.ikon} boyut={16} /></span>
+                  <span><strong>{k.ad}</strong><small>{k.alt}</small></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="pano-blok">
@@ -208,13 +248,14 @@ export default async function Pano({ params }: PageProps<"/panel/[site]">) {
               const y = yuzde(h.a, h.b);
               return (
                 <li key={h.ad}>
-                  <div className="pano-hedef-metin"><span>{h.ad}</span><strong>{h.a} / {h.b}</strong></div>
-                  <div className="pano-hedef-iz"><div className="pano-hedef-dolu" style={{ width: `${Math.max(y, 8)}%` }}>%{y}</div></div>
+                  <div className="pano-hedef-metin"><span>{h.ad}</span><strong>{h.b ? `${h.a} / ${h.b}` : "Henüz yok"}</strong></div>
+                  <div className="pano-hedef-iz">{h.b > 0 && <div className="pano-hedef-dolu" style={{ width: `${Math.max(y, 8)}%` }}>%{y}</div>}</div>
                 </li>
               );
             })}
           </ul>
         </section>
+        </div>
       </div>
     </div>
   );
