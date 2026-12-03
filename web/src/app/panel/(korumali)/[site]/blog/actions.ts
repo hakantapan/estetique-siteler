@@ -9,6 +9,7 @@ import { temizBlogHtml } from "@/lib/panel/temizle";
 import { yenile } from "@/lib/panel/yenile";
 import { requireSite, type PanelSite } from "@/lib/panel/yetki";
 import { slugify } from "@/lib/slug";
+import type { BlogDetay } from "@/data/blog";
 import type { IslemSonuc, KayitSonuc } from "../tedaviler/actions";
 
 const GOVDE_MAKS = 1_000_000; // temizlenmiş HTML; sütun mediumtext (16 MB)
@@ -27,6 +28,32 @@ function istanbulTarih(v: string): Date | null {
   const geri = new Date(t.getTime() + 3 * 36e5); // Date taşan değeri kaydırır; geri okuyup girdiyle karşılaştırılır
   const ayni = geri.getUTCFullYear() === y && geri.getUTCMonth() === ay - 1 && geri.getUTCDate() === g && geri.getUTCHours() === sa && geri.getUTCMinutes() === dk;
   return ayni && t.getTime() > 0 && t.getTime() < 2 ** 31 * 1000 ? t : null;
+}
+
+/** Canlı önizleme: kaydedilmemiş formu yazı verisine çevirir (gövde kayıttaki gibi temizlenir); hiçbir şey yazılmaz. */
+export async function blogTaslakVeri(siteAdi: string, form: FormData): Promise<BlogDetay> {
+  const { site } = await requireSite(siteAdi);
+  const al = (k: string, maks: number) => String(form.get(k) ?? "").trim().slice(0, maks);
+  const baslik = al("baslik", 200) || "Yazı başlığı";
+  const kapak = al("kapak", 500);
+  const k = al("kategoriId", 9);
+  const kategoriId = /^\d{1,9}$/.test(k) ? Number(k) : 0;
+  const [kat] = kategoriId
+    ? await db.select({ ad: blogKategori.ad }).from(blogKategori).where(and(eq(blogKategori.id, kategoriId), eq(blogKategori.site, site)))
+    : [];
+  return {
+    id: 0,
+    slug: al("slug", 200) || slugify(baslik),
+    baslik,
+    ozet: al("ozet", 2000) || null,
+    kapak: kapak && guvenliUrl(kapak) && URL.canParse(kapak, "https://x.invalid") ? kapak : null,
+    kategori: kat?.ad ?? null,
+    yayinTarihi: istanbulTarih(al("yayinTarihi", 30)) ?? new Date(),
+    govde: temizBlogHtml(String(form.get("govde") ?? "").slice(0, GOVDE_MAKS)),
+    yazar: al("yazar", 200) || null,
+    seoBaslik: null,
+    seoAciklama: null,
+  };
 }
 
 /** Blog formunu kaydeder (id null → yeni). Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */

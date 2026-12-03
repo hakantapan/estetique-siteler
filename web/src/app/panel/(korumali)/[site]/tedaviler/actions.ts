@@ -1,6 +1,7 @@
 "use server";
 
-import { and, count, eq, ne } from "drizzle-orm";
+import { and, asc, count, eq, ne } from "drizzle-orm";
+import type { TedaviSayfa } from "@/data/doktor";
 import { db } from "@/db";
 import { tedavi, tedaviKategori, type TedaviDetay } from "@/db/schema";
 import { guvenliUrl, satirNolari } from "@/lib/panel/dogrula";
@@ -122,6 +123,40 @@ async function tedaviYaz(site: PanelSite, id: number | null, form: FormData): Pr
   }
   yenile(site);
   return { ok: true, id: yeniId! };
+}
+
+/**
+ * Canlı önizleme: kaydedilmemiş formu sayfa verisine çevirir; doğrulama hataları önizlemeyi durdurmaz, hiçbir şey yazılmaz.
+ * Kategori adı ve kardeşler o sitenin kaydından okunur.
+ */
+export async function tedaviTaslakVeri(siteAdi: string, form: FormData): Promise<TedaviSayfa> {
+  const { site } = await requireSite(siteAdi);
+  const o = okuyucu(form);
+  const ad = o.al("ad").slice(0, 160) || "Tedavi adı";
+  const slug = slugify(o.al("slug") || ad).slice(0, 160);
+  const kategoriId = o.id(o.al("kategoriId"));
+  const kapak = o.al("kapak").slice(0, 500);
+  const [kat] = kategoriId
+    ? await db.select({ ad: tedaviKategori.ad }).from(tedaviKategori).where(and(eq(tedaviKategori.id, kategoriId), eq(tedaviKategori.site, site)))
+    : [];
+  const kardesler = kat
+    ? await db.select({ ad: tedavi.ad, slug: tedavi.slug, detay: tedavi.detayYayinda }).from(tedavi)
+        .where(and(eq(tedavi.site, site), eq(tedavi.kategoriId, kategoriId), eq(tedavi.yayinda, true), ne(tedavi.slug, slug)))
+        .orderBy(asc(tedavi.sira), asc(tedavi.id))
+    : [];
+  return {
+    tedavi: {
+      ad,
+      slug,
+      kapak: kapak && guvenliUrl(kapak) ? kapak : null,
+      kisaAciklama: o.al("kisaAciklama") || null,
+      seoBaslik: null,
+      seoAciklama: null,
+      detay: detayCoz(o, form),
+    },
+    kategori: { ad: kat?.ad ?? "Kategori" },
+    kardesler,
+  };
 }
 
 export async function tedaviSil(siteAdi: string, id: number): Promise<IslemSonuc> {

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
+import { CanliOnizleme } from "@/components/panel/CanliOnizleme";
 import { Editor } from "@/components/panel/Editor";
 import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { MedyaSec } from "@/components/panel/MedyaSec";
@@ -36,7 +37,9 @@ export function BlogFormu({ site, id, kayit: k, kategoriler }: Props) {
   }, null);
   const [degisti, setDegisti] = useState(false);
   const hatalar = durum && !durum.ok ? durum.hatalar : {};
-  const degis = () => setDegisti(true);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [surum, setSurum] = useState(0); // her değişiklikte artar; önizleme bunu bekler
+  const degis = () => { setDegisti(true); setSurum((n) => n + 1); };
 
   const ek = (ad: string, yardim?: string) => (
     <div id={`${ad}-ek`}>
@@ -57,7 +60,9 @@ export function BlogFormu({ site, id, kayit: k, kategoriler }: Props) {
   );
 
   return (
+    <div className="onz-duzen">
     <form
+      ref={formRef}
       className="panel-form"
       onChange={degis}
       onSubmit={(e) => {
@@ -121,12 +126,14 @@ export function BlogFormu({ site, id, kayit: k, kategoriler }: Props) {
         </div>
       </section>
 
-      <div className="panel-kayit">
+      <div className="panel-kayit ayar-kayit">
         <button type="submit" disabled={bekliyor}>Kaydet</button>
-        {id && <a href={`/panel/${site}/onizleme/blog/${id}`} target="_blank" rel="noopener">Önizle</a>}
+        {id && <a href={`/panel/${site}/onizleme/blog/${id}`} target="_blank" rel="noopener">Kaydedilmiş hâli aç ↗</a>}
         {durum?.ok && !degisti && <p role="status" className="panel-tamam">Kaydedildi.</p>}
         {durum && !durum.ok && <p role="alert" className="panel-hata">{hatalar.form ?? "Kaydedilmedi: işaretli alanlardaki hataları düzeltin."}</p>}
       </div>
     </form>
+    <CanliOnizleme site={site} tur="blog" form={formRef} surum={surum} />
+    </div>
   );
 }
