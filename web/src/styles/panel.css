@@ -265,3 +265,53 @@ a.pano-hap:hover { border-color: #cbd5e1; }
 @media (max-width: 1200px) { .pano-satir { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .pano-kartlar { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .pano-kartlar { grid-template-columns: 1fr; } }
+
+/* Tedaviler listesi */
+.tdv { display: flex; flex-direction: column; gap: 18px; }
+.tdv a { text-decoration: none; }
+.panel-icerik > .tdv h1.tdv-baslik, .tdv-baslik { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.4px; }
+.tdv .pano-kart { height: 92px; }
+.tdv .pano-blok-ust { flex-wrap: wrap; }
+.tdv .pano-blok-ust h2 { display: flex; align-items: center; gap: 8px; }
+.tdv-ipucu { font-size: 11px; color: var(--p-acik); }
+.tdv-sayi { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--p-vurgu-zemin); color: var(--p-vurgu); font-size: 10.5px; font-weight: 800; }
+.tdv-basliklar, .tdv-satir { display: grid; grid-template-columns: minmax(0, 1fr) 210px 150px; gap: 12px; align-items: center; }
+.tdv-basliklar { margin: 0 0 6px; padding: 7px 96px 7px 38px; background: var(--p-vurgu-zemin); border-radius: 8px; color: var(--p-vurgu); font-size: 10px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; }
+.tdv-satir--kategori { grid-template-columns: minmax(0, 1fr) 90px 150px; }
+.tdv .panel-sirala ol { gap: 0; }
+.tdv .panel-sirala li { padding: 8px 10px; border: 0; border-bottom: 1px solid #f3f5fa; border-radius: 10px; background: transparent; transition: background .15s ease; }
+.tdv .panel-sirala li:last-child { border-bottom: 0; }
+.tdv .panel-sirala li:hover { background: #faf6f7; }
+.tdv .panel-tutamak { color: #cbd5e1; font-size: 12px; letter-spacing: -2px; }
+.tdv .panel-sirala li:hover .panel-tutamak { color: var(--p-vurgu); }
+.tdv-ad { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; font-weight: 700; }
+.tdv-ad a { color: var(--p-metin) !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tdv-ad a:hover { color: var(--p-vurgu) !important; }
+.tdv-yildiz { color: #f59e0b; font-size: 12px; }
+.tdv-durum { display: flex; gap: 6px; flex-wrap: wrap; }
+.tdv-etiket { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: #f3f4f6; color: #6b7280; font-size: 10.5px; font-weight: 700; }
+.tdv-etiket::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tdv-etiket--acik { background: #ecfdf5; color: #059669; }
+.tdv-eylem { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.tdv-dugme, .tdv .panel-sil button { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 12px; border: 1px solid #edf1f7; border-radius: 999px; background: var(--p-yuzey); color: #4b5563 !important; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all .15s ease; }
+.tdv-dugme:hover { border-color: var(--p-vurgu); color: var(--p-vurgu) !important; }
+.tdv-dugme--ikon { width: 28px; padding: 0; }
+.tdv .panel-sil button:hover { border-color: #f43f5e; color: #f43f5e !important; background: #fff1f2; }
+.tdv .panel-sirala-dugmeler button { width: 26px; height: 26px; padding: 0; border: 1px solid #edf1f7; border-radius: 50%; background: var(--p-yuzey); color: #64748b; font-size: 12px; }
+.tdv .panel-sirala-dugmeler button:not(:disabled):hover { border-color: var(--p-vurgu); color: var(--p-vurgu); }
+.tdv .panel-sirala-dugmeler button:disabled { opacity: .3; }
+.tdv .panel-durum { min-height: 0; font-size: 11px; }
+.tdv .panel-durum:empty { display: none; }
+@media (max-width: 1100px) { .tdv .pano-kartlar { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .tdv-basliklar { display: none; }
+  .tdv-satir, .tdv-satir--kategori { grid-template-columns: 1fr; gap: 6px; }
+  .tdv-eylem { justify-content: flex-start; }
+}
+.tdv-basliklar span:last-child { text-align: right; }
+@media (max-width: 760px) {
+  .tdv-satir { grid-template-columns: 1fr auto; }
+  .tdv-ad { grid-column: 1 / -1; }
+  .tdv-ad a { white-space: normal; }
+}
+.tdv-etiket { white-space: nowrap; }

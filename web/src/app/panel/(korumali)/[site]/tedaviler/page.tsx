@@ -1,5 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import Link from "next/link";
+import { Ikon } from "@/components/panel/Ikon";
 import { SilDugmesi } from "@/components/panel/SilDugmesi";
 import { Sirala } from "@/components/panel/Sirala";
 import { db } from "@/db";
@@ -20,17 +21,40 @@ export default async function Tedaviler({ params }: PageProps<"/panel/[site]/ted
   ]);
   const kok = process.env.NODE_ENV === "production" ? `https://${siteDomain(site)}` : ""; // Pano ile aynı: yerelde aynı alan adı
   const yol = `/panel/${site}/tedaviler`;
+  const yayinda = tedaviler.filter((t) => t.yayinda).length;
+  const detayli = tedaviler.filter((t) => t.yayinda && t.detayYayinda).length;
+  const kartta = tedaviler.filter((t) => t.oneCikar).length;
+  const ozet = [
+    { ad: "Toplam tedavi", deger: tedaviler.length, alt: `${kategoriler.length} kategoride` },
+    { ad: "Sitede listeleniyor", deger: yayinda, alt: `${tedaviler.length - yayinda} gizli` },
+    { ad: "Detay sayfası açık", deger: detayli, alt: "yayındaki tedavilerden" },
+    { ad: "Ana sayfa kartında", deger: kartta, alt: "öne çıkan" },
+  ];
   return (
-    <>
-      <h1>Tedaviler</h1>
-      <p className="panel-araclar">
-        <Link href={`${yol}/yeni`}>+ Yeni tedavi</Link>
-        <Link href={`${yol}/kategori/yeni`}>+ Yeni kategori</Link>
-      </p>
+    <div className="tdv">
+      <div className="pano-ust-satir">
+        <h1 className="tdv-baslik">Tedaviler</h1>
+        <div className="pano-eylemler">
+          <Link className="pano-hap" href={`${yol}/kategori/yeni`}>+ Yeni kategori</Link>
+          <Link className="pano-ana-dugme" href={`${yol}/yeni`}><span>+</span> Yeni tedavi</Link>
+        </div>
+      </div>
 
-      <section className="panel-bolum">
-        <h2>Kategori sırası</h2>
-        <p>Ana sayfadaki kartların ve menü sütunlarının sırası.</p>
+      <div className="pano-kartlar">
+        {ozet.map((k) => (
+          <div key={k.ad} className="pano-kart">
+            <span className="pano-kart-ad">{k.ad}</span>
+            <div className="pano-kart-deger">{k.deger}</div>
+            <div className="pano-kart-alt">{k.alt}</div>
+          </div>
+        ))}
+      </div>
+
+      <section className="pano-blok">
+        <div className="pano-blok-ust">
+          <h2>Kategori sırası</h2>
+          <span className="tdv-ipucu">Sürükleyin ya da oklarla taşıyın; ana sayfa kartları ve menü bu sırayı izler.</span>
+        </div>
         <Sirala
           key={`${site}-k`}
           site={site}
@@ -40,10 +64,13 @@ export default async function Tedaviler({ params }: PageProps<"/panel/[site]/ted
             id: k.id,
             ad: k.ad,
             icerik: (
-              <span className="panel-satir-ic">
-                <b>{k.ad}</b>
-                <Link href={`${yol}/kategori/${k.id}`}>Düzenle</Link>
-                <SilDugmesi ad={k.ad} sil={kategoriSil.bind(null, site, k.id)} />
+              <span className="tdv-satir tdv-satir--kategori">
+                <span className="tdv-ad">{k.ad}</span>
+                <span className="tdv-sayi">{tedaviler.filter((t) => t.kategoriId === k.id).length} tedavi</span>
+                <span className="tdv-eylem">
+                  <Link className="tdv-dugme" href={`${yol}/kategori/${k.id}`}>Düzenle</Link>
+                  <SilDugmesi ad={k.ad} sil={kategoriSil.bind(null, site, k.id)} />
+                </span>
               </span>
             ),
           }))}
@@ -53,36 +80,53 @@ export default async function Tedaviler({ params }: PageProps<"/panel/[site]/ted
       {kategoriler.map((k) => {
         const liste = tedaviler.filter((t) => t.kategoriId === k.id);
         return (
-          <section className="panel-bolum" key={k.id}>
-            <h2>{k.ad} <small>({liste.length})</small></h2>
+          <section className="pano-blok" key={k.id}>
+            <div className="pano-blok-ust">
+              <h2>{k.ad} <span className="tdv-sayi">{liste.length}</span></h2>
+              <Link className="pano-hap pano-hap--kucuk" href={`${yol}/yeni?kategori=${k.id}`}>+ Tedavi ekle</Link>
+            </div>
             {liste.length ? (
-              <Sirala
-                key={`${site}-${k.id}`}
-                site={site}
-                tablo="tedavi"
-                etiket={`${k.ad} tedavileri`}
-                ogeler={liste.map((t) => ({
-                  id: t.id,
-                  ad: t.ad,
-                  icerik: (
-                    <span className="panel-satir-ic">
-                      <b>{t.ad}</b>
-                      <span className={`panel-rozet${t.yayinda ? " panel-rozet--acik" : ""}`}>{t.yayinda ? "Yayında" : "Gizli"}</span>
-                      <span className={`panel-rozet${t.detayYayinda ? " panel-rozet--acik" : ""}`}>{t.detayYayinda ? "Detay yayında" : "Detay yok"}</span>
-                      {t.oneCikar && <span className="panel-rozet">Kartta</span>}
-                      <Link href={`${yol}/${t.id}`}>Düzenle</Link>
-                      {t.yayinda && t.detayYayinda && <a href={`${kok}/tedaviler/${t.slug}`} target="_blank" rel="noopener">Sitede gör</a>}
-                    </span>
-                  ),
-                }))}
-              />
+              <>
+                <div className="tdv-basliklar" aria-hidden="true">
+                  <span>Tedavi</span><span>Durum</span><span>İşlemler</span>
+                </div>
+                <Sirala
+                  key={`${site}-${k.id}`}
+                  site={site}
+                  tablo="tedavi"
+                  etiket={`${k.ad} tedavileri`}
+                  ogeler={liste.map((t) => ({
+                    id: t.id,
+                    ad: t.ad,
+                    icerik: (
+                      <span className="tdv-satir">
+                        <span className="tdv-ad">
+                          <Link href={`${yol}/${t.id}`}>{t.ad}</Link>
+                          {t.oneCikar && <span className="tdv-yildiz" title="Ana sayfa kartında">★</span>}
+                        </span>
+                        <span className="tdv-durum">
+                          <span className={`tdv-etiket${t.yayinda ? " tdv-etiket--acik" : ""}`}>{t.yayinda ? "Listede" : "Gizli"}</span>
+                          <span className={`tdv-etiket${t.detayYayinda ? " tdv-etiket--acik" : ""}`}>{t.detayYayinda ? "Detay sayfası" : "Detay yok"}</span>
+                        </span>
+                        <span className="tdv-eylem">
+                          <Link className="tdv-dugme" href={`${yol}/${t.id}`}>Düzenle</Link>
+                          {t.yayinda && t.detayYayinda && (
+                            <a className="tdv-dugme tdv-dugme--ikon" href={`${kok}/tedaviler/${t.slug}`} target="_blank" rel="noopener" aria-label={`${t.ad}: sitede gör`} title="Sitede gör">
+                              <Ikon ad="dis" boyut={14} />
+                            </a>
+                          )}
+                        </span>
+                      </span>
+                    ),
+                  }))}
+                />
+              </>
             ) : (
-              <p>Bu kategoride tedavi yok.</p>
+              <p className="pano-bos">Bu kategoride tedavi yok.</p>
             )}
-            <p><Link href={`${yol}/yeni?kategori=${k.id}`}>+ Bu kategoriye tedavi ekle</Link></p>
           </section>
         );
       })}
-    </>
+    </div>
   );
 }
