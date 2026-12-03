@@ -19,7 +19,7 @@ const EPOSTA_HATA = "Geçerli bir e-posta girin.";
  * Form alanlarını (adlar SiteAyar yolunu izler: "sosyal.tiktok", "oneCikan.0.hedef", "metin.slogan.1") SiteAyar'a çevirir.
  * Hata anahtarı alan adıdır.
  */
-function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatalar: Record<string, string> } {
+function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar; hatalar: Record<string, string> } {
   const hatalar: Record<string, string> = {};
   const ham = (k: string) => String(form.get(k) ?? "");
   const al = (k: string) => ham(k).trim();
@@ -117,7 +117,14 @@ function ayarCoz(form: FormData, mevcut: SiteAyar): { veri: SiteAyar } | { hatal
       talep: al("metin.talep"),
     },
   };
-  return Object.keys(hatalar).length ? { hatalar } : { veri };
+  return { veri, hatalar }; // önizleme hatalı formu da çizer; kayıt hatalar boşsa yazar
+}
+
+/** Canlı önizleme: kaydedilmemiş formu site ayarına çevirir; doğrulama hataları önizlemeyi durdurmaz, hiçbir şey yazılmaz. */
+export async function ayarTaslakVeri(siteAdi: string, form: FormData): Promise<SiteAyar | null> {
+  const { site } = await requireSite(siteAdi);
+  const [kayit] = await db.select().from(siteAyar).where(eq(siteAyar.site, site));
+  return kayit ? ayarCoz(form, kayit.veri).veri : null;
 }
 
 /** Site ayarları formunu kaydeder. Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */
@@ -130,7 +137,7 @@ async function ayarYaz(site: PanelSite, form: FormData): Promise<AyarSonuc> {
   const [kayit] = await db.select().from(siteAyar).where(eq(siteAyar.site, site));
   if (!kayit) return { ok: false, hatalar: { form: "Bu site için ayar kaydı yok (scripts/seed.ts çalıştırıldı mı?)." } };
   const r = ayarCoz(form, kayit.veri);
-  if ("hatalar" in r) return { ok: false, hatalar: r.hatalar };
+  if (Object.keys(r.hatalar).length) return { ok: false, hatalar: r.hatalar };
   await db.update(siteAyar).set({ veri: r.veri }).where(eq(siteAyar.site, site));
   bakimOnbellekTemizle(); // ponytail: yalnız bu süreç; başka süreçte bakım anahtarı en geç 30 sn sonra geçerli olur
   yenile(site);

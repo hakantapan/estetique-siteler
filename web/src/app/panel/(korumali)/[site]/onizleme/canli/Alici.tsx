@@ -10,6 +10,7 @@ export function Alici({ site }: { site: string }) {
   const [icerik, setIcerik] = useState<ReactNode>(null);
   const sira = useRef(0);
   const [odak, setOdak] = useState(""); // SSS/konu: düzenlenen soru açılıp görünür yere kaydırılır
+  const [kaydir, setKaydir] = useState(""); // site ayarları: sekmenin bölümü (ör. "footer") görünür yere
   useEffect(() => {
     const al = async (e: MessageEvent<OnizlemeMesaj>) => {
       if (e.origin !== location.origin || e.source !== parent || e.data?.tip !== "onizleme") return;
@@ -19,13 +20,18 @@ export function Alici({ site }: { site: string }) {
       const y = await canliOnizle(site, e.data.tur, f).catch(() => null);
       if (n === sira.current && y) {
         setIcerik(y);
-        setOdak(e.data.alanlar.find(([k]) => k === "soru")?.[1].trim() ?? "");
+        const deger = (k: string) => e.data.alanlar.find(([a]) => a === k)?.[1].trim() ?? "";
+        setOdak(deger("soru"));
+        setKaydir(deger("_kaydir"));
       }
     };
     addEventListener("message", al);
     parent.postMessage({ tip: "hazir" }, location.origin);
     return () => removeEventListener("message", al);
   }, [site]);
+  useLayoutEffect(() => {
+    if (kaydir) document.querySelector(kaydir)?.scrollIntoView({ block: "start" });
+  }, [icerik, kaydir]);
   useLayoutEffect(() => {
     if (!odak) return;
     const el = [...document.querySelectorAll<HTMLElement>("#sss details, #konular .tcard")].find((x) => x.innerText.includes(odak));

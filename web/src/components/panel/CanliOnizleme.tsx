@@ -13,7 +13,8 @@ type Props = {
   /** Tek görünüm ya da seçilebilir görünümler (ilki açık gelir). */
   tur: OnizlemeTur | { tur: OnizlemeTur; ad: string }[];
   form: RefObject<HTMLFormElement | null>;
-  surum: number;
+  /** Değiştikçe önizleme yeniden çizilir (sayaç ya da birleşik anahtar). */
+  surum: number | string;
   /** Formda olmayan, taslağa eklenecek alanlar (ör. düzenlenen kaydın id'si). */
   ek?: Record<string, string>;
 };

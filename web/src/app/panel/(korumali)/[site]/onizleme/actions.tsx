@@ -1,6 +1,7 @@
 "use server";
 
 import { BlogYazi } from "@/components/blog/BlogYazi";
+import { DoktorAnaSayfa } from "@/components/doktor/DoktorAnaSayfa";
 import { Hakkimda } from "@/components/doktor/Hakkimda";
 import { Sss } from "@/components/doktor/Sss";
 import { Konular } from "@/components/doktor/Seritler";
@@ -12,19 +13,24 @@ import { Digerleri } from "@/components/tedavi/Digerleri";
 import { Icerik } from "@/components/tedavi/Icerik";
 import { Kunye } from "@/components/tedavi/Kunye";
 import { TedaviHero } from "@/components/tedavi/TedaviHero";
-import { getDoktorSayfa } from "@/data/doktor";
+import { getDoktorSayfa, siteMetin } from "@/data/doktor";
 import { requireSite } from "@/lib/panel/yetki";
+import { ayarTaslakVeri } from "../ayarlar/actions";
 import { blogTaslakVeri } from "../blog/actions";
 import { hakkimdaTaslakVeri } from "../hakkimda/actions";
 import { soruTaslakVeri } from "../sss/actions";
 import { tedaviTaslakVeri } from "../tedaviler/actions";
 
 /** Kaydedilmemiş formu sitedeki bileşenlerle çizer (canlı önizleme çerçevesi çağırır). Yetki taslak okuyucularda da denetlenir. */
-export type OnizlemeTur = "tedavi" | "blog" | "hakkimda" | "hakkimda-ana" | "sss" | "konu";
+export type OnizlemeTur = "tedavi" | "blog" | "hakkimda" | "hakkimda-ana" | "sss" | "konu" | "anasayfa";
 
 export async function canliOnizle(siteAdi: string, tur: OnizlemeTur, form: FormData) {
   const { site } = await requireSite(siteAdi);
   const s = await getDoktorSayfa(site);
+  if (tur === "anasayfa") {
+    const ayar = (await ayarTaslakVeri(site, form)) ?? s.ayar;
+    return <DoktorAnaSayfa s={{ ...s, ayar, metin: siteMetin(ayar, site) }} />;
+  }
   if (tur === "hakkimda" || tur === "hakkimda-ana") {
     const ozgecmis = (await hakkimdaTaslakVeri(site, form)) ?? s.ozgecmis;
     const t = { ...s, ozgecmis };

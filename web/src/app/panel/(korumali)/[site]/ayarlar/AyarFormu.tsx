@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, startTransition, useActionState, useRef, useState, type ReactNode } from "react";
+import { CanliOnizleme } from "@/components/panel/CanliOnizleme";
 import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { MedyaSec } from "@/components/panel/MedyaSec";
 import type { SiteAyar, SiteMetin } from "@/db/schema";
@@ -33,6 +34,8 @@ export function AyarFormu({ site, ayar: a, metin: m, tedaviler }: Props) {
     return r;
   }, null);
   const [degisti, setDegisti] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [surum, setSurum] = useState(0); // her değişiklikte artar; önizleme bunu bekler
   const sonId = useRef(a.footerHizmetler.length);
   const [satirlar, setSatirlar] = useState(() => a.footerHizmetler.map((h, id) => ({ ...h, id })));
   const hatalar = durum && !durum.ok ? durum.hatalar : {};
@@ -72,9 +75,11 @@ export function AyarFormu({ site, ayar: a, metin: m, tedaviler }: Props) {
   );
 
   return (
+    <div className="onz-duzen">
     <form
+      ref={formRef}
       className="panel-form ayar"
-      onChange={() => setDegisti(true)}
+      onChange={() => { setDegisti(true); setSurum((n) => n + 1); }}
       onSubmit={(e) => {
         e.preventDefault();
         setDegisti(false);
@@ -227,5 +232,7 @@ export function AyarFormu({ site, ayar: a, metin: m, tedaviler }: Props) {
         <button type="submit" disabled={bekliyor}>{bekliyor ? "Kaydediliyor…" : "Kaydet"}</button>
       </div>
     </form>
+    <CanliOnizleme site={site} tur="anasayfa" form={formRef} surum={`${surum}|${sekme}|${satirlar.map((x) => x.id).join()}`} ek={{ _kaydir: sekme === "footer" || sekme === "yasal" ? "footer" : "" }} />
+    </div>
   );
 }
