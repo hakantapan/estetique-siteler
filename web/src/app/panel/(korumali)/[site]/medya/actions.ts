@@ -8,13 +8,13 @@ import { dbHatasi } from "@/lib/panel/dbHata";
 import { yenile } from "@/lib/panel/yenile";
 import { requireSite } from "@/lib/panel/yetki";
 
-export type MedyaOge = { id: number; url: string; ad: string; alt: string | null; genislik: number | null; yukseklik: number | null };
+export type MedyaOge = { id: number; url: string; ad: string; alt: string | null; genislik: number | null; yukseklik: number | null; tarih: string };
 type Sonuc = { ok: true } | { ok: false; hata: string };
 
 export async function medyaListe(siteAdi: string): Promise<MedyaOge[]> {
   const { site } = await requireSite(siteAdi);
   const l = await db.select().from(medya).where(eq(medya.site, site)).orderBy(desc(medya.olusturma), desc(medya.id));
-  return l.map((m) => ({ id: m.id, url: medyaUrl(m.dosya), ad: m.ad, alt: m.alt, genislik: m.genislik, yukseklik: m.yukseklik }));
+  return l.map((m) => ({ id: m.id, url: medyaUrl(m.dosya), ad: m.ad, alt: m.alt, genislik: m.genislik, yukseklik: m.yukseklik, tarih: m.olusturma.toISOString() }));
 }
 
 export async function medyaAltKaydet(siteAdi: string, id: number, alt: string): Promise<Sonuc> {
