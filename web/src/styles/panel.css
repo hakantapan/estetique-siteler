@@ -436,3 +436,42 @@ a.pano-hap:hover { border-color: #cbd5e1; }
   .panel-liste-alanlar { flex-basis: 100%; order: 1; }
   .panel-liste-satir .panel-sirala-dugmeler { order: 2; }
 }
+
+/* Kategori düzenleme: form + canlı kart önizlemesi */
+.kat-izgara { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+.kat-alanlar { display: grid; gap: 16px; }
+.kat-alanlar .ayar-bolum-baslik { margin-bottom: 0; }
+.kat-renk { margin: 0; padding: 0; border: 0; min-width: 0; }
+.kat-renk legend { padding: 0; margin-bottom: 6px; }
+.kat-renkler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kat-renk-secim { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--p-cizgi); border-radius: 12px; background: #fcfdfe; font-size: 12.5px; font-weight: 700; color: #374151; cursor: pointer; transition: all .15s ease; }
+.kat-renk-secim:hover { border-color: var(--p-vurgu-cubuk); }
+.kat-renk-secim input { position: absolute; opacity: 0; pointer-events: none; }
+.kat-renk-secim:has(input:checked) { border-color: var(--p-vurgu); box-shadow: 0 0 0 3px var(--p-vurgu-zemin); color: var(--p-metin); }
+.kat-renk-secim:has(input:focus-visible) { outline: 2px solid var(--p-vurgu); outline-offset: 2px; }
+.kat-renk-ornek { width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, .08); }
+.kat-renk-secim--koyu .kat-renk-ornek { background: #222329; }
+.kat-renk-secim--bordo .kat-renk-ornek { background: #a23446; }
+.kat-renk-secim--acik .kat-renk-ornek { background: #f4f2ee; }
+
+.kat-onizleme-kap { position: sticky; top: 16px; display: grid; gap: 12px; background: #f0eeea; }
+.kat-onizleme-kap .pano-blok-ust { margin: 0; }
+.kat-kart { display: flex; flex-direction: column; min-height: 300px; padding: 26px 24px 16px; border-radius: 24px; border: 1px solid rgba(34, 35, 41, .1); background: #fbfaf8; color: #222329; font-family: "Jost", system-ui, sans-serif; box-shadow: 0 12px 30px rgba(34, 35, 41, .08); transition: background .2s ease, color .2s ease; }
+.kat-kart--koyu { background: #222329; border-color: #222329; color: #f0eeea; }
+.kat-kart--bordo { background: #a23446; border-color: #a23446; color: #fff; }
+.kat-kart h3 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; overflow-wrap: anywhere; }
+.kat-kart-sayi { margin-top: 8px; font: 11px/1.4 ui-monospace, "Geist Mono", monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.kat-kart-aciklama { margin: 16px 0 0; max-width: 34ch; font-size: 14px; line-height: 1.6; opacity: .75; }
+.kat-kart ul { list-style: none; margin: auto 0 0; padding: 28px 0 0; }
+.kat-kart--genis ul { columns: 2; column-gap: 20px; }
+.kat-kart li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); font-size: 14.5px; font-weight: 500; break-inside: avoid; }
+.kat-kart li i { font-style: normal; font-size: 12px; opacity: .55; }
+.kat-kart-daha { opacity: .75; font-size: 13px !important; }
+.kat-not { margin: 0; font-size: 11px; }
+.kat-kayit-dugmeler { display: flex; align-items: center; gap: 8px; }
+.kat-sil .panel-sil button { height: 36px; padding: 0 16px; }
+@media (max-width: 1000px) {
+  .kat-izgara { grid-template-columns: 1fr; }
+  .kat-onizleme-kap { position: static; }
+}
+@media (max-width: 480px) { .kat-renkler { grid-template-columns: 1fr; } .kat-kart--genis ul { columns: 1; } }
