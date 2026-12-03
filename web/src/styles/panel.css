@@ -366,3 +366,52 @@ a.pano-hap:hover { border-color: #cbd5e1; }
 .panel-satir-ic a, .panel-araclar a { text-decoration: none; }
 .panel-satir-ic > b { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .panel-satir-ic > b { flex-basis: 100%; } }
+
+/* Site ayarları: sekmeli düzen */
+.ayar { gap: 16px; }
+.ayar-sekmeler { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ayar-sekmeler button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; text-align: left; border: 1px solid var(--p-cizgi) !important; border-radius: 16px !important; background: var(--p-yuzey) !important; box-shadow: var(--p-golge); cursor: pointer; font: inherit; transition: all .15s ease; justify-self: stretch; }
+.ayar-sekmeler button:hover { border-color: var(--p-vurgu-cubuk) !important; }
+.ayar-sekmeler button[aria-pressed="true"] { background: var(--p-vurgu) !important; border-color: var(--p-vurgu) !important; box-shadow: 0 6px 16px rgba(162, 52, 70, .3); }
+.ayar-sekme-ad { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--p-metin); }
+.ayar-sekme-alt { font-size: 10.5px; line-height: 1.35; color: var(--p-soluk); }
+.ayar-sekmeler button[aria-pressed="true"] .ayar-sekme-ad, .ayar-sekmeler button[aria-pressed="true"] .ayar-sekme-alt { color: #fff; }
+.ayar-hata-nokta { width: 7px; height: 7px; border-radius: 50%; background: #f43f5e; box-shadow: 0 0 0 2px #fff; }
+.ayar-govde { display: grid; gap: 16px; }
+.ayar-govde[hidden] { display: none; }
+.ayar .panel-bolum + .panel-bolum { margin-top: 0; }
+.ayar-bolum-baslik { padding-bottom: 12px; border-bottom: 1px solid #f3f5fa; }
+.ayar .panel-izgara { gap: 14px 18px; }
+.ayar .panel-alan small { font-size: 11px; }
+
+.ayar-kutular { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ayar-kutu { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--p-cizgi); border-radius: 16px; background: #fcfdfe; }
+.ayar-kutu > .tdv-sayi { justify-self: start; }
+
+.ayar-footer-satir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f3f5fa; }
+.ayar-footer-satir .panel-alan { align-self: start; }
+.ayar .ayar-kaldir, .ayar .ayar-ekle { height: 30px; padding: 0 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.ayar .ayar-kaldir { border-color: #edf1f7; color: #64748b; }
+.ayar .ayar-kaldir:hover { border-color: #f43f5e; color: #f43f5e; background: #fff1f2; }
+.ayar .ayar-ekle { margin-top: 12px; border: 1px dashed var(--p-vurgu-cubuk); color: var(--p-vurgu); background: var(--p-vurgu-zemin); }
+
+/* Onay kutuları: anahtar görünümü */
+.ayar .panel-onay { gap: 10px; font-size: 12.5px; font-weight: 600; color: #374151; cursor: pointer; }
+.ayar .panel-onay input { appearance: none; flex-shrink: 0; width: 36px; height: 20px; margin: 0; border-radius: 999px; background: #e5e7eb; position: relative; cursor: pointer; transition: background .15s ease; }
+.ayar .panel-onay input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .15s ease; }
+.ayar .panel-onay input:checked { background: var(--p-vurgu); }
+.ayar .panel-onay input:checked::after { transform: translateX(16px); }
+.ayar .panel-onay input:focus-visible { outline: 2px solid var(--p-vurgu); outline-offset: 2px; }
+
+/* Kaydet çubuğu */
+.ayar-kayit { position: sticky; bottom: 12px; z-index: 5; justify-content: space-between; padding: 10px 10px 10px 20px; border: 1px solid var(--p-cizgi); border-radius: 999px; background: rgba(255, 255, 255, .95); box-shadow: 0 10px 30px rgba(15, 23, 42, .1); backdrop-filter: blur(6px); }
+.ayar-kayit-durum { font-size: 12px; }
+.ayar-kayit-durum .panel-hata { margin: 0; min-height: 0; }
+
+@media (max-width: 760px) {
+  .ayar-sekmeler { grid-template-columns: repeat(2, 1fr); }
+  .ayar-footer-satir { grid-template-columns: 1fr; }
+  .ayar-footer-satir .ayar-kaldir { justify-self: start; }
+  .ayar-kayit { border-radius: 18px; }
+}
+.panel-pencere { overflow: clip; } /* hidden kaydet çubuğunun sticky olmasını bozuyordu */
