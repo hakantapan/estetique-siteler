@@ -1,6 +1,11 @@
 "use server";
 
 import { BlogYazi } from "@/components/blog/BlogYazi";
+import { Hakkimda } from "@/components/doktor/Hakkimda";
+import { Sss } from "@/components/doktor/Sss";
+import { Konular } from "@/components/doktor/Seritler";
+import { CtaBand, PageHeader } from "@/components/hakkimda/PageHeader";
+import { Profil } from "@/components/hakkimda/Profil";
 import { Kabuk } from "@/components/doktor/Kabuk";
 import { Nav } from "@/components/doktor/Nav";
 import { Digerleri } from "@/components/tedavi/Digerleri";
@@ -10,12 +15,37 @@ import { TedaviHero } from "@/components/tedavi/TedaviHero";
 import { getDoktorSayfa } from "@/data/doktor";
 import { requireSite } from "@/lib/panel/yetki";
 import { blogTaslakVeri } from "../blog/actions";
+import { hakkimdaTaslakVeri } from "../hakkimda/actions";
+import { soruTaslakVeri } from "../sss/actions";
 import { tedaviTaslakVeri } from "../tedaviler/actions";
 
 /** Kaydedilmemiş formu sitedeki bileşenlerle çizer (canlı önizleme çerçevesi çağırır). Yetki taslak okuyucularda da denetlenir. */
-export async function canliOnizle(siteAdi: string, tur: "tedavi" | "blog", form: FormData) {
+export type OnizlemeTur = "tedavi" | "blog" | "hakkimda" | "hakkimda-ana" | "sss" | "konu";
+
+export async function canliOnizle(siteAdi: string, tur: OnizlemeTur, form: FormData) {
   const { site } = await requireSite(siteAdi);
   const s = await getDoktorSayfa(site);
+  if (tur === "hakkimda" || tur === "hakkimda-ana") {
+    const ozgecmis = (await hakkimdaTaslakVeri(site, form)) ?? s.ozgecmis;
+    const t = { ...s, ozgecmis };
+    if (tur === "hakkimda-ana") return <Kabuk s={t}><Nav s={t} /><Hakkimda s={t} /></Kabuk>;
+    if (!ozgecmis.sayfa) return <p className="onz-bekle">Bu sitede Hakkımda sayfası yok.</p>;
+    const h = { ...t, hakkimda: ozgecmis.sayfa };
+    return (
+      <Kabuk s={h} cta={<CtaBand s={h} />}>
+        <Nav s={h} aktif="hakkimda" />
+        <div className="pattern-region">
+          <PageHeader h={h.hakkimda} />
+          <Profil s={h} />
+        </div>
+      </Kabuk>
+    );
+  }
+  if (tur === "sss" || tur === "konu") {
+    const liste = await soruTaslakVeri(site, tur, form);
+    const t = tur === "sss" ? { ...s, sss: liste } : { ...s, konular: liste };
+    return <Kabuk s={t}><Nav s={t} />{tur === "sss" ? <Sss s={t} /> : <Konular s={t} />}</Kabuk>;
+  }
   if (tur === "blog") {
     const y = await blogTaslakVeri(site, form);
     return (

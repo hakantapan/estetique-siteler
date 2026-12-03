@@ -1,6 +1,6 @@
 "use server";
 
-import { and, count, eq, ne } from "drizzle-orm";
+import { and, asc, count, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { konu, sss } from "@/db/schema";
 import { temizSssHtml } from "@/lib/panel/temizle";
@@ -55,6 +55,24 @@ async function yaz(tablo: keyof typeof TABLO, site: PanelSite, id: number | null
   }
   yenile(site);
   return { ok: true, id: yeniId! };
+}
+
+/**
+ * Canlı önizleme: sitenin listesinde düzenlenen kaydı (id yoksa sona eklenen yeniyi) taslakla değiştirir.
+ * Cevap kayıttaki gibi temizlenir; hiçbir şey yazılmaz.
+ */
+export async function soruTaslakVeri(siteAdi: string, tablo: "sss" | "konu", form: FormData): Promise<{ soru: string; cevap: string }[]> {
+  const { site } = await requireSite(siteAdi);
+  const { t, temizle } = TABLO[tablo === "konu" ? "konu" : "sss"];
+  const liste = await db.select({ id: t.id, soru: t.soru, cevap: t.cevap }).from(t).where(eq(t.site, site)).orderBy(asc(t.sira), asc(t.id));
+  const al = (k: string, maks: number) => String(form.get(k) ?? "").trim().slice(0, maks);
+  const id = Number(al("_id", 9)) || 0;
+  const taslak = { id, soru: al("soru", SORU_MAKS) || "Soru", cevap: temizle(al("cevap", CEVAP_MAKS)).trim() };
+  const i = liste.findIndex((x) => x.id === id);
+  if (i >= 0) liste[i] = taslak;
+  else liste.push(taslak);
+  // sayfa soruyu anahtar olarak kullanır: taslak başka soruyla aynıysa öbürü önizlemede gizlenir
+  return liste.filter((x, j) => liste.findIndex((y) => y.soru === x.soru) === j).map(({ soru, cevap }) => ({ soru, cevap }));
 }
 
 async function sil(tablo: keyof typeof TABLO, siteAdi: string, id: number): Promise<IslemSonuc> {

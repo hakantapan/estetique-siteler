@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useState, type ReactNode } from "react";
+import { startTransition, useActionState, useRef, useState, type ReactNode } from "react";
+import { CanliOnizleme } from "@/components/panel/CanliOnizleme";
 import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { ListeAlani } from "@/components/panel/ListeAlani";
 import type { OzgecmisVeri } from "@/db/schema";
@@ -33,7 +34,9 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
   }, null);
   const [degisti, setDegisti] = useState(false);
   const hatalar = durum && !durum.ok ? durum.hatalar : {};
-  const degis = () => setDegisti(true);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [surum, setSurum] = useState(0); // her değişiklikte artar; önizleme bunu bekler
+  const degis = () => { setDegisti(true); setSurum((n) => n + 1); };
   const s = v.sayfa;
   const hataliSekmeler = new Set(Object.keys(hatalar).map(sekmesi));
   const sekmeler = s ? SEKMELER : SEKMELER.slice(0, 1); // sayfa kaydı yoksa yalnız ana sayfa bölümü
@@ -88,7 +91,9 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
   );
 
   return (
+    <div className="onz-duzen">
     <form
+      ref={formRef}
       className="panel-form ayar"
       onChange={degis}
       onSubmit={(e) => {
@@ -258,5 +263,12 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
         <button type="submit" disabled={bekliyor}>{bekliyor ? "Kaydediliyor…" : "Kaydet"}</button>
       </div>
     </form>
+    <CanliOnizleme
+      site={site}
+      tur={[{ tur: "hakkimda-ana", ad: "Ana sayfa bölümü" }, { tur: "hakkimda", ad: "Hakkımda sayfası" }]}
+      form={formRef}
+      surum={surum}
+    />
+    </div>
   );
 }

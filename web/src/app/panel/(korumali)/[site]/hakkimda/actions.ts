@@ -25,7 +25,7 @@ const URL_MAKS = 500;
  * Form alanlarını (adlar OzgecmisVeri yolunu izler; sayfa alanları "sayfa." önekli: "egitim.0.yil", "sayfa.deneyim.1.rol") OzgecmisVeri'ye çevirir.
  * Hata anahtarı alan adıdır. Formun göstermediği alanlar kayıttan olduğu gibi korunur; kayıtta `sayfa` yoksa oluşturulmaz.
  */
-function hakkimdaCoz(form: FormData, mevcut: OzgecmisVeri): { veri: OzgecmisVeri } | { hatalar: Record<string, string> } {
+function hakkimdaCoz(form: FormData, mevcut: OzgecmisVeri): { veri: OzgecmisVeri; hatalar: Record<string, string> } {
   const hatalar: Record<string, string> = {};
   // tarayıcı textarea'yı CRLF gönderir; \n olarak saklanır
   const al = (k: string, maks = KISA) => {
@@ -122,7 +122,14 @@ function hakkimdaCoz(form: FormData, mevcut: OzgecmisVeri): { veri: OzgecmisVeri
       cta: al("sayfa.cta", UZUN),
     };
   }
-  return Object.keys(hatalar).length ? { hatalar } : { veri };
+  return { veri, hatalar }; // önizleme hatalı formu da çizer; kayıt hatalar boşsa yazar
+}
+
+/** Canlı önizleme: kaydedilmemiş formu özgeçmiş verisine çevirir; doğrulama hataları önizlemeyi durdurmaz, hiçbir şey yazılmaz. */
+export async function hakkimdaTaslakVeri(siteAdi: string, form: FormData): Promise<OzgecmisVeri | null> {
+  const { site } = await requireSite(siteAdi);
+  const [kayit] = await db.select().from(ozgecmis).where(eq(ozgecmis.site, site));
+  return kayit ? hakkimdaCoz(form, kayit.veri).veri : null;
 }
 
 /** Hakkımda formunu kaydeder (ana sayfa bölümü + /hakkimda sayfası). Site, istemci alanından değil bağlı parametreden alınır ve yetkisi denetlenir. */
@@ -135,7 +142,7 @@ async function hakkimdaYaz(site: PanelSite, form: FormData): Promise<HakkimdaSon
   const [kayit] = await db.select().from(ozgecmis).where(eq(ozgecmis.site, site));
   if (!kayit) return { ok: false, hatalar: { form: "Bu site için özgeçmiş kaydı yok (scripts/seed.ts çalıştırıldı mı?)." } };
   const r = hakkimdaCoz(form, kayit.veri);
-  if ("hatalar" in r) return { ok: false, hatalar: r.hatalar };
+  if (Object.keys(r.hatalar).length) return { ok: false, hatalar: r.hatalar };
   await db.update(ozgecmis).set({ veri: r.veri }).where(eq(ozgecmis.site, site));
   yenile(site);
   return { ok: true };
