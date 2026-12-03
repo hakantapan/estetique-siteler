@@ -1,6 +1,6 @@
 "use server";
 
-import { and, count, eq, ne } from "drizzle-orm";
+import { and, asc, count, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { video } from "@/db/schema";
 import { guvenliUrl } from "@/lib/panel/dogrula";
@@ -21,6 +21,22 @@ function instagramMi(v: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Canlı önizleme: sitenin video listesinde düzenleneni (id yoksa sona eklenen yeniyi) taslakla değiştirir; hiçbir şey yazılmaz. */
+export async function videoTaslakVeri(siteAdi: string, form: FormData): Promise<{ url: string; baslik: string; kapak: string | null }[]> {
+  const { site } = await requireSite(siteAdi);
+  const liste = await db.select({ id: video.id, url: video.url, baslik: video.baslik, kapak: video.kapak }).from(video).where(eq(video.site, site)).orderBy(asc(video.sira), asc(video.id));
+  const al = (k: string) => String(form.get(k) ?? "").trim().slice(0, 500);
+  const id = Number(al("_id")) || 0;
+  const url = al("url");
+  const kapak = al("kapak");
+  const taslak = { id, url: instagramMi(url) ? url : "#taslak", baslik: al("baslik").slice(0, 200) || "Video başlığı", kapak: kapak && guvenliUrl(kapak) ? kapak : null };
+  const i = liste.findIndex((x) => x.id === id);
+  if (i >= 0) liste[i] = taslak;
+  else liste.push(taslak);
+  // sayfa bağlantıyı anahtar olarak kullanır: aynı bağlantıdan biri önizlemede gizlenir
+  return liste.filter((x, j) => liste.findIndex((y) => y.url === x.url) === j).map(({ url, baslik, kapak }) => ({ url, baslik, kapak }));
 }
 
 /** Video formu: Instagram bağlantısı, başlık, kapak (id null → yeni). Site bağlı parametreden alınır ve yetkisi denetlenir. */

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
+import { CanliOnizleme } from "@/components/panel/CanliOnizleme";
 import { kayitHatasi } from "@/components/panel/kayitHatasi";
 import { MedyaSec } from "@/components/panel/MedyaSec";
 import type { KayitSonuc } from "../tedaviler/actions";
@@ -18,6 +19,9 @@ export function VideoFormu({ site, id, kayit: k }: Props) {
     return r;
   }, null);
   const [degisti, setDegisti] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [surum, setSurum] = useState(0);
+  const degis = () => { setDegisti(true); setSurum((n) => n + 1); };
   const hatalar = durum && !durum.ok ? durum.hatalar : {};
   const ek = (ad: string, yardim?: string) => (
     <div id={`${ad}-ek`}>
@@ -26,9 +30,11 @@ export function VideoFormu({ site, id, kayit: k }: Props) {
     </div>
   );
   return (
+    <div className="onz-duzen">
     <form
+      ref={formRef}
       className="panel-form"
-      onChange={() => setDegisti(true)}
+      onChange={degis}
       onSubmit={(e) => {
         e.preventDefault();
         setDegisti(false);
@@ -50,16 +56,18 @@ export function VideoFormu({ site, id, kayit: k }: Props) {
           </div>
           <div className="panel-alan">
             <label htmlFor="kapak">Kapak görseli</label>
-            <MedyaSec site={site} name="kapak" deger={k.kapak ?? ""} hatali={!!hatalar.kapak} onDegis={() => setDegisti(true)} />
+            <MedyaSec site={site} name="kapak" deger={k.kapak ?? ""} hatali={!!hatalar.kapak} onDegis={degis} />
             {ek("kapak")}
           </div>
         </div>
       </section>
-      <div className="panel-kayit">
+      <div className="panel-kayit ayar-kayit">
         <button type="submit" disabled={bekliyor}>Kaydet</button>
         {durum?.ok && !degisti && <p role="status" className="panel-tamam">Kaydedildi.</p>}
         {durum && !durum.ok && <p role="alert" className="panel-hata">{hatalar.form ?? "Kaydedilmedi: işaretli alanlardaki hataları düzeltin."}</p>}
       </div>
     </form>
+    <CanliOnizleme site={site} tur="instagram" form={formRef} surum={surum} ek={{ _id: String(id ?? "") }} />
+    </div>
   );
 }

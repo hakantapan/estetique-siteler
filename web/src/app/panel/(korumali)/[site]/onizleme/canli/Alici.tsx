@@ -21,7 +21,7 @@ export function Alici({ site }: { site: string }) {
       if (n === sira.current && y) {
         setIcerik(y);
         const deger = (k: string) => e.data.alanlar.find(([a]) => a === k)?.[1].trim() ?? "";
-        setOdak(deger("soru"));
+        setOdak(deger("soru") || (e.data.tur === "instagram" ? deger("baslik") : ""));
         setKaydir(deger("_kaydir"));
       }
     };
@@ -34,7 +34,7 @@ export function Alici({ site }: { site: string }) {
   }, [icerik, kaydir]);
   useLayoutEffect(() => {
     if (!odak) return;
-    const el = [...document.querySelectorAll<HTMLElement>("#sss details, #konular .tcard")].find((x) => x.innerText.includes(odak));
+    const el = [...document.querySelectorAll<HTMLElement>("#sss details, #konular .tcard, #instagram .vcard")].find((x) => x.innerText.includes(odak));
     if (el instanceof HTMLDetailsElement) el.open = true;
     el?.scrollIntoView({ block: "center", inline: "center" });
   }, [icerik, odak]);
