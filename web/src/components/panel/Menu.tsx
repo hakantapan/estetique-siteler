@@ -2,24 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Ikon, type IkonAdi } from "./Ikon";
 
 type Rol = "yonetici" | "editor";
 
 const MODULLER = [
-  ["Pano", ""],
-  ["Tedaviler", "/tedaviler"],
-  ["Blog", "/blog"],
-  ["SSS ve Konular", "/sss"],
-  ["Instagram", "/instagram"],
-  ["Hakkımda", "/hakkimda"],
-  ["Form talepleri", "/talepler"],
-  ["Medya", "/medya"],
-  ["Site ayarları", "/ayarlar"],
+  ["Pano", "", "pano"],
+  ["Tedaviler", "/tedaviler", "tedavi"],
+  ["Blog", "/blog", "blog"],
+  ["SSS ve Konular", "/sss", "sss"],
+  ["Instagram", "/instagram", "instagram"],
+  ["Hakkımda", "/hakkimda", "hakkimda"],
+  ["Form talepleri", "/talepler", "talep"],
+  ["Medya", "/medya", "medya"],
+  ["Site ayarları", "/ayarlar", "ayar"],
 ] as const;
 
-export function menuOgeleri(site: string, rol: Rol): { ad: string; href: string }[] {
-  const ogeler = MODULLER.map(([ad, yol]) => ({ ad, href: `/panel/${site}${yol}` }));
-  return rol === "yonetici" ? [...ogeler, { ad: "Kullanıcılar", href: "/panel/kullanicilar" }] : ogeler;
+export function menuOgeleri(site: string, rol: Rol): { ad: string; href: string; ikon: IkonAdi }[] {
+  const ogeler = MODULLER.map(([ad, yol, ikon]) => ({ ad, href: `/panel/${site}${yol}`, ikon }));
+  return rol === "yonetici" ? [...ogeler, { ad: "Kullanıcılar", href: "/panel/kullanicilar", ikon: "kullanici" as const }] : ogeler;
 }
 
 /** Adresteki site izinliyse o, değilse (ör. /panel/kullanicilar) ilk izinli site. */
@@ -39,7 +40,8 @@ export function Menu({ rol, siteler }: { rol: Rol; siteler: string[] }) {
         {ogeler.map((o) => (
           <li key={o.href}>
             <Link href={o.href} aria-current={o === etkin ? "page" : undefined}>
-              {o.ad}
+              <Ikon ad={o.ikon} />
+              <span>{o.ad}</span>
             </Link>
           </li>
         ))}

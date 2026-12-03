@@ -9,7 +9,7 @@ import type { SiteKey } from "@/lib/site";
 export const OTURUM_CEREZ = "oturum";
 export const OTURUM_SURE_SN = 30 * 24 * 60 * 60; // 30 gün; çerez maxAge'i ile DB bitis aynı
 
-export type OturumKullanici = { id: number; rol: "yonetici" | "editor"; siteler: SiteKey[] };
+export type OturumKullanici = { id: number; eposta: string; rol: "yonetici" | "editor"; siteler: SiteKey[] };
 
 // DB sızarsa oturum kimlikleri çerez olarak kullanılamasın: tabloda yalnız özet durur
 const ozet = (cerez: string) => createHash("sha256").update(cerez).digest("hex");
@@ -25,7 +25,7 @@ export async function getSessionUser(): Promise<OturumKullanici | null> {
   const cerez = (await cookies()).get(OTURUM_CEREZ)?.value;
   if (!cerez) return null;
   const [k] = await db
-    .select({ id: kullanici.id, rol: kullanici.rol })
+    .select({ id: kullanici.id, eposta: kullanici.eposta, rol: kullanici.rol })
     .from(oturum)
     .innerJoin(kullanici, eq(kullanici.id, oturum.kullaniciId))
     .where(and(eq(oturum.id, ozet(cerez)), gt(oturum.bitis, sql`now()`)));

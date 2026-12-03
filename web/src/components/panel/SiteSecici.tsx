@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { aktifSite } from "./Menu";
 
-const AD: Record<string, string> = { jehat: "Jehat Kızılkan", betul: "Betül Kızılkan" };
+const AD: Record<string, string> = { jehat: "Dr. Jehat", betul: "Dr. Betül" };
 
 /** Yalnız izinli siteler; diğer siteye aynı modülde geçer (kayıt kimlikleri siteye özgü olduğundan modülün kök sayfasına). */
 export function SiteSecici({ siteler }: { siteler: string[] }) {

@@ -109,7 +109,7 @@ test("oturum çerezden kullanıcıyı verir; süresi geçmiş veya bilinmeyen ot
   const id = await createSession(kullaniciId);
   expect(id).toMatch(/^[0-9a-f]{64}$/);
   cerez.deger = id;
-  expect(await getSessionUser()).toEqual({ id: kullaniciId, rol: "editor", siteler: ["jehat"] });
+  expect(await getSessionUser()).toEqual({ id: kullaniciId, eposta: "a@b.com", rol: "editor", siteler: ["jehat"] });
 
   await db.update(oturum).set({ bitis: new Date(Date.now() - 1000) });
   expect(await getSessionUser()).toBeNull();
@@ -131,7 +131,7 @@ test("requireUser: geçerli oturum yoksa /panel/giris'e yönlendirir, varsa kull
   expect(await yonlendirme()).toMatch(/^NEXT_REDIRECT;.*;\/panel\/giris;/);
 
   cerez.deger = await createSession(kullaniciId);
-  expect(await requireUser()).toEqual({ id: kullaniciId, rol: "editor", siteler: ["jehat"] });
+  expect(await requireUser()).toEqual({ id: kullaniciId, eposta: "a@b.com", rol: "editor", siteler: ["jehat"] });
 });
 
 test("proxy: çerezsiz /panel girişe yönlenir; giriş sayfası ve çerezli istek geçer", async () => {
