@@ -433,7 +433,7 @@ describe("liste sayfası", () => {
     await girisYap("yonetici");
 
     const html = renderToStaticMarkup(await BlogListesi({ params: Promise.resolve({ site: "jehat" }), searchParams: Promise.resolve({}) }));
-    const satir = (baslik: string) => html.split("<tr").find((s) => s.includes(baslik)) ?? "";
+    const satir = (baslik: string) => html.split("<li").find((s) => s.includes(baslik)) ?? "";
     expect(satir("Taslak Yazı")).toContain(">Taslak</span>");
     expect(satir("Taslak Yazı")).not.toContain("Sitede gör");
     expect(satir("Yayında Yazı")).toContain(">Yayında</span>");
