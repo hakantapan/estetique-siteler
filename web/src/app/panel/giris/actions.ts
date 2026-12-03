@@ -11,15 +11,18 @@ const HATA = {
   kilitli: "Çok fazla deneme. 15 dakika sonra tekrar deneyin.",
 };
 
-export async function girisYap(_onceki: { hata: string }, form: FormData): Promise<{ hata: string }> {
+type GirisDurum = { hata: string; eposta?: string };
+
+export async function girisYap(_onceki: GirisDurum, form: FormData): Promise<GirisDurum> {
+  const eposta = String(form.get("eposta") ?? "").slice(0, 255); // hatada form sıfırlanınca alan dolu kalsın
   const ip = istemciIp(await headers());
   // DB hatası e-postayı params'ta taşır: hata nesnesi günlüğe yazılmaz, form hata sayfasına düşmez
-  const r = await login(String(form.get("eposta") ?? ""), String(form.get("parola") ?? ""), ip).catch(() => null);
+  const r = await login(eposta, String(form.get("parola") ?? ""), ip).catch(() => null);
   if (!r) {
     console.error("giriş: veritabanı hatası");
-    return { hata: "Giriş şu an yapılamıyor. Biraz sonra tekrar deneyin." };
+    return { hata: "Giriş şu an yapılamıyor. Biraz sonra tekrar deneyin.", eposta };
   }
-  if (!r.ok) return { hata: HATA[r.hata] };
+  if (!r.ok) return { hata: HATA[r.hata], eposta };
   (await cookies()).set(OTURUM_CEREZ, r.oturumId, {
     httpOnly: true,
     sameSite: "lax",
