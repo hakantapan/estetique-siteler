@@ -52,7 +52,7 @@ export function KullaniciFormu({ gonder, eposta, parola, rolSite, dugme, tamam, 
         startTransition(() => kaydet({ f, form }));
       }}
     >
-      <div className="panel-izgara">
+      <div className={rolSite && (eposta || parola) ? "panel-izgara kul-izgara" : "panel-izgara"}>
         {eposta && (
           <div className="panel-alan">
             <label htmlFor="eposta">E-posta</label>
@@ -69,21 +69,31 @@ export function KullaniciFormu({ gonder, eposta, parola, rolSite, dugme, tamam, 
         )}
         {rolSite && (
           <>
-            <div className="panel-alan">
-              <label htmlFor="rol">Rol</label>
-              <select id="rol" name="rol" defaultValue={rolSite.rol} aria-invalid={!!hatalar.rol} aria-describedby="rol-ek">
-                <option value="editor">Editör (yalnız seçili siteler)</option>
-                <option value="yonetici">Yönetici (bütün siteler ve kullanıcılar)</option>
-              </select>
+            <fieldset className="panel-alan kul-secim" aria-describedby="rol-ek">
+              <legend className="panel-etiket">Rol</legend>
+              <div className="kul-rol">
+                {([
+                  ["editor", "Editör", "Yalnız seçili sitelerin içeriğini düzenler."],
+                  ["yonetici", "Yönetici", "Bütün siteleri ve kullanıcıları yönetir."],
+                ] as const).map(([v, ad, acik]) => (
+                  <label key={v} className="kul-rol-kart">
+                    <input type="radio" name="rol" value={v} defaultChecked={rolSite.rol === v} />
+                    <span><b>{ad}</b><small>{acik}</small></span>
+                  </label>
+                ))}
+              </div>
               {ek("rol")}
-            </div>
-            <fieldset className="panel-alan" aria-describedby="siteler-ek">
-              <legend>Siteler</legend>
-              {(Object.keys(SITE_ADI) as (keyof typeof SITE_ADI)[]).map((s) => (
-                <label key={s} className="panel-onay">
-                  <input type="checkbox" name="siteler" value={s} defaultChecked={rolSite.siteler.includes(s)} /> {SITE_ADI[s]}
-                </label>
-              ))}
+            </fieldset>
+            <fieldset className="panel-alan kul-secim" aria-describedby="siteler-ek">
+              <legend className="panel-etiket">Siteler</legend>
+              <div className="kul-siteler">
+                {(Object.keys(SITE_ADI) as (keyof typeof SITE_ADI)[]).map((s) => (
+                  <label key={s} className="kul-site">
+                    <input type="checkbox" name="siteler" value={s} defaultChecked={rolSite.siteler.includes(s)} />
+                    <span>Dr. {SITE_ADI[s]}</span>
+                  </label>
+                ))}
+              </div>
               {ek("siteler", "Editör yalnız seçili sitelerde çalışır; yönetici hepsini görür.")}
             </fieldset>
           </>
