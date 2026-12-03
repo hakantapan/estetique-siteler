@@ -34,15 +34,16 @@ export function ListeAlani<T>({ ad, baslik, satirlar: ilk, yeni, alan, onDegis }
       <legend>{baslik}</legend>
       {satirlar.map((s, i) => (
         <div className="panel-liste-satir" key={s.id}>
+          <span className="panel-liste-no" aria-hidden="true">{i + 1}</span>
           <div className="panel-liste-alanlar">{alan(`${ad}.${i}`, s.deger, i)}</div>
           <span className="panel-sirala-dugmeler">
             <button type="button" disabled={i === 0} onClick={() => tasi(i, i - 1)} aria-label={`${baslik}: ${i + 1}. satırı yukarı taşı`}>↑</button>
             <button type="button" disabled={i === satirlar.length - 1} onClick={() => tasi(i, i + 1)} aria-label={`${baslik}: ${i + 1}. satırı aşağı taşı`}>↓</button>
-            <button type="button" onClick={() => degistir((l) => l.filter((x) => x.id !== s.id))} aria-label={`${baslik}: ${i + 1}. satırı kaldır`}>Kaldır</button>
+            <button type="button" onClick={() => degistir((l) => l.filter((x) => x.id !== s.id))} aria-label={`${baslik}: ${i + 1}. satırı kaldır`} className="panel-liste-kaldir">Kaldır</button>
           </span>
         </div>
       ))}
-      <button type="button" onClick={() => degistir((l) => [...l, { id: sonId.current++, deger: yeni }])}>Satır ekle</button>
+      <button type="button" className="panel-liste-ekle" onClick={() => degistir((l) => [...l, { id: sonId.current++, deger: yeni }])}>+ Satır ekle</button>
     </fieldset>
   );
 }

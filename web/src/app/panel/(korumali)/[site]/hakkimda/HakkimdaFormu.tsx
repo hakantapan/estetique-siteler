@@ -7,17 +7,36 @@ import { ListeAlani } from "@/components/panel/ListeAlani";
 import type { OzgecmisVeri } from "@/db/schema";
 import { hakkimdaKaydet, type HakkimdaSonuc } from "./actions";
 
+// Sekmeler: hepsi aynı formda kalır (gizli sekmedeki alanlar da gönderilir); hata olan sekme işaretlenir ve kayıt hatasında açılır
+const SEKMELER = [
+  { id: "anasayfa", ad: "Ana sayfa bölümü", aciklama: "Tanıtım, eğitim, çalışma, diller", onekler: ["tanitim", "egitim", "calisma", "diller", "sertifikalar"] },
+  { id: "kart", ad: "Sayfa başı ve profil", aciklama: "Başlık, profil kartı, özgeçmiş", onekler: ["sayfa.ust", "sayfa.baslik", "sayfa.vurgu", "sayfa.lead", "sayfa.rozet", "sayfa.rol", "sayfa.eposta", "sayfa.bilgiler", "sayfa.bio"] },
+  { id: "kariyer", ad: "Eğitim ve deneyim", aciklama: "Hakkımda sayfasındaki listeler", onekler: ["sayfa.egitim", "sayfa.deneyim"] },
+  { id: "ekler", ad: "İlgi, sertifika, yayın", aciklama: "İlgi alanları, kurslar, yayınlar, diller", onekler: ["sayfa.ilgi", "sayfa.sertifikalar", "sayfa.yayinlar", "sayfa.diller"] },
+  { id: "son", ad: "Sayfa sonu ve SEO", aciklama: "CTA bandı ve arama motoru", onekler: ["sayfa.cta", "sayfa.seo"] },
+] as const;
+type SekmeId = (typeof SEKMELER)[number]["id"];
+const sekmesi = (alan: string) => SEKMELER.find((s) => s.onekler.some((o) => alan === o || alan.startsWith(`${o}.`)))?.id;
+
 type Props = { site: string; veri: OzgecmisVeri };
 type Secenek = { uzun?: boolean; yardim?: ReactNode; satir?: number };
 
 /** Tek form, iki bölüm: ana sayfadaki "Hakkımda" bölümü (özgeçmişin kendisi) ve /hakkimda sayfası (özgeçmiş.sayfa). Alan adları OzgecmisVeri yolunu izler; sayfa alanları "sayfa." önekli. */
 export function HakkimdaFormu({ site, veri: v }: Props) {
   // AyarFormu'daki gibi onSubmit + startTransition: hatalı gönderimde yazılanlar kaybolmaz
-  const [durum, kaydet, bekliyor] = useActionState<HakkimdaSonuc | null, FormData>((_, f) => hakkimdaKaydet(site, f).catch(kayitHatasi), null);
+  const [sekme, setSekme] = useState<SekmeId>("anasayfa");
+  const [durum, kaydet, bekliyor] = useActionState<HakkimdaSonuc | null, FormData>(async (_, f) => {
+    const r = await hakkimdaKaydet(site, f).catch(kayitHatasi);
+    const ilk = r.ok ? undefined : SEKMELER.find((x) => Object.keys(r.hatalar).some((k) => sekmesi(k) === x.id));
+    if (ilk) setSekme(ilk.id);
+    return r;
+  }, null);
   const [degisti, setDegisti] = useState(false);
   const hatalar = durum && !durum.ok ? durum.hatalar : {};
   const degis = () => setDegisti(true);
   const s = v.sayfa;
+  const hataliSekmeler = new Set(Object.keys(hatalar).map(sekmesi));
+  const sekmeler = s ? SEKMELER : SEKMELER.slice(0, 1); // sayfa kaydı yoksa yalnız ana sayfa bölümü
 
   const hataMetni = (ad: string) => hatalar[ad] && <p className="panel-hata" role="alert">{hatalar[ad]}</p>;
   const alan = (ad: string, etiket: string, deger: string, { uzun, yardim, satir = 3 }: Secenek = {}) => (
@@ -44,7 +63,7 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
   );
   const bolum = (baslik: string, ...cocuklar: ReactNode[]) => (
     <section className="panel-bolum">
-      <h3>{baslik}</h3>
+      <h2 className="ayar-bolum-baslik">{baslik}</h2>
       {cocuklar.map((c, i) => <div className="panel-izgara" key={i}>{c}</div>)}
     </section>
   );
@@ -70,7 +89,7 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
 
   return (
     <form
-      className="panel-form"
+      className="panel-form ayar"
       onChange={degis}
       onSubmit={(e) => {
         e.preventDefault();
@@ -79,27 +98,36 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
         startTransition(() => kaydet(f));
       }}
     >
-      <h2>Ana sayfa bölümü</h2>
-      <p>
+      <nav className="ayar-sekmeler" aria-label="Hakkımda bölümleri">
+        {sekmeler.map((x) => (
+          <button key={x.id} type="button" aria-pressed={sekme === x.id} onClick={() => setSekme(x.id)}>
+            <span className="ayar-sekme-ad">{x.ad}{hataliSekmeler.has(x.id) && <i className="ayar-hata-nokta" aria-label="hata var" />}</span>
+            <span className="ayar-sekme-alt">{x.aciklama}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="ayar-govde" hidden={sekme !== "anasayfa"}>
+      <p className="panel-aciklama">
         Ana sayfadaki “Hakkımda” bölümü. Fotoğraf ve ikinci düğme <Link href={`/panel/${site}/ayarlar`}>Site ayarları</Link> sayfasından değiştirilir.
       </p>
       {bolum("Tanıtım", alan("tanitim", "Tanıtım metni", v.tanitim, { uzun: true, satir: 5 }))}
       <section className="panel-bolum">
-        <h3>Eğitim ve çalışma hayatı</h3>
+        <h2 className="ayar-bolum-baslik">Eğitim ve çalışma hayatı</h2>
         {donem("egitim", "Eğitim", v.egitim)}
         {donem("calisma", "Çalışma hayatı", v.calisma)}
       </section>
       <section className="panel-bolum">
-        <h3>Diller ve sertifikalar</h3>
+        <h2 className="ayar-bolum-baslik">Diller ve sertifikalar</h2>
         {metinler("diller", "Diller", v.diller, "Dil")}
         {metinler("sertifikalar", "Sertifikalar", v.sertifikalar, "Sertifika")}
         <small>Sertifikalar ana sayfada şimdilik gösterilmez; Hakkımda sayfasının sertifika listesi aşağıda ayrıdır.</small>
       </section>
+      </div>
 
-      <h2>Hakkımda sayfası</h2>
       {s ? (
         <>
-          <p>/hakkimda sayfası. Boş bırakılan listeler sayfada hiç görünmez; sonraki bölümlerin numaraları buna göre kayar.</p>
+          <div className="ayar-govde" hidden={sekme !== "kart"}>
+          <p className="panel-aciklama">/hakkimda sayfası. Boş bırakılan listeler sayfada hiç görünmez; sonraki bölümlerin numaraları buna göre kayar.</p>
           {bolum(
             "Sayfa başlığı",
             <>
@@ -109,15 +137,14 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
             </>,
             alan("sayfa.lead", "Kısa açıklama", s.lead, { uzun: true }),
           )}
-          {bolum(
-            "Profil kartı",
-            <>
+          <section className="panel-bolum">
+            <h2 className="ayar-bolum-baslik">Profil kartı</h2>
+            <div className="panel-izgara">
               {alan("sayfa.rozet", "Rozet", s.rozet)}
               {alan("sayfa.rol", "Unvan / rol", s.rol)}
               {onay("sayfa.eposta", "Kartta e-posta bağlantısı göster (Site ayarlarındaki e-posta)", s.eposta)}
-            </>,
-          )}
-          <ListeAlani
+            </div>
+            <ListeAlani
             ad="sayfa.bilgiler"
             baslik="Kart bilgileri (etiket / değer)"
             satirlar={s.bilgiler}
@@ -130,6 +157,7 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
               </>
             )}
           />
+          </section>
           {bolum(
             "Özgeçmiş metni",
             alan("sayfa.bio", "Özgeçmiş", s.bio, {
@@ -142,6 +170,8 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
               ),
             }),
           )}
+          </div>
+          <div className="ayar-govde" hidden={sekme !== "kariyer"}>
           <ListeAlani
             ad="sayfa.egitim"
             baslik="Eğitim"
@@ -171,6 +201,8 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
               </>
             )}
           />
+          </div>
+          <div className="ayar-govde" hidden={sekme !== "ekler"}>
           {bolum("İlgi alanları", alan("sayfa.ilgi.baslik", "Bölüm başlığı", s.ilgi.baslik, { yardim: "Örn. Uzmanlık Alanları, Mesleki İlgi Alanları" }))}
           {metinler("sayfa.ilgi.liste", "İlgi alanları listesi", s.ilgi.liste, "Madde")}
           <ListeAlani
@@ -201,6 +233,8 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
             )}
           />
           {metinler("sayfa.diller", "Yabancı diller (Türkçe hariç)", s.diller, "Dil")}
+          </div>
+          <div className="ayar-govde" hidden={sekme !== "son"}>
           {bolum("Sayfa sonu (CTA bandı)", alan("sayfa.cta", "Bant metni", s.cta, { uzun: true }))}
           {bolum(
             "SEO",
@@ -209,15 +243,19 @@ export function HakkimdaFormu({ site, veri: v }: Props) {
               {alan("sayfa.seo.aciklama", "Açıklama", s.seo.aciklama, { uzun: true })}
             </>,
           )}
+          </div>
         </>
       ) : (
-        <p>Bu site için Hakkımda sayfası kaydı yok; sayfa yayında değil.</p>
+        <p className="pano-bos">Bu site için Hakkımda sayfası kaydı yok; sayfa yayında değil.</p>
       )}
 
-      <div className="panel-kayit">
-        <button type="submit" disabled={bekliyor}>Kaydet</button>
-        {durum?.ok && !degisti && <p role="status" className="panel-tamam">Kaydedildi.</p>}
-        {durum && !durum.ok && <p role="alert" className="panel-hata">{hatalar.form ?? "Kaydedilmedi: işaretli alanlardaki hataları düzeltin."}</p>}
+      <div className="panel-kayit ayar-kayit">
+        <span className="ayar-kayit-durum">
+          {durum?.ok && !degisti && <span role="status" className="panel-tamam">Kaydedildi.</span>}
+          {durum && !durum.ok && <span role="alert" className="panel-hata">{hatalar.form ?? "Kaydedilmedi: işaretli alanlardaki hataları düzeltin."}</span>}
+          {degisti && !(durum && !durum.ok) && <span className="panel-soluk">Kaydedilmemiş değişiklik var.</span>}
+        </span>
+        <button type="submit" disabled={bekliyor}>{bekliyor ? "Kaydediliyor…" : "Kaydet"}</button>
       </div>
     </form>
   );
