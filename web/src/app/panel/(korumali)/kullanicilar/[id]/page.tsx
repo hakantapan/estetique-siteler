@@ -17,7 +17,7 @@ export default async function KullaniciDuzenle({ params }: PageProps<"/panel/kul
   const siteler = (await db.select({ site: kullaniciSite.site }).from(kullaniciSite).where(eq(kullaniciSite.kullaniciId, id))).map((s) => s.site);
   return (
     <>
-      <p><Link href="/panel/kullanicilar">← Kullanıcılar</Link></p>
+      <p className="panel-geri"><Link href="/panel/kullanicilar">← Kullanıcılar</Link></p>
       <h1>{k.eposta}</h1>
       <section className="panel-bolum">
         <h2>Rol ve siteler</h2>

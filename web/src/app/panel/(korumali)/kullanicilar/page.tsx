@@ -26,14 +26,14 @@ export default async function Kullanicilar() {
         <KullaniciFormu gonder={kullaniciEkle} eposta parola rolSite={{ rol: "editor", siteler: [] }} dugme="Kullanıcı ekle" tamam="Kullanıcı eklendi." temizle />
       </section>
       <section className="panel-bolum">
-        <h2>Kayıtlı kullanıcılar <small>({liste.length})</small></h2>
-        <ul className="panel-liste">
+        <h2>Kayıtlı kullanıcılar <span className="tdv-sayi">{liste.length}</span></h2>
+        <ul className="panel-satirlar">
           {liste.map((k) => (
             <li key={k.id}>
               <span className="panel-satir-ic">
                 <b>{k.eposta}</b>
-                {k.id === ben.id && <span>(siz)</span>}
-                <span>{k.rol === "yonetici" ? "Yönetici · bütün siteler" : `Editör · ${siteler(k.id) || "site yok"}`}</span>
+                {k.id === ben.id && <span className="tdv-etiket tdv-etiket--acik">Siz</span>}
+                <span className="panel-soluk">{k.rol === "yonetici" ? "Yönetici · bütün siteler" : `Editör · ${siteler(k.id) || "site yok"}`}</span>
                 <Link href={`/panel/kullanicilar/${k.id}`}>Düzenle</Link>
                 <SilDugmesi ad={k.eposta} sil={kullaniciSil.bind(null, k.id)} />
               </span>

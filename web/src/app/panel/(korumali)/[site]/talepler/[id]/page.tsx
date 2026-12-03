@@ -27,14 +27,16 @@ export default async function TalepDetay({ params }: PageProps<"/panel/[site]/ta
   ];
   return (
     <>
-      <p><Link href={yol}>← Form talepleri</Link></p>
+      <p className="panel-geri"><Link href={yol}>← Form talepleri</Link></p>
       <h1>{t.ad}</h1>
-      <dl className="panel-detay">
-        {satirlar.map(([k, v]) => (
-          <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
-      <div className="panel-araclar">
+      <section className="panel-bolum">
+        <dl className="panel-detay">
+          {satirlar.map(([k, v]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </section>
+      <div className="panel-araclar panel-araclar--ikincil">
         <form action={talepOkundu.bind(null, site, t.id, false, true)}>
           <button type="submit">Okunmadı yap</button>
         </form>

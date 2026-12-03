@@ -23,8 +23,10 @@ export default async function Blog({ params }: PageProps<"/panel/[site]/blog">) 
   const yol = `/panel/${site}/blog`;
   return (
     <>
-      <h1>Blog</h1>
-      <p className="panel-araclar"><Link href={`${yol}/yeni`}>+ Yeni yazı</Link></p>
+      <div className="panel-baslik">
+        <h1>Blog</h1>
+        <Link className="pano-ana-dugme" href={`${yol}/yeni`}><span>+</span> Yeni yazı</Link>
+      </div>
 
       <section className="panel-bolum">
         <h2>Kategoriler</h2>
@@ -32,7 +34,7 @@ export default async function Blog({ params }: PageProps<"/panel/[site]/blog">) 
       </section>
 
       <section className="panel-bolum">
-        <h2>Yazılar <small>({yazilar.length})</small></h2>
+        <h2>Yazılar <span className="tdv-sayi">{yazilar.length}</span></h2>
         {yazilar.length ? (
           <table className="panel-tablo">
             <thead>
@@ -44,8 +46,8 @@ export default async function Blog({ params }: PageProps<"/panel/[site]/blog">) 
                 const durum = y.durum === "taslak" ? "Taslak" : yayinda ? "Yayında" : "Zamanlandı";
                 return (
                   <tr key={y.id}>
-                    <td><Link href={`${yol}/${y.id}`}>{y.baslik}</Link></td>
-                    <td><span className={`panel-rozet${yayinda ? " panel-rozet--acik" : ""}`}>{durum}</span></td>
+                    <td className="pano-guclu"><Link href={`${yol}/${y.id}`}>{y.baslik}</Link></td>
+                    <td><span className={`tdv-etiket${yayinda ? " tdv-etiket--acik" : ""}`}>{durum}</span></td>
                     <td>{y.yayinTarihi ? <time dateTime={y.yayinTarihi.toISOString()}>{tarih(y.yayinTarihi)}</time> : "—"}</td>
                     <td>{y.kategori ?? "—"}</td>
                     <td>
@@ -61,7 +63,7 @@ export default async function Blog({ params }: PageProps<"/panel/[site]/blog">) 
             </tbody>
           </table>
         ) : (
-          <p>Henüz yazı yok.</p>
+          <p className="pano-bos">Henüz yazı yok.</p>
         )}
       </section>
     </>

@@ -25,7 +25,7 @@ export default async function BlogDuzenle({ params }: PageProps<"/panel/[site]/b
   const bos: BlogKayit = { baslik: "", slug: "", ozet: null, govde: "", kapak: null, kategoriId: null, yazar: null, durum: "taslak", yayinTarihi: "", seoBaslik: null, seoAciklama: null };
   return (
     <>
-      <p><Link href={`/panel/${site}/blog`}>← Blog</Link></p>
+      <p className="panel-geri"><Link href={`/panel/${site}/blog`}>← Blog</Link></p>
       <h1>{kayit ? kayit.baslik : "Yeni yazı"}</h1>
       {/* key: başka kayda/siteye geçilince form durumu sıfırlansın */}
       <BlogFormu

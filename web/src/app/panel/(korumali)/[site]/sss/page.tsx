@@ -32,7 +32,7 @@ export default async function SssKonular({ params, searchParams }: PageProps<"/p
           <Link key={k} href={`${yol}?sekme=${k}`} aria-current={k === tablo ? "page" : undefined}>{SEKMELER[k].ad}</Link>
         ))}
       </nav>
-      <p>{sekme.aciklama}</p>
+      <p className="panel-aciklama">{sekme.aciklama}</p>
       {kayit && (
         <>
           <h2>{kayit.id ? `${sekme.ad}: düzenle` : sekme.yeni}</h2>
@@ -41,8 +41,10 @@ export default async function SssKonular({ params, searchParams }: PageProps<"/p
         </>
       )}
       <section className="panel-bolum">
-        <h2>Sıra <small>({liste.length})</small></h2>
-        <p className="panel-araclar"><Link href={`${yol}?sekme=${tablo}&duzenle=yeni`}>+ {sekme.yeni}</Link></p>
+        <div className="pano-blok-ust">
+          <h2>Sıra <span className="tdv-sayi">{liste.length}</span></h2>
+          <Link className="pano-ana-dugme" href={`${yol}?sekme=${tablo}&duzenle=yeni`}><span>+</span> {sekme.yeni}</Link>
+        </div>
         {liste.length ? (
           <Sirala
             key={`${site}-${tablo}`}
@@ -62,7 +64,7 @@ export default async function SssKonular({ params, searchParams }: PageProps<"/p
             }))}
           />
         ) : (
-          <p>Henüz {sekme.tekil} yok.</p>
+          <p className="pano-bos">Henüz {sekme.tekil} yok.</p>
         )}
       </section>
     </>

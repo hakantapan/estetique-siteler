@@ -26,7 +26,7 @@ export default async function TedaviDuzenle({ params, searchParams }: PageProps<
   };
   return (
     <>
-      <p><Link href={`/panel/${site}/tedaviler`}>← Tedaviler</Link></p>
+      <p className="panel-geri"><Link href={`/panel/${site}/tedaviler`}>← Tedaviler</Link></p>
       <h1>{kayit ? kayit.ad : "Yeni tedavi"}</h1>
       {/* key: başka kayda/siteye geçilince form durumu sıfırlansın */}
       <TedaviFormu key={`${site}-${p.id}`} site={site} id={kayit?.id ?? null} kayit={kayit ?? bos} kategoriler={kategoriler} />

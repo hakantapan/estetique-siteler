@@ -22,7 +22,7 @@ export default async function KategoriDuzenle({ params }: PageProps<"/panel/[sit
   if (!ayar || (!yeni && !kayit)) notFound();
   return (
     <>
-      <p><Link href={`/panel/${site}/tedaviler`}>← Tedaviler</Link></p>
+      <p className="panel-geri"><Link href={`/panel/${site}/tedaviler`}>← Tedaviler</Link></p>
       <h1>{kayit ? `Kategori: ${kayit.ad}` : "Yeni kategori"}</h1>
       <KategoriFormu
         key={`${site}-${p.id}`}

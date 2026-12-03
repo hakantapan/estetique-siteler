@@ -19,7 +19,7 @@ export default async function Instagram({ params, searchParams }: PageProps<"/pa
   return (
     <>
       <h1>Instagram</h1>
-      <p>Ana sayfadaki “Instagram videolarım” şeridi. Her kart videonun Instagram gönderisine bağlanır.</p>
+      <p className="panel-aciklama">Ana sayfadaki “Instagram videolarım” şeridi. Her kart videonun Instagram gönderisine bağlanır.</p>
       {kayit && (
         <>
           <h2>{kayit.id ? "Videoyu düzenle" : "Yeni video"}</h2>
@@ -28,8 +28,10 @@ export default async function Instagram({ params, searchParams }: PageProps<"/pa
         </>
       )}
       <section className="panel-bolum">
-        <h2>Sıra <small>({liste.length})</small></h2>
-        <p className="panel-araclar"><Link href={`${yol}?duzenle=yeni`}>+ Yeni video</Link></p>
+        <div className="pano-blok-ust">
+          <h2>Sıra <span className="tdv-sayi">{liste.length}</span></h2>
+          <Link className="pano-ana-dugme" href={`${yol}?duzenle=yeni`}><span>+</span> Yeni video</Link>
+        </div>
         {liste.length ? (
           <Sirala
             key={site}
@@ -43,14 +45,14 @@ export default async function Instagram({ params, searchParams }: PageProps<"/pa
                 <span className="panel-satir-ic">
                   <b>{v.baslik}</b>
                   <Link href={`${yol}?duzenle=${v.id}`}>Düzenle</Link>
-                  <a href={v.url} target="_blank" rel="noopener">Instagram&apos;da aç</a>
+                  <a href={v.url} target="_blank" rel="noopener">Instagram&apos;da aç ↗</a>
                   <SilDugmesi ad={v.baslik} sil={videoSil.bind(null, site, v.id)} sonra={yol} />
                 </span>
               ),
             }))}
           />
         ) : (
-          <p>Henüz video yok.</p>
+          <p className="pano-bos">Henüz video yok.</p>
         )}
       </section>
     </>
