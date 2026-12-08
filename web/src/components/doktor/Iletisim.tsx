@@ -8,6 +8,8 @@ export function Iletisim({ s }: Props) {
   const wa = waHref(a.whatsapp);
   return (
     <section className="contact" id="iletisim">
+      {/* telefon alanı stili yalnız formun olduğu sayfada; React <head>'e taşır */}
+      <link rel="stylesheet" precedence="default" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.5/dist/css/intlTelInput.min.css" />
       <div className="contact-inner">
         <div>
           <span className="meta"><span className="dot"></span>Doktor değerlendirmesi · Pzt-Cmt</span>
