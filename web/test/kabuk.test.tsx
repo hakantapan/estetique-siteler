@@ -56,10 +56,11 @@ describe.each(SITELER.flatMap((site) => Object.entries(sayfalar(site)).map(([ad,
 });
 
 describe("Kabuk", () => {
-  test("yazı tipi ve telefon stilleri, çocuklar, CTA, footer ve mobil menü", () => {
+  test("yazı tipi (telefon stili yalnız formda), çocuklar, CTA, footer ve mobil menü", () => {
     const html = renderToStaticMarkup(<Kabuk s={s}><p id="icerik">merhaba</p></Kabuk>);
     expect(html).toContain("fonts.googleapis.com/css2?family=Jost");
-    expect(html).toContain("intl-tel-input@29.5.5/dist/css/intlTelInput.min.css");
+    expect(html).not.toContain("intlTelInput.min.css"); // telefon stili yalnız iletişim formuyla gelir
+    expect(renderToStaticMarkup(<DoktorAnaSayfa s={s} />)).toContain("intl-tel-input@29.5.5/dist/css/intlTelInput.min.css");
     expect(html).toContain('<p id="icerik">merhaba</p>');
     for (const id of ['id="cta"', 'id="footer"', 'id="mobileMenu"']) expect(html).toContain(id);
     // sıra: çocuklar, CTA, footer, mobil menü
