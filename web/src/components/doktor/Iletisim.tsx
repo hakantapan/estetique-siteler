@@ -30,6 +30,19 @@ export function Iletisim({ s }: Props) {
             <div className="field"><label htmlFor="phone">Telefon <span className="req">*</span></label><input type="tel" id="phone" name="telefon" required aria-describedby="hata-telefon" /><div className="field-err" id="hata-telefon" data-hata="telefon"></div></div>
             <div className="field"><label>E-posta</label><input type="email" name="eposta" placeholder="ornek@email.com" aria-describedby="hata-eposta" /><div className="field-err" id="hata-eposta" data-hata="eposta"></div></div>
           </div>
+          <div className="field">
+            <label htmlFor="islem">İlgilendiğiniz işlem</label>
+            <select id="islem" name="islem" defaultValue="" aria-describedby="hata-islem">
+              <option value="">Seçiniz (opsiyonel)</option>
+              {s.kategoriler.filter((k) => k.tedaviler.length).map((k) => (
+                <optgroup key={k.ad} label={k.ad}>
+                  {k.tedaviler.map((t) => <option key={t.slug} value={t.ad}>{t.ad}</option>)}
+                </optgroup>
+              ))}
+              <option value="Diğer / emin değilim">Diğer / emin değilim</option>
+            </select>
+            <div className="field-err" id="hata-islem" data-hata="islem"></div>
+          </div>
           <div className="field"><label>Mesajınız (opsiyonel)</label><textarea name="mesaj" placeholder="Beklentilerinizi yazabilirsiniz..." aria-describedby="hata-mesaj"></textarea><div className="field-err" id="hata-mesaj" data-hata="mesaj"></div></div>
           {/* eski yayın düzeni (build_sites.py kvkk_page): aydınlatma ve açık rıza ayrı, ikisi de zorunlu */}
           <div className="consent"><input type="checkbox" id="kvkk" name="kvkk" required aria-describedby="hata-kvkk" /><label htmlFor="kvkk"><a href={POLITIKA.kvkk} data-kvkk-modal="KVKK Aydınlatma Metni">KVKK Aydınlatma Metni</a>&apos;ni okudum ve anladım.</label></div>

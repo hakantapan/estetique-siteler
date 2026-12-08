@@ -136,7 +136,7 @@ export function Betikler() {
       const bildir = (durum: "ok" | "hata", metin: string) => { genel.dataset.durum = durum; genel.textContent = metin; };
       const alanHatalari = (hatalar: Record<string, string>) => {
         let ilk: HTMLElement | null = null;
-        const artan: string[] = []; // kutusu olmayan alanların (form, islem) hataları genel mesaja düşer
+        const artan: string[] = []; // kutusu olmayan alanların (form) hataları genel mesaja düşer
         for (const [alan, metin] of Object.entries(hatalar)) {
           const kutu = kutular.find((k) => k.dataset.hata === alan);
           const girdi = form.elements.namedItem(alan);
@@ -153,7 +153,7 @@ export function Betikler() {
         "input",
         (e) => {
           const t = e.target;
-          if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) return;
+          if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement)) return;
           t.removeAttribute("aria-invalid");
           kutular.find((k) => k.dataset.hata === t.name)?.replaceChildren();
         },
@@ -179,6 +179,7 @@ export function Betikler() {
                 // ülke kodlu numara; utils yoksa alanın kendisi. utils yüklüyse ve numara kesin geçersizse boş gider: sunucu tüm hataları tek seferde döner
                 telefon: iti?.isValidNumber() === false ? "" : iti?.getNumber() || phone.value,
                 eposta: f.get("eposta"),
+                islem: f.get("islem"),
                 mesaj: f.get("mesaj"),
                 kvkk: f.get("kvkk") === "on",
                 riza: f.get("riza") === "on",
