@@ -9,21 +9,27 @@ import { eskiTalepleriSil } from "@/lib/talep-saklama";
 import { talepOkundu, talepSil } from "./actions";
 import { basHarf, kisaZaman } from "./zaman";
 
+const SAYFA_BOYU = 50;
+
 export default async function Talepler({ params, searchParams }: PageProps<"/panel/[site]/talepler">) {
   const { site } = await requireSite((await params).site);
   await eskiTalepleriSil(site).catch(() => console.error("eski talepler silinemedi")); // liste yine açılsın
   const sp = await searchParams;
   const okunmamis = sp.filtre === "okunmamis";
   const ara = typeof sp.q === "string" ? sp.q.trim().slice(0, 100) : "";
-  // ponytail: sayfalama yok, süzme bellekte; saklama süresi listeyi sınırlar, yüzlerce talepte SQL'e taşınır
+  // ponytail: süzme ve sayfalama bellekte; saklama süresi listeyi sınırlar, binlerce talepte SQL'e (limit/offset) taşınır
   const tumu = await db.select().from(formTalep).where(eq(formTalep.site, site)).orderBy(desc(formTalep.olusturma), desc(formTalep.id));
   const q = ara.toLocaleLowerCase("tr");
   const liste = tumu.filter((t) => (!okunmamis || !t.okundu) && (!q || [t.ad, t.telefon, t.eposta, t.islem, t.mesaj].join(" ").toLocaleLowerCase("tr").includes(q)));
+  const sayfaSayisi = Math.max(1, Math.ceil(liste.length / SAYFA_BOYU));
+  const sayfa = Math.min(Math.max(1, Number.parseInt(String(sp.sayfa ?? "1"), 10) || 1), sayfaSayisi);
+  const gorunen = liste.slice((sayfa - 1) * SAYFA_BOYU, sayfa * SAYFA_BOYU);
   const yeni = tumu.filter((t) => !t.okundu).length;
   const simdi = new Date();
   const gunOnce = (n: number) => tumu.filter((t) => simdi.getTime() - t.olusturma.getTime() < n * 86_400_000).length;
   const yol = `/panel/${site}/talepler`;
-  const filtreYol = (o: boolean) => `${yol}?${new URLSearchParams({ ...(o ? { filtre: "okunmamis" } : {}), ...(ara ? { q: ara } : {}) })}`;
+  const filtreYol = (o: boolean, n = 1) =>
+    `${yol}?${new URLSearchParams({ ...(o ? { filtre: "okunmamis" } : {}), ...(ara ? { q: ara } : {}), ...(n > 1 ? { sayfa: String(n) } : {}) })}`;
   const kartlar = [
     { ad: "Toplam talep", deger: tumu.length, alt: "Saklama süresi içindekiler" },
     { ad: "Okunmamış", deger: yeni, alt: yeni ? "Yanıt bekliyor" : "Hepsi okundu" },
@@ -62,7 +68,7 @@ export default async function Talepler({ params, searchParams }: PageProps<"/pan
 
         {liste.length ? (
           <ul className="tlp-liste">
-            {liste.map((t) => (
+            {gorunen.map((t) => (
               <li key={t.id} className={`tlp-satir${t.okundu ? "" : " tlp-satir--yeni"}`}>
                 <span className="tlp-avatar" aria-hidden>{basHarf(t.ad)}</span>
                 <Link className="tlp-icerik" href={`${yol}/${t.id}`} prefetch={false}>
@@ -86,7 +92,15 @@ export default async function Talepler({ params, searchParams }: PageProps<"/pan
               </li>
             ))}
           </ul>
-        ) : (
+        ) : null}
+        {sayfaSayisi > 1 && (
+          <nav className="tlp-sayfalar" aria-label="Sayfalar">
+            {sayfa > 1 ? <Link className="pano-hap" href={filtreYol(okunmamis, sayfa - 1)}>← Önceki</Link> : <span />}
+            <span>Sayfa {sayfa} / {sayfaSayisi} · {liste.length} talep</span>
+            {sayfa < sayfaSayisi ? <Link className="pano-hap" href={filtreYol(okunmamis, sayfa + 1)}>Sonraki →</Link> : <span />}
+          </nav>
+        )}
+        {liste.length ? null : (
           <p className="pano-bos">{ara ? "Aramaya uyan talep yok." : okunmamis ? "Okunmamış talep yok." : "Henüz talep yok."}</p>
         )}
       </section>

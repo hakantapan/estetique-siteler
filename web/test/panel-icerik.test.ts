@@ -182,6 +182,12 @@ describe("SSS kaydı", () => {
       await siraKaydet("jehat", "sss", idler);
     }
   });
+
+  test("sıralama: 500'den fazla kimlik reddedilir", async () => {
+    await girisYap("yonetici");
+    const fazla = Array.from({ length: 501 }, (_, i) => i + 1);
+    expect(await siraKaydet("jehat", "sss", fazla)).toEqual({ ok: false, hata: "Sıralama kaydedilemedi; sayfayı yenileyin." });
+  });
 });
 
 describe("konular", () => {
@@ -258,11 +264,17 @@ describe("Instagram videoları", () => {
       "https://www.instagram.com\t/p/x/",
       "https://user@evil.com@www.instagram.com/p/x/",
       "instagram.com/p/x/",
+      "https://www.instagram.com/op.dr.jehatkizilkan/",
+      "https://www.instagram.com/explore/",
+      "https://www.instagram.com/hesap/reel/",
+      "https://www.instagram.com/a/b/reel/x/",
     ]) {
       expect(await videoKaydet("jehat", null, form({ url: kotu, baslik: "Deneme video", kapak: "" })), kotu).toEqual(mesaj);
     }
     expect(await videoKaydet("jehat", null, form({ url: "https://instagram.com/p/Deneme/", baslik: "Deneme video", kapak: "" }))).toMatchObject({ ok: true });
-    expect(await db.select().from(video).where(eq(video.baslik, "Deneme video"))).toHaveLength(1);
+    for (const iyi of ["https://www.instagram.com/tv/Abc_1-2", "https://www.instagram.com/reels/Abc/", "https://www.instagram.com/uzmdrbetulkizilkan/reel/Df_x9ZnA6d7/"])
+      expect(await videoKaydet("jehat", null, form({ url: iyi, baslik: "Deneme video", kapak: "" })), iyi).toMatchObject({ ok: true });
+    expect(await db.select().from(video).where(eq(video.baslik, "Deneme video"))).toHaveLength(4);
   });
 
   test("doğrulama: başlık zorunlu, kapak güvenli bağlantı, aynı bağlantı bir kez", async () => {

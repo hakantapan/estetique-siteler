@@ -10,12 +10,12 @@ const TABLOLAR: readonly string[] = ["tedavi", "tedavi_kategori", "sss", "konu",
 
 /**
  * Sürükle-sırala sonucunu yazar: sira = dizideki konum. Yalnız o sitenin kayıtları; dizide başka sitenin ya da
- * olmayan bir kaydın id'si varsa (ya da id yineleniyorsa) hiçbir şey değişmez.
+ * olmayan bir kaydın id'si varsa (ya da id yineleniyorsa, ya da 500'den fazlaysa) hiçbir şey değişmez.
  */
 export async function siraKaydet(siteAdi: string, tablo: SiraTablo, idler: number[]): Promise<{ ok: true } | { ok: false; hata: string }> {
   const { site } = await requireSite(siteAdi);
   const red = { ok: false as const, hata: "Sıralama kaydedilemedi; sayfayı yenileyin." };
-  if (!TABLOLAR.includes(tablo) || !Array.isArray(idler) || !idler.length || !idler.every((x) => Number.isSafeInteger(x) && x > 0)) return red;
+  if (!TABLOLAR.includes(tablo) || !Array.isArray(idler) || !idler.length || idler.length > 500 || !idler.every((x) => Number.isSafeInteger(x) && x > 0)) return red;
   if (new Set(idler).size !== idler.length) return red;
   const t = sql.identifier(tablo); // yukarıdaki listeden; istemci metni sorguya girmez
   const tamam = await db.transaction(async (tx) => {

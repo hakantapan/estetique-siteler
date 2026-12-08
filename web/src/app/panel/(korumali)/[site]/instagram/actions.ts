@@ -12,12 +12,15 @@ import type { IslemSonuc, KayitSonuc } from "../tedaviler/actions";
 const BOS = "Bu alan boş bırakılamaz.";
 const idGecerli = (id: unknown): id is number => Number.isSafeInteger(id) && (id as number) > 0;
 
-/** https://www.instagram.com/… (ya da instagram.com) ve bir yol; kullanıcı adı/port/boşluk/kontrol karakteri yok ("javascript:" ve başka alan adları düşer). */
+// [/hesap]/p|reel|reels|tv/<kod>[/] — profil, keşfet vb. sayfalar gönderi değil
+const GONDERI_YOLU = /^\/(?:[\w.]+\/)?(?:p|reel|reels|tv)\/[\w-]+\/?$/;
+
+/** https://www.instagram.com/… (ya da instagram.com) gönderi/reel/tv yolu; kullanıcı adı/port/boşluk/kontrol karakteri yok ("javascript:" ve başka alan adları düşer). */
 function instagramMi(v: string): boolean {
   if (!guvenliUrl(v) || /\s/.test(v)) return false;
   try {
     const u = new URL(v);
-    return u.protocol === "https:" && (u.host === "instagram.com" || u.host === "www.instagram.com") && !u.username && !u.password && u.pathname.length > 1;
+    return u.protocol === "https:" && (u.host === "instagram.com" || u.host === "www.instagram.com") && !u.username && !u.password && GONDERI_YOLU.test(u.pathname);
   } catch {
     return false;
   }

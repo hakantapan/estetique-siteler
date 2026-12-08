@@ -732,3 +732,5 @@ a.tdv-dugme { text-decoration: none; }
   .blg-baslik { white-space: normal; }
   .blg-eylem { grid-column: 2; justify-content: flex-start; flex-wrap: wrap; }
 }
+
+.tlp-sayfalar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--p-soluk); }
