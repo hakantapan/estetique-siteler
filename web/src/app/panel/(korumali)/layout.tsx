@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Ikon, MorpheoLogo } from "@/components/panel/Ikon";
 import { Menu } from "@/components/panel/Menu";
 import { SiteSecici } from "@/components/panel/SiteSecici";
@@ -32,13 +33,13 @@ export default async function KorumaliLayout({ children }: { children: React.Rea
               <p className="panel-hosgeldin">Hoş geldin!</p>
               <p className="panel-hosgeldin-alt">Sitelerini buradan yönetebilirsin</p>
             </div>
-            <div className="panel-kullanici">
+            <Link href="/panel/hesap" className="panel-kullanici" title="Hesabım · parolayı değiştir">
               <span className="panel-avatar" aria-hidden="true">{k.eposta.charAt(0).toUpperCase()}</span>
               <span className="panel-kullanici-bilgi">
                 <span className="panel-kullanici-ad">{k.rol === "yonetici" ? "Yönetici" : "Editör"}</span>
                 <span className="panel-kullanici-eposta">{k.eposta}</span>
               </span>
-            </div>
+            </Link>
           </header>
           <main className="panel-icerik">{children}</main>
         </div>

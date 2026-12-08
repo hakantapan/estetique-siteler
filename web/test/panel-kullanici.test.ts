@@ -7,6 +7,7 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { createSession, getSessionUser } from "@/lib/auth/session";
 import { dbYaz } from "@/lib/panel/dbHata";
 import { kullaniciEkle, kullaniciGuncelle, kullaniciSil, parolaSifirla } from "@/app/panel/(korumali)/kullanicilar/actions";
+import { parolaDegistir } from "@/app/panel/(korumali)/hesap/actions";
 import KullanicilarSayfasi from "@/app/panel/(korumali)/kullanicilar/page";
 import KullaniciSayfasi from "@/app/panel/(korumali)/kullanicilar/[id]/page";
 
@@ -158,4 +159,26 @@ test("bilinmeyen DB hatası: günlüğe yalnız sabit metin + kod; fırlatılan 
     ok: false,
     hatalar: { eposta: "Bu e-posta zaten kayıtlı." },
   });
+});
+
+test("editör kendi parolasını değiştirir: mevcut parola doğrulanır, bu oturum kalır, diğerleri kapanır", async () => {
+  const id = await kullaniciAc("e@b.com", "editor", ["jehat"]);
+  const baska = await createSession(id);
+  const benim = await girisYap(id);
+  const r = await parolaDegistir(form({ mevcut: "yanlis-parola", yeni: "Yeni-parola-12", tekrar: "Yeni-parola-12" }));
+  expect(r).toEqual({ ok: false, hatalar: { mevcut: "Mevcut parola hatalı." } });
+  const r2 = await parolaDegistir(form({ mevcut: "Gizli-parola-1", yeni: "kisa", tekrar: "baska" }));
+  expect(Object.keys(!r2.ok ? r2.hatalar : {}).sort()).toEqual(["tekrar", "yeni"]);
+
+  expect(await parolaDegistir(form({ mevcut: "Gizli-parola-1", yeni: "Yeni-parola-12", tekrar: "Yeni-parola-12" }))).toEqual({ ok: true });
+  const [k] = await db.select().from(kullanici).where(eq(kullanici.id, id));
+  expect(await verifyPassword("Yeni-parola-12", k.parolaHash)).toBe(true);
+  expect(await getSessionUser()).not.toBeNull(); // bu tarayıcı açık kalır
+  ortam.cerez = baska;
+  expect(await getSessionUser()).toBeNull(); // diğer cihaz çıkar
+  ortam.cerez = benim;
+});
+
+test("girişsiz parola değiştirme giriş sayfasına yönlenir", async () => {
+  expect(await hata(() => parolaDegistir(form({ mevcut: "x", yeni: "1234567890", tekrar: "1234567890" })))).toMatch(/NEXT_REDIRECT.*\/panel\/giris/);
 });

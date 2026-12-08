@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { and, eq, gt, sql } from "drizzle-orm";
+import { and, eq, gt, ne, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
@@ -49,4 +49,10 @@ export async function destroySession(): Promise<void> {
   const cerez = c.get(OTURUM_CEREZ)?.value;
   if (cerez) await db.delete(oturum).where(eq(oturum.id, ozet(cerez)));
   c.delete(OTURUM_CEREZ);
+}
+
+/** Kullanıcının bu tarayıcıdaki oturumu dışındaki bütün oturumlarını kapatır (parola değişince). */
+export async function digerOturumlariKapat(kullaniciId: number): Promise<void> {
+  const cerez = (await cookies()).get(OTURUM_CEREZ)?.value ?? "";
+  await db.delete(oturum).where(and(eq(oturum.kullaniciId, kullaniciId), ne(oturum.id, ozet(cerez))));
 }
