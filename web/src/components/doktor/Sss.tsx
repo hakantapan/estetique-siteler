@@ -2,6 +2,7 @@ import { Acilir, Telefon, WhatsApp } from "./ikonlar";
 import { bolum, telHref, waHref, type Props } from "./yardimci";
 
 export function Sss({ s }: Props) {
+  if (!s.sss.length) return null; // soru yoksa bölüm ve bağlantıları gizlenir
   const wa = waHref(s.ayar.whatsapp);
   return (
     <section className="faq" id="sss">

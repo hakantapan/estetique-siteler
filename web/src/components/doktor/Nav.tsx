@@ -28,7 +28,7 @@ export function Nav({ s, aktif }: Props & { aktif?: "hakkimda" | "blog" }) {
           </details>
           <a href={HAKKIMDA} className={aktif === "hakkimda" ? "is-current" : undefined}>Hakkımda</a>
           {s.blogVar && <a href={BLOG} className={aktif === "blog" ? "is-current" : undefined}>Blog</a>}
-          <a href={bolum("sss")}>SSS</a>
+          {s.sss.length > 0 && <a href={bolum("sss")}>SSS</a>}
           <a href={bolum("iletisim")}>İletişim</a>
         </div>
         <div className="nav-right">
@@ -62,7 +62,7 @@ export function MobilMenu({ s }: Props) {
         </details>
         <a href={HAKKIMDA} data-mobil-menu>Hakkımda</a>
         {s.blogVar && <a href={BLOG} data-mobil-menu>Blog</a>}
-        <a href={bolum("sss")} data-mobil-menu>SSS</a>
+        {s.sss.length > 0 && <a href={bolum("sss")} data-mobil-menu>SSS</a>}
         <a href={bolum("iletisim")} data-mobil-menu>İletişim</a>
       </nav>
       <a href={s.ayar.randevuUrl} target="_blank" rel="noopener" className="mobile-menu__cta" data-mobil-menu>Randevu Al →</a>

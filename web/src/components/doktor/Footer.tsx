@@ -38,7 +38,7 @@ export function Footer({ s }: Props) {
           </ul></div>
           <div className="fcol"><h4>Sayfa</h4><ul>
             <li><a href={HAKKIMDA}>Hakkımda</a></li><li><a href={bolum("hizmetler")}>Hizmetler</a></li>
-            <li><a href={bolum("sss")}>SSS</a></li><li><a href={bolum("iletisim")}>İletişim</a></li>
+            {s.sss.length > 0 && <li><a href={bolum("sss")}>SSS</a></li>}<li><a href={bolum("iletisim")}>İletişim</a></li>
           </ul></div>
           <div className="fcol fcontact"><h4>İletişim</h4><ul>
             <li><span className="l">Muayene</span><span className="v">{a.kurum}<br />{a.adres}</span></li>

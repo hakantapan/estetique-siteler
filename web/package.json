@@ -10,6 +10,8 @@
     "build": "next build --webpack",
     "build:ilk": "npm run db:migrate && npm run seed -- --force && npm run build",
     "build:yonetici": "npm run admin && npm run build",
+    "build:icerik": "npm run icerik && npm run build",
+    "icerik": "tsx scripts/icerik-jehat-2026-12-08.ts",
     "start": "next start -p ${PORT:-3000}",
     "lint": "eslint",
     "test": "vitest run",

@@ -32,8 +32,16 @@ export function Uzmanlik({ s }: Props) {
                 {k.oneCikanlar.map((t) => (
                   <li key={t.slug}><a href={tedaviHref(t)}><span>{t.ad}</span><Ok /></a></li>
                 ))}
+                {/* kalanlar gizli gelir; "tümünü gör" kartı yerinde açar (Betikler) */}
+                {k.tedaviler.filter((t) => !k.oneCikanlar.some((o) => o.slug === t.slug)).map((t) => (
+                  <li className="svc-ek" key={t.slug}><a href={tedaviHref(t)}><span>{t.ad}</span><Ok /></a></li>
+                ))}
                 {kalan > 0 && (
-                  <li className="more"><a href={bolum("hizmetler")} data-open-mm=""><span>+{kalan} işlem daha · tümünü gör</span><Ok /></a></li>
+                  <li className="more">
+                    <button type="button" data-tumunu-gor="" aria-expanded="false" data-ac={`+${kalan} işlem daha · tümünü gör`} data-kapa="Daha az göster">
+                      <span>+{kalan} işlem daha · tümünü gör</span><Ok />
+                    </button>
+                  </li>
                 )}
               </ul>
             </article>

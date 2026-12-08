@@ -28,7 +28,7 @@ export function CtaBand({ s }: HakkimdaProps) {
         <p>{s.hakkimda.cta}</p>
         <div className="cta-band-btns">
           <a href={bolum("iletisim")} className="cta-band-btn primary">Ücretsiz Konsültasyon →</a>
-          <a href={bolum("sss")} className="cta-band-btn ghost">Sık sorulanlar</a>
+          {s.sss.length > 0 && <a href={bolum("sss")} className="cta-band-btn ghost">Sık sorulanlar</a>}
         </div>
       </div>
     </section>

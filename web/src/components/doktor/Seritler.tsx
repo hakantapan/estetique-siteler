@@ -42,7 +42,7 @@ export function Konular({ s }: Props) {
       <div className="rsec-in">
         <div className="rhead">
           <div><h2>Sık sorulan konular</h2><p>Muayenede en çok sorulan sorulardan bazıları.</p></div>
-          <a className="rlink" href={bolum("sss")}>Tüm sorular<span className="go"><Ok /></span></a>
+          {s.sss.length > 0 && <a className="rlink" href={bolum("sss")}>Tüm sorular<span className="go"><Ok /></span></a>}
         </div>
         <div className="rail">
           {s.konular.map((k) => (

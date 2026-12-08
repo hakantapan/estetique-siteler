@@ -42,26 +42,27 @@ export function Betikler() {
     const zamanlayici = setInterval(saat, 60000);
     sokuler.push(() => clearInterval(zamanlayici));
 
-    // İşlemler menüsü: dışarı tıklayınca, Esc'de ve bağlantıya tıklayınca kapan; kartlardaki "tümünü gör" menüyü açar
+    // İşlemler menüsü: dışarı tıklayınca, Esc'de ve bağlantıya tıklayınca kapan
     const mm = document.querySelector<HTMLDetailsElement>(".mm");
     if (mm) {
       document.addEventListener("click", (e) => { if (mm.open && !mm.contains(e.target as Node)) mm.open = false; }, on);
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") mm.open = false; }, on);
       mm.querySelectorAll(".mm-panel a").forEach((a) => a.addEventListener("click", () => (mm.open = false), on));
-      document.querySelectorAll("[data-open-mm]").forEach((b) =>
-        b.addEventListener(
-          "click",
-          (e) => {
-            if (window.innerWidth <= 900) return;
-            e.preventDefault();
-            e.stopPropagation();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            mm.open = true;
-          },
-          on,
-        ),
-      );
     }
+
+    // Uzmanlık kartı "tümünü gör": kalan işlemleri kartın içinde açar/kapatır
+    document.querySelectorAll<HTMLButtonElement>("[data-tumunu-gor]").forEach((b) =>
+      b.addEventListener(
+        "click",
+        () => {
+          const acik = b.closest(".svc")?.classList.toggle("svc--acik") ?? false;
+          b.setAttribute("aria-expanded", String(acik));
+          const yazi = b.querySelector("span");
+          if (yazi) yazi.textContent = (acik ? b.dataset.kapa : b.dataset.ac) ?? "";
+        },
+        on,
+      ),
+    );
 
     // Uzmanlık kartları: ekrana girince çizimi aç
     const kartlar = document.querySelectorAll(".svc");
