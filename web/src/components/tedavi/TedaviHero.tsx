@@ -39,7 +39,7 @@ function JsonLd({ s, t }: TedaviProps) {
         "@type": "MedicalWebPage",
         name: sayfaBasligi(s, t),
         url,
-        description: t.tedavi.kisaAciklama ?? "",
+        description: t.tedavi.seoAciklama || t.tedavi.kisaAciklama || "", // meta açıklamasıyla aynı sıra
         inLanguage: "tr",
         lastReviewed: guncelleme(t).iso,
         about: { "@type": "MedicalProcedure", name: baslik(t) },
