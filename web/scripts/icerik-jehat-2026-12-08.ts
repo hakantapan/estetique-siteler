@@ -90,6 +90,21 @@ async function main() {
       }
     }
 
+    // Öne çıkan şeritteki "Rinoplasti · Septorinoplasti" → "Rinoplasti"
+    const [[a]] = await c.query<mysql.RowDataPacket[]>("select veri from site_ayar where site=?", [SITE]);
+    if (a) {
+      const ayar = JSON.parse(metin(a.veri)!);
+      let degisti = false;
+      for (const k of ayar.oneCikan ?? []) {
+        const yeni = k.alt.split(/\s*·\s*/).filter((p: string) => p !== "Septorinoplasti").join(" · ");
+        if (yeni !== k.alt) (k.alt = yeni), (degisti = true);
+      }
+      if (degisti) {
+        await c.query("update site_ayar set veri=? where site=?", [JSON.stringify(ayar), SITE]);
+        console.log("öne çıkan şerit güncellendi");
+      }
+    }
+
     await c.commit();
   } catch (e) {
     await c.rollback();
