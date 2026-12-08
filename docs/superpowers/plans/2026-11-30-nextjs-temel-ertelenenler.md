@@ -1,5 +1,19 @@
 # Plan 1 — sonraki planlara devredilen maddeler
 
+> **KAPANDI — 2026-12-08.** Doktor siteleri (Jehat, Betül) Hostinger'da canlı; bu belge artık yalnız kayıt. Aşağıdaki maddeler kod ve canlı ortamla karşılaştırıldı.
+>
+> **Yapıldı (doğrulandı):** SSS/`bio` kayıtta `sanitize-html` ile temizleniyor (`lib/panel/temizle.ts`); panel sayfaları ve tüm server action'lar `requireSite`/`requireYonetici` çağırıyor; talep saklama + oturum/`giris_deneme` temizliği `POST /api/temizlik` ve Hostinger cron'u (her gün 03:00, uid `KlhMXOZnUm`); SMTP bildirimi (her sitenin `bildirim@` hesabı, canlıda e-posta geldi); `UPLOAD_DIR` dağıtım dışında (`/home/u867451640/domains/uploads`); `jsonKolon` gerçek MariaDB'de çalışıyor; HTTP→HTTPS yönlendirmesi `.htaccess`'te; `form_talep(site, olusturma)` ve `oturum(bitis)` indeksleri; kategori birimi `tedavi_kategori.birim`'de; `METIN` panelden düzenlenebilir (`site_ayar.metin`); kayıtta `yenile(site)`; bakım alanı onay kutusundan boolean; tedavi detay sayfası `seoAciklama`'yı meta açıklamada kullanıyor; tedavi güncelleme tarihi panelden (boşsa 2026-11-30); oturum kimliği sha256 ile saklanıyor; girişli kullanıcı giriş sayfasından panele yönlenir; `SESSION_SECRET` `.env.example`'dan kalktı; blog modülü ve Tiptap editörü.
+>
+> **Açık kalan küçükler (engel değil, ayrı iş açılırsa):**
+> - Tedavi JSON-LD `description` hâlâ `kisaAciklama` (`TedaviHero.tsx`); `seoAciklama` doluysa onu kullanmalı.
+> - İletişim formunda `islem` seçim kutusu yok (API alanı kabul ediyor).
+> - Hız sınırı `x-forwarded-for` ilk değerine bağlı; Hostinger vekilinin başlığı ezip ezmediği canlıda denenmedi. Giriş kilidi canlı denemesi de bekliyor.
+> - Instagram adresi yol türünü (`/p|reel|tv/`) denetlemiyor; `siraKaydet` kimlik listesine üst sınır yok; talep listesinde sayfalama yok.
+> - intl-tel-input CSS'i form olmayan sayfalarda da yükleniyor.
+> - Kullanıcı kendi parolasını değiştiremiyor; geçici parola e-postayla gitmiyor.
+>
+> **Scarlet bölümü açık:** kullanıcı erteledi (`nextjs-scarlet` dalı); aşağıdaki Scarlet maddeleri o iş başlayınca geçerli.
+
 Plan 1'in (`2026-11-30-nextjs-temel.md`) görev incelemeleri ve son bütün incelemesinden kalan, bilerek ertelenmiş işler. Her madde sahibi olan plana eklenmeli.
 
 ## Plan 2 (Hakkımda, tedavi detay, KVKK, yönlendirmeler, bakım, güvenlik başlıkları)
