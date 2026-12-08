@@ -17,5 +17,9 @@ export function sinirSayaci(pencereMs: number, sinir: number): (anahtar: string)
   };
 }
 
-/** İstemci IP'si: vekilin x-forwarded-for ilk değeri, yoksa x-real-ip, yoksa "yerel". */
-export const istemciIp = (h: Headers): string => h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "yerel";
+/**
+ * İstemci IP'si: önce x-real-ip, yoksa x-forwarded-for ilk değeri, yoksa "yerel".
+ * Hostinger vekili x-real-ip'i kendisi yazar (istemcinin gönderdiğini ezer) ama x-forwarded-for'a istemcinin değerini başa ekler
+ * (2026-12-08 canlıda denendi): ilk xff değeri sahtelenebildiği için öncelik x-real-ip'te.
+ */
+export const istemciIp = (h: Headers): string => h.get("x-real-ip")?.trim() || h.get("x-forwarded-for")?.split(",")[0].trim() || "yerel";

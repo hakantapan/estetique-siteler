@@ -139,7 +139,13 @@ describe("POST /api/talep", () => {
     expect(await kayitlar()).toHaveLength(1);
   });
 
-  test("aynı IP'den 5 talepten sonra 429; sınır X-Forwarded-For'un ilk girdisine bağlı", async () => {
+  test("x-real-ip varken sahte x-forwarded-for sınırı atlatamaz", async () => {
+    const istek = (sahte: string) => gonder(iyi, { "x-real-ip": "10.4.4.4", "x-forwarded-for": `${sahte}, 10.4.4.4` });
+    for (let i = 0; i < 5; i++) expect((await istek(`9.9.9.${i}`)).status).toBe(201);
+    expect((await istek("9.9.9.99")).status).toBe(429);
+  });
+
+  test("aynı IP'den 5 talepten sonra 429; x-real-ip yoksa sınır X-Forwarded-For'un ilk girdisine bağlı", async () => {
     for (let i = 0; i < 5; i++) expect((await gonder(iyi, { "x-forwarded-for": `10.8.8.8, 192.168.0.${i}` })).status).toBe(201);
     const r = await gonder(iyi, { "x-forwarded-for": "10.8.8.8, 192.168.0.99" });
     expect(r.status).toBe(429);
